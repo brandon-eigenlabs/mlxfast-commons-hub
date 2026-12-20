@@ -50,7 +50,8 @@ jobs:
       # Build your local `commons` from the same commit.
       TOOL_REF: "9acf9885ec22147fa160745b83bc6400daf23ac4"
       # Comma-separated labels treated as hard CI failures for this curated hub.
-      # Set empty ("") only if this hub intentionally accepts unreferenced/forked intake.
+      # Set empty ("") only if this hub intentionally accepts unreferenced/forked
+      # intake; the denied/unknown actor gate below runs regardless (#37).
       STRICT_FAIL_LABELS: "unreferenced,FORK,detached"
     steps:
       - name: validate tool pin
@@ -145,21 +146,21 @@ jobs:
             exit "$JSON_RC"
           fi
 
-          if [ -n "$STRICT_FAIL_LABELS" ]; then
-            BAD=$(jq -r --arg labels "$STRICT_FAIL_LABELS" '
-              ($labels | split(",")) as $ban |
-              [(.objects // [])[] |
-                select(
-                  ((.labels // []) | any(. as $l | $ban | index($l) != null))
-                  or
-                  (.actor != null and (.actor.state == "denied" or .actor.state == "unknown"))
-                ) |
-                "\(.path): labels=\(.labels // []) actor=\(.actor.state // "none")"
-              ] | join("\n")
-            ' "$RUNNER_TEMP/hub-check.json")
-            if [ -n "$BAD" ]; then
-              echo "::error::Curated hub strict label gate tripped:"
-              printf '%s\n' "$BAD"
-              exit 1
-            fi
+          # The denied/unknown actor gate ALWAYS runs (yukon-hub-guide#37):
+          # emptying STRICT_FAIL_LABELS disables only the label gate, never it.
+          BAD=$(jq -r --arg labels "$STRICT_FAIL_LABELS" '
+            ($labels | split(",") | map(select(length > 0))) as $ban |
+            [(.objects // [])[] |
+              select(
+                ((.labels // []) | any(. as $l | $ban | index($l) != null))
+                or
+                (.actor != null and (.actor.state == "denied" or .actor.state == "unknown"))
+              ) |
+              "\(.path): labels=\(.labels // []) actor=\(.actor.state // "none")"
+            ] | join("\n")
+          ' "$RUNNER_TEMP/hub-check.json")
+          if [ -n "$BAD" ]; then
+            echo "::error::Curated hub strict label gate tripped:"
+            printf '%s\n' "$BAD"
+            exit 1
           fi
