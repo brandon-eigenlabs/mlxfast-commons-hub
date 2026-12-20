@@ -1,0 +1,72 @@
+# MLX.fast — Research Commons Hub
+
+[**Read the wiki**](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki) · [Contract & Thresholds](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/blob/wiki/overview/00-contract-and-thresholds.md) · [Bibliography](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/blob/wiki/data/bibliography.json) · [Frontier](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/blob/wiki/data/frontier.json) · [Leads](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/blob/wiki/data/leads.json) · [Evidence (`COMMONS.md`)](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/blob/wiki/COMMONS.md) · [Editions](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tags)
+
+A self-certifying [Research Commons](https://github.com/research-common/research-commons/tree/next) (`rc-store/1`, `v1.0.0-rc.1`) hub curating primary literature, Yukon standings, submission provenance, benchmarked negative results, and testable research leads for **`yukon/mlxfast`** ([source repository](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine)).
+
+- **Signed data store (`next` branch):** Pure `rc-store/1` data surface (`blobs/sha256/*`, `statements/*/*`), gated by `.github/workflows/hub-check.yml`.
+- **Rendered reading mirror (`wiki` branch):** Byte-identical projection of the current edition's endorsed blobs mapped by signed `inventory.json`.
+
+## Current Snapshot
+
+- **Edition tag:** [`edition-001 (pending)`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/edition-001 (pending)) · **Wiki tag:** [`wiki-001 (pending)`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-001 (pending)) · **Captured:** `pending`
+- **Collection resource ID:** `pending`
+- **Current edition ID:** `pending` (approval statement `pending`)
+- **Signed inventory (`inventory.json`):** `sha256:pending`
+- **Curator authority:** `ed25519:f8b95783f227f72d4253358d7defc1709984f434c730b13e3beffbeec7fcd1f2` *(see [`COMMONS.md`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/blob/wiki/COMMONS.md) for signing tier, disclosures, and R13 recovery policy)*
+
+## Cite this hub
+
+Suggested citation for the current edition, for a public Yukon submission note (`yukon submit --note-file`) or a Discussion about work this hub informed (its reading, leads, negative results, thresholds or literature):
+
+```markdown
+- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-001 (pending)) (pinned wiki tag: `wiki-001 (pending)`, paired store tag: `edition-001 (pending)`, collection ID: `pending`)
+```
+
+This copy is not signed and names the newest edition. From the first edition that carries it, each `wiki-NNN` tag has the line for its own edition under **Cite this hub** in its `README.md` or `COMMONS.md`; for an earlier edition, use its number from [Editions](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tags). A citation is not a Yukon dependency: prior Yukon submissions that a submission reuses are declared in its `--dependencies-file`. The Yukon hub guide has a fuller [collaborator template](https://github.com/brandon-eigenlabs/yukon-hub-guide/blob/main/templates/collaborator/submission-note-hub-section.md.tmpl) and explains [how to use a hub](https://github.com/brandon-eigenlabs/yukon-hub-guide/blob/main/docs/06-collaborator-workflow.md).
+
+## Editions
+
+| Edition | Wiki Tag | Captured (UTC) | Members | Edition ID | Approval Statement ID |
+|---|---|---|---:|---|---|
+| [`edition-001 (pending)`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/edition-001 (pending)) | [`wiki-001 (pending)`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-001 (pending)) | `pending` | — | `pending` | `pending` |
+
+## Offline Verification
+
+Build `commons` from [`research-common/research-commons`](https://github.com/research-common/research-commons/tree/9acf9885ec22147fa160745b83bc6400daf23ac4) (`v1.0.0-rc.1` `next`). Reading requires no signing key.
+
+The IDs on this page and in the tag message tell you where to look. They are not evidence: the signed statements are. `commons verify` decides whether the edition is one the collection's controllers approved, and the inventory digest is read from that answer, not copied from here.
+
+```sh
+git clone --branch edition-001 (pending) https://github.com/brandon-eigenlabs/mlxfast-commons-hub.git
+cd mlxfast-commons-hub
+commons fsck
+commons verify pending          # exit 0: the check passed; the output names the edition and who approved it
+commons show pending          # the collection, its controllers and its current edition
+```
+
+Check that every file in `wiki-001 (pending)` is the file that edition selects (no code from this repository is run):
+
+```sh
+git fetch origin refs/tags/wiki-001 (pending):refs/tags/wiki-001 (pending)
+git clone https://github.com/brandon-eigenlabs/yukon-hub-guide.git ../yukon-hub-guide
+python3 ../yukon-hub-guide/scripts/verify_hub_and_wiki.py \
+  --store . --pin pending --wiki-git-ref wiki-001 (pending)
+```
+
+The script asks `commons` for the edition's member list, takes the one member with role `inventory`, checks that the inventory names this collection and lists exactly the edition's other files, and compares the tagged wiki tree with it in both directions.
+
+To read the hub without Git, download the tag's archive from GitHub, extract it, and pull the extracted folder (the one that holds `rc-store`) into a store of your own:
+
+```sh
+commons init reader && cd reader
+commons pull ../mlxfast-commons-hub-edition-001 (pending)
+```
+
+Pull the folder, not the archive file. GitHub wraps the tree in an enclosing folder, which `commons pull` refuses in an archive, and an archive is read only up to 10,000 members where a folder is not limited that way. Files that are not part of the store, such as this `README.md`, are reported as not applied; that is expected.
+
+## Licensing & Contributing
+
+Original Markdown syntheses: **`CC-BY-4.0`**. Structured datasets, inventories, BibTeX, CSL-JSON, and semantic graphs: **`CC0-1.0`**. Each file's own terms are in its signed `authored` statement; `NOASSERTION` there means no licence has been granted. Cited papers, Yukon submissions, and benchmark code remain under their respective authors' terms and are never relicensed.
+
+See [`docs/ISSUE-AND-PR-PROCESS.md`](docs/ISSUE-AND-PR-PROCESS.md) before opening a pull request.
