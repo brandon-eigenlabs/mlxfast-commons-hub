@@ -81,10 +81,10 @@ const count = n => n + (n === 1 ? ' record' : ' records');
 const liveRows = data.submissions.filter(s => s.track === data.live);
 const livePromoted = liveRows.filter(s => s.promotion_status === 'promoted')
   .slice().sort((a, b) => a.created_at.localeCompare(b.created_at));
-const bestLive = liveRows.reduce((a, b) =>
-  ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, liveRows[0]);
-const bestAll = data.submissions.reduce((a, b) =>
-  ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, data.submissions[0]);
+const bestLive = liveRows.length ? liveRows.reduce((a, b) =>
+  ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, liveRows[0]) : null;
+const bestAll = data.submissions.length ? data.submissions.reduce((a, b) =>
+  ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, data.submissions[0]) : null;
 
 const menu = items => items.length ? '<div class="menu">' + items.join('') + '</div>' : '';
 const route = (url, title, desc) => '<a class="route" href="' + esc(url) + '"><span><strong>' + esc(title) + '</strong><span class="muted">' + esc(desc) + '</span></span></a>';
@@ -214,16 +214,19 @@ function plot() {
 
 function home() {
   const nav = [['p', data.papers.length + ' papers'], ['c', Object.keys(data.topics).length + ' concepts'], ['q', data.leads.length + ' open leads'], ['s', fmt(data.submissions.length) + ' accepted'], ['n', data.negatives.length + ' negative results'], ['u', fmt(data.rows.length) + ' unaccepted runs']];
-  const bestNode = nodes.get(bestLive.submission_id) || {};
+  const bestNode = bestLive ? (nodes.get(bestLive.submission_id) || {}) : {};
+  const plate = bestLive ?
+    '<section class="plate" aria-label="Live track frontier"><div class="curveHeader"><div><div class="keynum">Best official composite · ' + esc(trackTail(data.live)) + '</div><div class="num">' + score((bestLive.metrics_float64 || {}).official_score) + ' <small>×</small></div></div>' +
+    '<div class="tabs" role="group" aria-label="Number of chart points"><button id="latest">Latest 12</button><button id="all">All ' + livePromoted.length + '</button></div></div>' +
+    '<div class="chart" id="drawing"></div><div id="peek"></div></section>' :
+    '<p class="sidenote">No accepted submissions on the live track at capture.</p>';
   return '<div class="welcome"><div class="eyebrow">Field notes · Edition ' + esc(code) + '</div><h1>How fast can Apple Silicon generate?</h1>' +
     '<p class="lede">Follow an MLX.fast submission from a speculative-decoding paper to a measured composite speedup on a ranked M5 Max — and read every unaccepted run, so a failed attempt is never mistaken for a dead end.</p></div>' +
     '<div class="navlinks">' + nav.map(([key, label]) => '<button data-kind="' + key + '">' + esc(label) + '</button>').join('') + '</div>' +
-    '<section class="plate" aria-label="Live track frontier"><div class="curveHeader"><div><div class="keynum">Best official composite · ' + esc(trackTail(data.live)) + '</div><div class="num">' + score((bestLive.metrics_float64 || {}).official_score) + ' <small>×</small></div></div>' +
-    '<div class="tabs" role="group" aria-label="Number of chart points"><button id="latest">Latest 12</button><button id="all">All ' + livePromoted.length + '</button></div></div>' +
-    '<div class="chart" id="drawing"></div><div id="peek"></div></section>' +
+    plate +
     '<p class="sidenote">Composite = mean over paired prompts of prefill_speedup^0.25 × decode_speedup^0.75, verified from published paired legs. Higher is faster. Select a point for its record. Snapshot ' + esc(data.snapshot) + '.</p>' +
     '<h2>Where to start</h2>' + menu([
-      route('#s/' + short(bestLive.submission_id), 'Trace the live best', bestNode.title || short(bestLive.submission_id)),
+      bestLive ? route('#s/' + short(bestLive.submission_id), 'Trace the live best', bestNode.title || short(bestLive.submission_id)) : null,
       route('#tracks', 'The twelve tracks', 'Best scores, acceptance counts and activity across the family.'),
       route(wiki + 'overview/00-contract-and-thresholds.md', 'Read the contract and thresholds', 'Editable surfaces, gates, margins and the scoring formula.'),
       route(wiki + 'overview/01-chronicle.md', 'Read the chronicle', 'The open-track ladder and the family timeline.'),
@@ -243,7 +246,7 @@ function tracks() {
   }
   const rows = data.tracks.map(t => {
     const list = byTrack.get(t.name) || [];
-    const best = list.reduce((a, b) => ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, null);
+    const best = list.length ? list.reduce((a, b) => ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, list[0]) : null;
     const last = list.reduce((a, b) => !a || b.created_at > a.created_at ? b : a, null);
     return '<tr><td>' + esc(t.name) + '</td><td class="num">' + fmt(list.length) + '</td><td class="num">' + (best ? score((best.metrics_float64 || {}).official_score) : '—') + '</td><td>' + (best ? link('#s/' + short(best.submission_id), short(best.submission_id)) : '—') + '</td><td>' + (last ? day(last.created_at) : '—') + '</td></tr>';
   }).join('');
@@ -383,8 +386,8 @@ function show() {
   if (el('browseType')) el('browseType').onclick = () => reset(r ? r.kind : '');
   document.title = (r ? r.title + ' · ' : key === 'home' ? '' : key === 'tracks' ? 'Tracks · ' : 'Run · ') + 'MLX.fast research library · ' + code;
   if (key === 'home') {
-    el('latest').onclick = () => { all = false; plot(); };
-    el('all').onclick = () => { all = true; plot(); };
+    if (el('latest')) el('latest').onclick = () => { all = false; plot(); };
+    if (el('all')) el('all').onclick = () => { all = true; plot(); };
     el('view').querySelectorAll('[data-kind]').forEach(b => b.onclick = () => reset(b.dataset.kind));
     plot();
   }
