@@ -1,6 +1,6 @@
 # The MLX.fast contract and its thresholds
 
-*Snapshot captured 2026-12-20T13:55:47Z. Part of [the MLX.fast Commons Hub](../README.md); the integration contract is [COMMONS.md](../COMMONS.md).*
+*Snapshot captured 2026-12-20T14:42:12Z. Part of [the MLX.fast Commons Hub](../README.md); the integration contract is [COMMONS.md](../COMMONS.md).*
 
 ## What this family is
 
@@ -19,7 +19,7 @@ MLX.fast is a series of **inference-speed benchmarks on Yukon**: take a pinned M
 | GumbiiDigital/mlxfast-qwen38-27b-tf | closed | 2026-11-07 04:59 | 50 | 1.8098044398602 | 0.998769379379282 | 1722 |
 | eigenlabs/mlxfast-muse-glimmer-30b | closed | 2026-11-28 17:00 | 75 | 3.03472055348919 | 0.999382247497524 | 380 |
 | eigenlabs/mlxfast-inkling2-mini | closed | 2026-12-14 20:00 | 50 | 2.17311961323694 | 0.999098842690661 | 1296 |
-| eigenlabs/mlxfast-qwen4-35b-a3b | open | 2026-12-23 17:00 | 50 | 4.40675264614727 | 1.00104057966293 | 748 |
+| eigenlabs/mlxfast-qwen4-35b-a3b | open | 2026-12-23 17:00 | 50 | 4.49557802965915 | 1.00104057966293 | 752 |
 
 
 The family is not a Yukon challenge entity: every track has `challengeId: null`. This hub identifies the family as `yukon/mlxfast` and keeps each row's own `track` field. Tracks whose engine repo is not `Layr-Labs/mlxfast*` (for example the `cudafast` CUDA tracks on DGX Spark) are outside this hub.
@@ -39,7 +39,7 @@ score = mean over paired prompts of ( prefill_speedup^0.25 × decode_speedup^0.7
 | Submission | Recomputed from paired legs | Official score | Absolute difference |
 |---|---|---|---|
 | [6656e5f6](../submissions/6656e5f6.md) | 1.604396575796591 | 1.604396575796590 | 6.66e-16 |
-| [83b3a81e](../submissions/83b3a81e.md) | 4.383995814855406 | 4.383995814855410 | 4.44e-15 |
+| [83b3a81e](../submissions/83b3a81e.md) | 4.383995814855405 | 4.383995814855410 | 5.33e-15 |
 | [04c19239](../submissions/04c19239.md) | 4.406752646147267 | 4.406752646147270 | 2.66e-15 |
 
 

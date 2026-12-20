@@ -1,25 +1,27 @@
 {
-  "captured_at": "2026-12-20T13:55:47Z",
+  "captured_at": "2026-12-20T14:42:12Z",
   "challenge": "yukon/mlxfast",
   "collection": "818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d",
   "files": [
     {
-      "content": "sha256:747734e69146c9c58bbd41e0ecb95ab0b873a83810f5575c2e270c9dd811e319",
+      "content": "sha256:b45a135cfea62a500cb0826d0b70ff93f262654a384e9f99fd344ae63632a352",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "COMMONS.md",
       "role": "contract",
       "size": 16300,
+      "supersedes": "sha256:747734e69146c9c58bbd41e0ecb95ab0b873a83810f5575c2e270c9dd811e319",
       "title": "COMMONS.md: MLX.fast (`yukon/mlxfast`)",
       "type": "report"
     },
     {
-      "content": "sha256:c605c821eaee9e32787a700fa62a9b2a492c905fe0d83f870364ee8ea9cd5384",
+      "content": "sha256:b49341922fcb288803bff8114b3b8bf86f3b3f793ddc46315403ac9c660ecae1",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "README.md",
       "role": "guide",
-      "size": 5618,
+      "size": 5692,
+      "supersedes": "sha256:c605c821eaee9e32787a700fa62a9b2a492c905fe0d83f870364ee8ea9cd5384",
       "title": "MLX.fast Commons Hub",
       "type": "synthesis"
     },
@@ -134,12 +136,13 @@
       "type": "dataset"
     },
     {
-      "content": "sha256:2d4751c78c59cb94f6f2917fe05ea6b823dd4a9fbbbbedc3e5a83a978838cbf7",
+      "content": "sha256:9efa23cc5fcf192e1cd8687ec8a688cdda44d2c7e6a3281b4b575f28086bcd6d",
       "licence": "CC0-1.0",
       "media_type": "application/json",
       "path": "data/frontier.json",
       "role": "frontier-data",
-      "size": 2848861,
+      "size": 2855872,
+      "supersedes": "sha256:2d4751c78c59cb94f6f2917fe05ea6b823dd4a9fbbbbedc3e5a83a978838cbf7",
       "title": "frontier.json",
       "type": "dataset"
     },
@@ -154,42 +157,46 @@
       "type": "dataset"
     },
     {
-      "content": "sha256:03a82fdf3359d09f17706133b542e7ac5fa2a8a74374216be9ec794685e55d77",
+      "content": "sha256:69127518afd704fa2bd849298a1129daa98c3eb2b69f6eed94fa60d380ce3de7",
       "licence": "CC0-1.0",
       "media_type": "application/json",
       "path": "data/negatives.json",
       "role": "leads-data",
       "size": 11515,
+      "supersedes": "sha256:03a82fdf3359d09f17706133b542e7ac5fa2a8a74374216be9ec794685e55d77",
       "title": "negatives.json",
       "type": "dataset"
     },
     {
-      "content": "sha256:39e37b24f6fe90310ec1e362c1b74245751ce50563b52eea8a65897fcb3ef745",
+      "content": "sha256:6252b27b0105811a6cb4f6ec5409cffb9a527d0f180c84ae0f434c22b4f536b2",
       "licence": "CC0-1.0",
       "media_type": "application/ld+json",
       "path": "data/semantic-graph.jsonld",
       "role": "semantic-graph",
-      "size": 64852,
-      "title": "yukon/mlxfast Semantic Graph (edition-001)",
+      "size": 65701,
+      "supersedes": "sha256:39e37b24f6fe90310ec1e362c1b74245751ce50563b52eea8a65897fcb3ef745",
+      "title": "yukon/mlxfast Semantic Graph (edition-002)",
       "type": "dataset"
     },
     {
-      "content": "sha256:a167860efcda1e6ccb01045e730f81cea32565a3351eae82f4458fea424a95da",
+      "content": "sha256:69e95422441e92609735306c933ccf164ad0f19c654b48a6b87b10a1faeb814e",
       "licence": "CC0-1.0",
       "media_type": "application/json",
       "path": "data/submissions.json",
       "role": "lineage-data",
-      "size": 3411140,
+      "size": 3419670,
+      "supersedes": "sha256:a167860efcda1e6ccb01045e730f81cea32565a3351eae82f4458fea424a95da",
       "title": "submissions.json",
       "type": "dataset"
     },
     {
-      "content": "sha256:91b15cdcd2c61f54d873c6e51ff5f9513a26aaee305ffb5f4566a9c2b27b0807",
+      "content": "sha256:f63aa21fe81209938f5fc8a9bc3692b7ae2fadbc6c621690b05734e0e410485c",
       "licence": "CC0-1.0",
       "media_type": "application/json",
       "path": "data/unaccepted.json",
       "role": "lineage-data",
-      "size": 13406758,
+      "size": 13408745,
+      "supersedes": "sha256:91b15cdcd2c61f54d873c6e51ff5f9513a26aaee305ffb5f4566a9c2b27b0807",
       "title": "unaccepted.json",
       "type": "dataset"
     },
@@ -274,12 +281,13 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:05ec48e95e741a6461b37667734ddf32e1047ceda4456e2d81e0e63bfa84508d",
+      "content": "sha256:04b827e5908c6e7f37a9cb5edb6875699b3d0caa94343874ed174fd88674ac37",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "negatives/README.md",
       "role": "guide",
       "size": 9870,
+      "supersedes": "sha256:05ec48e95e741a6461b37667734ddf32e1047ceda4456e2d81e0e63bfa84508d",
       "title": "Negative results and unaccepted submissions",
       "type": "synthesis"
     },
@@ -314,12 +322,13 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:5bc9e2de1cdd16c725bf42b6380da35517b262a4dba56c7454f44d32dad8ad43",
+      "content": "sha256:1103248babc7423215e02ec108ba4f24dd672acfed306392274d7a48a8acd463",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "negatives/outcome-cancelled-by-submitter.md",
       "role": "negative-result",
-      "size": 169753,
+      "size": 170149,
+      "supersedes": "sha256:5bc9e2de1cdd16c725bf42b6380da35517b262a4dba56c7454f44d32dad8ad43",
       "title": "Cancelled by the submitter",
       "type": "synthesis"
     },
@@ -374,12 +383,13 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:59cd25db65c7f03940261a61a01d5abf164457eaf2ead9f61d153bdc2e7d4a1c",
+      "content": "sha256:2e728a22db10ebc19dcfdd3566b906dad0c01e608bf7ef1c5a480efab4c474aa",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "negatives/outcome-no-improvement.md",
       "role": "negative-result",
-      "size": 1316060,
+      "size": 1316324,
+      "supersedes": "sha256:59cd25db65c7f03940261a61a01d5abf164457eaf2ead9f61d153bdc2e7d4a1c",
       "title": "Score did not improve the current best",
       "type": "synthesis"
     },
@@ -484,22 +494,24 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:d28da4665421ad474209e5c7ef8f5b979f73a556c7d41ba3ccfa1175a7fd6099",
+      "content": "sha256:902615329beb7d8b7793fe9d09c2be29cc9bb63db52fe6719e23c36d4163295a",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "overview/00-contract-and-thresholds.md",
       "role": "overview",
       "size": 8492,
+      "supersedes": "sha256:d28da4665421ad474209e5c7ef8f5b979f73a556c7d41ba3ccfa1175a7fd6099",
       "title": "The MLX.fast contract and its thresholds",
       "type": "synthesis"
     },
     {
-      "content": "sha256:5d97afc987f2aebc6fb4f1a78a9c17929df3acff3c1cdbdd5c88a123621a74fe",
+      "content": "sha256:3f6bb43357b8ede51c6dce42ae176de12ada279e3c75f9fd18e6fa75eedeb6d9",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "overview/01-chronicle.md",
       "role": "overview",
-      "size": 19951,
+      "size": 20258,
+      "supersedes": "sha256:5d97afc987f2aebc6fb4f1a78a9c17929df3acff3c1cdbdd5c88a123621a74fe",
       "title": "Chronicle of the MLX.fast family",
       "type": "synthesis"
     },
@@ -742,10 +754,20 @@
       "size": 1099,
       "title": "Submission cdcd0918 — eigenlabs/mlxfast-challenge",
       "type": "synthesis"
+    },
+    {
+      "content": "sha256:8dd527e735e1672d5cc248929fdca693d7eac06f4d418f2cb7c6489042332c68",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/f3d6b24d.md",
+      "role": "submission-note",
+      "size": 1139,
+      "title": "Submission f3d6b24d — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
     }
   ],
-  "prev_edition": "818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d",
+  "prev_edition": "5ca29b85fe1aa836ad1d5736955b6b67760f06f22fe6b50356e754e6099d71ff",
   "schema": "yukon-commons-inventory/1",
   "self_role": "inventory",
-  "tag": "edition-001"
+  "tag": "edition-002"
 }

@@ -18,7 +18,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "no-improvement",
-      "rows": 9956
+      "rows": 9958
     },
     {
       "id": "outcome-below-margin",
@@ -64,7 +64,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "cancelled-by-submitter",
-      "rows": 1278
+      "rows": 1281
     },
     {
       "id": "outcome-run-step-failure",

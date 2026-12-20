@@ -2,12 +2,12 @@
 
 # Negative results and unaccepted submissions
 
-This folder holds every negative result the hub knows of at the Yukon snapshot of 2026-12-20T13:55:47Z (`yukon-hub-guide`, `docs/03-hub-standard.md` §4.3):
+This folder holds every negative result the hub knows of at the Yukon snapshot of 2026-12-20T14:42:12Z (`yukon-hub-guide`, `docs/03-hub-standard.md` §4.3):
 
 - **Ideas the hub ruled out itself:** 0 page(s). Only these are dead ends.
 - **Limits found inside open leads:** 0. Skip the route, not the lead.
 - **Negative results others reported in public:** 1, linked below. The hub has not measured them.
-- **Submissions on the hub's tracks that Yukon did not accept:** 15037 rows in [`data/unaccepted.json`](../data/unaccepted.json), in 19 outcome classes. A class page says what its outcome shows and what it does not. Most say nothing about the approaches themselves: a failed run is a failed run until its log is read, and a rejected score is a statement about a number, not a method.
+- **Submissions on the hub's tracks that Yukon did not accept:** 15039 rows in [`data/unaccepted.json`](../data/unaccepted.json), in 19 outcome classes. A class page says what its outcome shows and what it does not. Most say nothing about the approaches themselves: a failed run is a failed run until its log is read, and a rejected score is a statement about a number, not a method.
 
 Every entry is also in [`data/negatives.json`](../data/negatives.json). Write the links on this page as plain Markdown links: the checks read them.
 
@@ -43,10 +43,10 @@ One row per outcome class with a decided row. `unaccepted-lead`: find out why th
 
 | Class | Rows | Says anything about the approach? | Status |
 |---|---:|---|---|
-| [Score did not improve the current best](outcome-no-improvement.md) | 9956 | The candidate's official composite score did not exceed the best score when Yukon judged the run. Most of these rows carry no published score at all, so the size of the gap is not recorded here, and the outcome says nothing about whether the approach has merit. | `unaccepted-lead` |
+| [Score did not improve the current best](outcome-no-improvement.md) | 9958 | The candidate's official composite score did not exceed the best score when Yukon judged the run. Most of these rows carry no published score at all, so the size of the gap is not recorded here, and the outcome says nothing about whether the approach has merit. | `unaccepted-lead` |
 | [Improved, but below the promotion margin](outcome-below-margin.md) | 1078 | These runs improved on the best score, but by less than the track's required margin (10 to 200 bips depending on track and era). The approach produced a real, measured improvement; it was simply not large enough to promote. These are starting points, not dead ends. | `unaccepted-lead` |
 | [No code changes in the submission](outcome-no-code-changes.md) | 78 | The platform found no diff in the submitted surface. Nothing was measured; no approach was tested. | `unaccepted-lead` |
-| [Cancelled by the submitter](outcome-cancelled-by-submitter.md) | 1278 | The submitter withdrew the run before judgment. No verdict on the approach exists, in either direction. | `unaccepted-lead` |
+| [Cancelled by the submitter](outcome-cancelled-by-submitter.md) | 1281 | The submitter withdrew the run before judgment. No verdict on the approach exists, in either direction. | `unaccepted-lead` |
 | [Workflow failed at a named step](outcome-run-step-failure.md) | 2262 | The evaluation workflow failed at the named step (the Outcome detail column). A failed run is no verdict on its approach until its cause is known; the one-word log labels at capture give the first clue, and many causes are environmental rather than about the candidate code. | `unaccepted-lead` |
 | [Workflow failed without a named step](outcome-run-failure-unscoped.md) | 122 | The workflow failed, but Yukon's reason names no step (or only the job, or a startup failure). The run link and the log label at capture are the only clues to the cause. | `unaccepted-lead` |
 | [Workflow cancelled by the platform](outcome-run-cancelled.md) | 11 | The platform cancelled the workflow run (sometimes at a named step). This is not the submitter withdrawing: the run was stopped by the host or the workflow's own concurrency rules. No verdict on the approach exists. | `unaccepted-lead` |
@@ -64,7 +64,7 @@ One row per outcome class with a decided row. `unaccepted-lead`: find out why th
 | [GitHub commit could not be read](outcome-commit-read-failure.md) | 1 | GitHub could not serve the commit the evaluation needed (server error or missing ref). The candidate was not measured. | `unaccepted-lead` |
 
 
-7 row(s) were still undecided (`validating` or `review`) at the snapshot. They are in the data only.
+4 row(s) were still undecided (`validating` or `review`) at the snapshot. They are in the data only.
 
 ## Use the data
 
@@ -82,7 +82,7 @@ jq -r '.entries[] | select(.kind != "outcome-class" and .kind != "lead-limit" an
 ## Evidence and limits
 
 - The rows come from Yukon's public listing at the snapshot: the public HTTP API (`api.yukon.org`, `/benchmarks` and `/benchmarks/<id>/submissions`), captured by `work/tools/capture.py`; the `yukon` CLI cannot resolve these challenge-less benchmarks.
-- Run logs expire (GitHub Actions keeps run logs for 90 days). The hub read the logs it could at capture and kept, per failed run, a one-word label and a short excerpt of the failing step (Public GitHub Actions run logs of the runs named in failed rows' reasons, read through the GitHub REST API at capture (2026-12-20T13:55:47Z) while the host kept them (90-day retention). One-word labels and short credential-scanned excerpts of the failing step only; full logs stay private with the capture copies.). 1807 failed run(s) have no recorded verdict: their cause is unknown, not refuted.
+- Run logs expire (GitHub Actions keeps run logs for 90 days). The hub read the logs it could at capture and kept, per failed run, a one-word label and a short excerpt of the failing step (Public GitHub Actions run logs of the runs named in failed rows' reasons, read through the GitHub REST API at capture (2026-12-20T14:42:12Z) while the host kept them (90-day retention). One-word labels and short credential-scanned excerpts of the failing step only; full logs stay private with the capture copies.). 1807 failed run(s) have no recorded verdict: their cause is unknown, not refuted.
 - From a submission's note, these pages keep only its title and its `Model:` and `Harness:` lines, after a credential scan, and whether it has a section about failure. Read the note itself on Yukon.
 - No row names a solver: the submission's page on the platform shows who made it.
 - To cite a row, give its submission ID and this edition's tags.

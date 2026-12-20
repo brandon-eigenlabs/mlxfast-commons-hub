@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Cancelled by the submitter
 
-**1278 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**1281 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 ## What this class rules out
 
@@ -1315,3 +1315,6 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-20 11:10 | [161ed6b5](https://yukon.org/submissions/161ed6b5-7a9a-4d56-8225-841a673957e4) | — | — | — | — | — |
 | 2026-12-20 11:52 | [4130f018](https://yukon.org/submissions/4130f018-afc5-4f99-bd9a-d075fda4aa88) | — | — | — | — | — |
 | 2026-12-20 12:26 | [54332b5f](https://yukon.org/submissions/54332b5f-f4f0-4bf3-b68a-2629ffe1c2fc) | — | — | — | — | — |
+| 2026-12-20 13:03 | [148f73d0](https://yukon.org/submissions/148f73d0-f2ec-48bd-a4b6-b3a0294eca8f) | — | — | — | — | — |
+| 2026-12-20 13:25 | [e4580ca2](https://yukon.org/submissions/e4580ca2-6973-40cd-b34c-319b4f6e7a20) | — | — | — | — | — |
+| 2026-12-20 13:32 | [7a8455e5](https://yukon.org/submissions/7a8455e5-6d2a-43a5-8c20-7d1174c6f6cd) | — | — | — | — | — |
