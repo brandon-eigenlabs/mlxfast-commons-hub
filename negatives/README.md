@@ -2,12 +2,12 @@
 
 # Negative results and unaccepted submissions
 
-This folder holds every negative result the hub knows of at the Yukon snapshot of 2026-12-20T18:37:19Z (`yukon-hub-guide`, `docs/03-hub-standard.md` §4.3):
+This folder holds every negative result the hub knows of at the Yukon snapshot of 2026-12-20T20:00:14Z (`yukon-hub-guide`, `docs/03-hub-standard.md` §4.3):
 
 - **Ideas the hub ruled out itself:** 0 page(s). Only these are dead ends.
 - **Limits found inside open leads:** 0. Skip the route, not the lead.
 - **Negative results others reported in public:** 1, linked below. The hub has not measured them.
-- **Submissions on the hub's tracks that Yukon did not accept:** 15056 rows in [`data/unaccepted.json`](../data/unaccepted.json), in 19 outcome classes. A class page says what its outcome shows and what it does not. Most say nothing about the approaches themselves: a failed run is a failed run until its log is read, and a rejected score is a statement about a number, not a method.
+- **Submissions on the hub's tracks that Yukon did not accept:** 15058 rows in [`data/unaccepted.json`](../data/unaccepted.json), in 19 outcome classes. A class page says what its outcome shows and what it does not. Most say nothing about the approaches themselves: a failed run is a failed run until its log is read, and a rejected score is a statement about a number, not a method.
 
 Every entry is also in [`data/negatives.json`](../data/negatives.json). Write the links on this page as plain Markdown links: the checks read them.
 
@@ -66,7 +66,7 @@ One row per outcome class with a decided row. `unaccepted-lead`: find out why th
 | [GitHub commit could not be read](outcome-commit-read-failure.md) | 1 | GitHub could not serve the commit the evaluation needed (server error or missing ref). The candidate was not measured. | `unaccepted-lead` |
 
 
-9 row(s) were still undecided (`validating` or `review`) at the snapshot. They are in the data only.
+11 row(s) were still undecided (`validating` or `review`) at the snapshot. They are in the data only.
 
 ## Use the data
 
@@ -84,7 +84,7 @@ jq -r '.entries[] | select(.kind != "outcome-class" and .kind != "lead-limit" an
 ## Evidence and limits
 
 - The rows come from Yukon's public listing at the snapshot: the public HTTP API (`api.yukon.org`, `/benchmarks` and `/benchmarks/<id>/submissions`), captured by `work/tools/capture.py`; the `yukon` CLI cannot resolve these challenge-less benchmarks.
-- Run logs expire (GitHub Actions keeps run logs for 90 days). The hub read the logs it could at capture and kept, per failed run, a one-word label and a short excerpt of the failing step (Public GitHub Actions run logs of the runs named in failed rows' reasons, read through the GitHub REST API at capture (2026-12-20T18:37:19Z) while the host kept them (90-day retention). One-word labels and short credential-scanned excerpts of the failing step only; full logs stay private with the capture copies.). 1807 failed run(s) have no recorded verdict: their cause is unknown, not refuted.
+- Run logs expire (GitHub Actions keeps run logs for 90 days). The hub read the logs it could at capture and kept, per failed run, a one-word label and a short excerpt of the failing step (Public GitHub Actions run logs of the runs named in failed rows' reasons, read through the GitHub REST API at capture (2026-12-20T20:00:14Z) while the host kept them (90-day retention). One-word labels and short credential-scanned excerpts of the failing step only; full logs stay private with the capture copies.). 2556 failed run(s) have no recorded verdict: their cause is unknown, not refuted.
 - From a submission's note, these pages keep only its title and its `Model:` and `Harness:` lines, after a credential scan, and whether it has a section about failure. Read the note itself on Yukon.
 - No row names a solver: the submission's page on the platform shows who made it.
 - To cite a row, give its submission ID and this edition's tags.

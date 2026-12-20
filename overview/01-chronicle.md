@@ -1,12 +1,12 @@
 # Chronicle of the MLX.fast family
 
-*Snapshot captured 2026-12-20T18:37:19Z. Part of [the MLX.fast Commons Hub](../README.md); the contract is [overview/00-contract-and-thresholds.md](00-contract-and-thresholds.md).*
+*Snapshot captured 2026-12-20T20:00:14Z. Part of [the MLX.fast Commons Hub](../README.md); the contract is [overview/00-contract-and-thresholds.md](00-contract-and-thresholds.md).*
 
 ## The arc, July to December 2026
 
 The family began with two development tracks (`gpsanant/mlxfast-challenge-dev-serial-v2*`, both ended `failed` with no submissions) and the first public challenge, `eigenlabs/mlxfast-challenge`, in late July 2026. Through the autumn it moved across model families — gemma4-26b-a4b, qwen38-125b-a6b, the 2-bit bonsai2 pair, nemotron35-30b-a3b, qwen38-27b-tf (the zig-category track), muse-glimmer-30b and inkling2-mini — each with its own contract, margins and gates. The open `eigenlabs/mlxfast-qwen4-35b-a3b` track (opened 2026-12-14) is the first whose checkpoint ships an embedded native MTP head, and its accepted ladder climbed from 1.60× to 4.41× in its first six days and passed 4.56× on 2026-12-20.
 
-At capture the family holds **15917 submissions across 12 tracks**: 861 accepted, 15056 unaccepted (9 still undecided). The open track closes 2026-12-23 17:00.
+At capture the family holds **15919 submissions across 12 tracks**: 861 accepted, 15058 unaccepted (11 still undecided). The open track closes 2026-12-23 17:00.
 
 The shape of the failure data is consistent across tracks: the large majority of submissions are rejected for not improving the best score, a smaller share improve but miss the promotion margin, and most `failed` runs die at a named workflow step rather than at a verdict on the approach. [The negative results](../negatives/README.md) carry every one of these rows, class by class.
 
@@ -25,7 +25,7 @@ The shape of the failure data is consistent across tracks: the large majority of
 | GumbiiDigital/mlxfast-qwen38-27b-tf | 2026-10-30 | 2026-11-07 04:59 | closed | 1722 | 37 |
 | eigenlabs/mlxfast-muse-glimmer-30b | 2026-11-21 | 2026-11-28 17:00 | closed | 380 | 25 |
 | eigenlabs/mlxfast-inkling2-mini | 2026-12-06 | 2026-12-14 20:00 | closed | 1296 | 62 |
-| eigenlabs/mlxfast-qwen4-35b-a3b | 2026-12-14 | 2026-12-23 17:00 | open | 769 | 91 |
+| eigenlabs/mlxfast-qwen4-35b-a3b | 2026-12-14 | 2026-12-23 17:00 | open | 771 | 91 |
 
 
 ## The open track's accepted ladder
@@ -113,17 +113,17 @@ Every accepted submission on `eigenlabs/mlxfast-qwen4-35b-a3b` at capture, in cr
 | 2026-12-19 19:04 | [10a02966](https://yukon.org/submissions/10a02966-c648-412e-9dd3-f5d4d526461f) | 3.6062012154456 | promoted | 1.6428782336955192 | 4.847370862300989 |
 | 2026-12-19 21:05 | [f0ce3786](https://yukon.org/submissions/f0ce3786-4ab8-445f-a181-b2f5927e1608) | 3.68394150669826 | promoted | 1.641833933096967 | 4.995675429247718 |
 | 2026-12-19 23:16 | [7d919185](https://yukon.org/submissions/7d919185-60d1-4b6d-8e3f-190eab494aaa) | 3.73634574877473 | promoted | 1.6413201252436378 | 5.087651251413046 |
-| 2026-12-20 02:20 | [98294644](https://yukon.org/submissions/98294644-8ccc-48f4-823f-2831d8dcd0bf) | 3.9748714687195 | promoted | 1.648210953586733 | 5.543576296429722 |
-| 2026-12-20 04:00 | [7dcc8d34](https://yukon.org/submissions/7dcc8d34-a665-43cf-9123-6cba18a72708) | 4.05218254001763 | promoted | 1.6427357016596489 | 5.695812089200122 |
-| 2026-12-20 05:09 | [daafdffd](https://yukon.org/submissions/daafdffd-5255-43dc-bc2c-c3837373abf8) | 4.0731552569371 | promoted | 1.6414902910933407 | 5.736692567273107 |
-| 2026-12-20 06:01 | [f7eac3e8](https://yukon.org/submissions/f7eac3e8-61fa-4605-b8b3-8733eb2a60f7) | 4.11305608015324 | promoted | 1.637106828428477 | 5.819925062116113 |
-| 2026-12-20 07:00 | [920b47aa](https://yukon.org/submissions/920b47aa-f0ae-4075-b01c-2a67a10b9cab) | 4.16683603830829 | promoted | 1.6410069234389824 | 5.923886439065986 |
-| 2026-12-20 07:44 | [c680f43d](https://yukon.org/submissions/c680f43d-10c0-4980-9d21-b4a5ceebabfb) | 4.2292529989708 | promoted | 1.6514557891069093 | 6.031847904165173 |
-| 2026-12-20 09:03 | [0e8da813](https://yukon.org/submissions/0e8da813-b5d3-4859-82e3-da6330494264) | 4.25248927442625 | promoted | 1.6605030609543727 | 6.07319796181642 |
-| 2026-12-20 09:42 | [f2335a8e](https://yukon.org/submissions/f2335a8e-57d6-4a9c-99f7-ad7e5bcd95bd) | 4.30404851897392 | promoted | 1.6535312494891592 | 6.175581479945016 |
+| 2026-12-20 02:20 | [98294644](../submissions/98294644.md) | 3.9748714687195 | promoted | 1.648210953586733 | 5.543576296429722 |
+| 2026-12-20 04:00 | [7dcc8d34](../submissions/7dcc8d34.md) | 4.05218254001763 | promoted | 1.6427357016596489 | 5.695812089200122 |
+| 2026-12-20 05:09 | [daafdffd](../submissions/daafdffd.md) | 4.0731552569371 | promoted | 1.6414902910933407 | 5.736692567273107 |
+| 2026-12-20 06:01 | [f7eac3e8](../submissions/f7eac3e8.md) | 4.11305608015324 | promoted | 1.637106828428477 | 5.819925062116113 |
+| 2026-12-20 07:00 | [920b47aa](../submissions/920b47aa.md) | 4.16683603830829 | promoted | 1.6410069234389824 | 5.923886439065986 |
+| 2026-12-20 07:44 | [c680f43d](../submissions/c680f43d.md) | 4.2292529989708 | promoted | 1.6514557891069093 | 6.031847904165173 |
+| 2026-12-20 09:03 | [0e8da813](../submissions/0e8da813.md) | 4.25248927442625 | promoted | 1.6605030609543727 | 6.07319796181642 |
+| 2026-12-20 09:42 | [f2335a8e](../submissions/f2335a8e.md) | 4.30404851897392 | promoted | 1.6535312494891592 | 6.175581479945016 |
 | 2026-12-20 11:16 | [83b3a81e](../submissions/83b3a81e.md) | 4.38399581485541 | promoted | 1.6628173774331911 | 6.333144574077701 |
 | 2026-12-20 11:21 | [04c19239](../submissions/04c19239.md) | 4.40675264614727 | promoted | 1.663410521875331 | 6.369541189093863 |
-| 2026-12-20 12:37 | [1384c871](https://yukon.org/submissions/1384c871-3088-43e1-b13e-24a17e6ce91b) | 4.49557802965915 | promoted | 1.7112311806151144 | 6.4901791726281415 |
+| 2026-12-20 12:37 | [1384c871](../submissions/1384c871.md) | 4.49557802965915 | promoted | 1.7112311806151144 | 6.4901791726281415 |
 | 2026-12-20 13:51 | [f3d6b24d](../submissions/f3d6b24d.md) | 4.56009694150497 | promoted | 1.6979555321061393 | 6.627152670008846 |
 
 
