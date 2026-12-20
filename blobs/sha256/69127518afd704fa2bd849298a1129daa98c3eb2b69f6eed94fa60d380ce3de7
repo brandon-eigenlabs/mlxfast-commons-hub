@@ -1,0 +1,309 @@
+{
+  "schema": "yukon-commons-negatives/1",
+  "challenge": "yukon/mlxfast",
+  "as_of": "2026-12-20",
+  "licence": "CC0-1.0",
+  "negatives": [
+    {
+      "id": "outcome-no-improvement",
+      "title": "Score did not improve the current best",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-no-improvement.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs were accepted as improvements of the best score at judgment time.",
+      "revisit_if": "The best score moves, or the approach is combined with other changes. A rejected score is a statement about one run against one incumbent, not about the approach.",
+      "leads": [
+        "mtp-draft-depth"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "no-improvement",
+      "rows": 9958
+    },
+    {
+      "id": "outcome-below-margin",
+      "title": "Improved, but below the promotion margin",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-below-margin.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs cleared the track's required improvement margin at judgment time.",
+      "revisit_if": "A larger gain from the same direction, a combination with another improvement, or a track with a smaller margin.",
+      "leads": [
+        "thermal-noise-vs-margin"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "below-margin",
+      "rows": 1078
+    },
+    {
+      "id": "outcome-no-code-changes",
+      "title": "No code changes in the submission",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-no-code-changes.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these submissions contained code changes against the base.",
+      "revisit_if": "Resubmit with an actual edit inside the track's editable paths.",
+      "leads": [
+        "failure-log-triage"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "no-code-changes",
+      "rows": 78
+    },
+    {
+      "id": "outcome-cancelled-by-submitter",
+      "title": "Cancelled by the submitter",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-cancelled-by-submitter.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs reached a verdict.",
+      "revisit_if": "The same approach resubmitted and allowed to finish.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "cancelled-by-submitter",
+      "rows": 1281
+    },
+    {
+      "id": "outcome-run-step-failure",
+      "title": "Workflow failed at a named step",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-run-step-failure.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs completed their benchmark workflow.",
+      "revisit_if": "The cause is identified and fixed. Setup, toolchain and runner-disk failures say nothing about the candidate; correctness and gate failures say the candidate broke a contract, not that its idea is wrong.",
+      "leads": [
+        "failure-log-triage"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "run-step-failure",
+      "rows": 2262
+    },
+    {
+      "id": "outcome-run-failure-unscoped",
+      "title": "Workflow failed without a named step",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-run-failure-unscoped.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs completed their benchmark workflow.",
+      "revisit_if": "The run log identifies the cause; treat as for the named-step class.",
+      "leads": [
+        "failure-log-triage"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "run-failure-unscoped",
+      "rows": 122
+    },
+    {
+      "id": "outcome-run-cancelled",
+      "title": "Workflow cancelled by the platform",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-run-cancelled.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs reached a verdict.",
+      "revisit_if": "Resubmit when runner contention or the cancelling condition is gone.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "run-cancelled",
+      "rows": 11
+    },
+    {
+      "id": "outcome-run-timeout",
+      "title": "Workflow timed out",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-run-timeout.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs finished within the workflow's time budget.",
+      "revisit_if": "The candidate's slow path is bounded, or the hang is shown to be environmental.",
+      "leads": [
+        "failure-log-triage"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "run-timeout",
+      "rows": 53
+    },
+    {
+      "id": "outcome-dispatch-failure",
+      "title": "Workflow never dispatched or never appeared",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-dispatch-failure.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs started their benchmark workflow.",
+      "revisit_if": "Resubmit; this is a platform-side failure, not a measurement.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "dispatch-failure",
+      "rows": 10
+    },
+    {
+      "id": "outcome-pr-create-failure",
+      "title": "Submission pull request could not be created",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-pr-create-failure.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these submissions reached evaluation.",
+      "revisit_if": "Fix the packaging (shorter note body/title) and resubmit the same code.",
+      "leads": [
+        "failure-log-triage"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "pr-create-failure",
+      "rows": 49
+    },
+    {
+      "id": "outcome-branch-push-failure",
+      "title": "Candidate branch could not be pushed or created",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-branch-push-failure.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these submissions reached evaluation.",
+      "revisit_if": "Resubmit; transient git/GitHub failures are not measurements.",
+      "leads": [
+        "failure-log-triage"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "branch-push-failure",
+      "rows": 39
+    },
+    {
+      "id": "outcome-token-failure",
+      "title": "GitHub installation token could not be created",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-token-failure.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these submissions reached evaluation.",
+      "revisit_if": "Resubmit once the platform's GitHub App installation is healthy.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "token-failure",
+      "rows": 14
+    },
+    {
+      "id": "outcome-github-read-failure",
+      "title": "GitHub read or artifact download failed",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-github-read-failure.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs completed their evaluation.",
+      "revisit_if": "Resubmit; check the run link to see whether the benchmark itself finished.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "github-read-failure",
+      "rows": 4
+    },
+    {
+      "id": "outcome-signature-failure",
+      "title": "Submission commit signature not verified",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-signature-failure.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these submissions passed the commit-signature gate.",
+      "revisit_if": "Sign the submission commit with a key GitHub verifies for the submitting account, and resubmit.",
+      "leads": [
+        "failure-log-triage"
+      ],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "signature-failure",
+      "rows": 1
+    },
+    {
+      "id": "outcome-platform-enospc",
+      "title": "Runner or platform disk full (ENOSPC)",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-platform-enospc.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs completed on a healthy runner.",
+      "revisit_if": "Resubmit when the runner's disk is healthy; smaller submission archives also help.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "platform-enospc",
+      "rows": 70
+    },
+    {
+      "id": "outcome-platform-error",
+      "title": "Platform error before measurement",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-platform-error.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs reached measurement.",
+      "revisit_if": "Resubmit; platform-side failures are not measurements.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "platform-error",
+      "rows": 2
+    },
+    {
+      "id": "outcome-archive-empty",
+      "title": "Submission archive contained no files",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-archive-empty.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these submissions carried any code at all.",
+      "revisit_if": "Resubmit with the intended files in the archive.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "archive-empty",
+      "rows": 1
+    },
+    {
+      "id": "outcome-manifest-invalid",
+      "title": "Benchmark manifest invalid or missing",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-manifest-invalid.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these runs started from a valid benchmark manifest.",
+      "revisit_if": "The manifest is restored at the pinned ref; resubmit.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "manifest-invalid",
+      "rows": 1
+    },
+    {
+      "id": "outcome-commit-read-failure",
+      "title": "GitHub commit could not be read",
+      "kind": "outcome-class",
+      "page": "negatives/outcome-commit-read-failure.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "That these submissions' commits were readable at evaluation time.",
+      "revisit_if": "Resubmit; transient GitHub read failures are not measurements.",
+      "leads": [],
+      "cites": [],
+      "submissions": [],
+      "outcome_class": "commit-read-failure",
+      "rows": 1
+    },
+    {
+      "id": "reported-dflash-decoder",
+      "title": "The dflash speculative decoder fails closed on the open qwen4 track (reported)",
+      "kind": "reported",
+      "page": "negatives/reported-dflash-decoder.md",
+      "status": "unaccepted-lead",
+      "claim_ruled_out": "The organizer's day-0 note reports that setting spec.decoder to dflash fails closed in setup/declaration validation with zero uploaded artifacts and zero promotions; the hub has not measured this itself.",
+      "revisit_if": "The track's pinned-decoder gate changes to admit dflash, or a successor track pins it.",
+      "leads": [
+        "mtp-draft-depth"
+      ],
+      "cites": [],
+      "submissions": [
+        "6656e5f6-e29e-4b35-9a0f-f82f54af86f0"
+      ],
+      "url": "https://yukon.org/submissions/6656e5f6-e29e-4b35-9a0f-f82f54af86f0"
+    }
+  ]
+}
