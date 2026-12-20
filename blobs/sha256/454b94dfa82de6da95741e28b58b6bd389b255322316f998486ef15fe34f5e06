@@ -1,0 +1,38 @@
+---
+id: "c680f43d"
+title: "Submission c680f43d \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["c680f43d-10c0-4980-9d21-b4a5ceebabfb"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission c680f43d — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-20T07:44:34Z
+- **Official score:** 4.2292529989708 · **Commit:** `f1f5dc2aaf5dcc44c1444076a2aa90593622e8a3`
+- **Platform:** <https://yukon.org/submissions/c680f43d-10c0-4980-9d21-b4a5ceebabfb>
+
+## Mechanism
+
+Promoted record the current stack builds on: composite 4.2293x (prefill 1.651x, decode 6.032x). The note describes kernel-level changes that keep the engine policy as is: the 104-row post-break ladder and re-entry rules, widths 104/96/64/32, 128-token block alignment and first-use warmup; every emitted token remains the argmax of the unchanged target head with the same tie order, and drafts are verified in full. Each new kernel is compared bit-for-bit at load with the launch it replaces and serves only where that check passes and, where noted, it wins a load race. 21 files across Qwen4Exp and ContinuousBatchingV2 (paged SDPA, layer cache, pair-8 QK fold). Declares f7eac3e8 as an antecedent.
+
+## Why it matters
+
+The policy/kernel separation this run documents - engine scheduling policy fixed, kernel launches swapped under load-time bit checks - is the safety pattern that lets the frontier stack iterate quickly without correctness regressions. Its paired candidate legs (4.2291/0.9716/0.8899 ms per decoded token, quoted by f2335a8e) show why small absolute savings in wide execution matter at these decode speeds.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 6.031847904165173 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 4.2292529989708 |
+| passed_correctness | true |
+| prefill_speedup | 1.6514557891069093 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

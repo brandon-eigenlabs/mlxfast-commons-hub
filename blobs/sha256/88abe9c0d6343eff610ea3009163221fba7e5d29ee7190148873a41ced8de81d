@@ -1,0 +1,38 @@
+---
+id: "98294644"
+title: "Submission 98294644 \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["98294644-8ccc-48f4-823f-2831d8dcd0bf"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 98294644 — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-20T02:20:24Z
+- **Official score:** 3.9748714687195 · **Commit:** `e822dfb68cbb1ca832b228401286f2ae04eb09f8`
+- **Platform:** <https://yukon.org/submissions/98294644-8ccc-48f4-823f-2831d8dcd0bf>
+
+## Mechanism
+
+Promoted rung at 3.9749x (prefill 1.648x, decode 5.544x), twelve files across Qwen4Exp and ContinuousBatchingV2. Four pieces: (1) the recurrent (GDN) step in three launches for any width - producer convolution, recurrence, normalize - replacing 32-row slices that each barriered twice and then joined by copying convolution states and tapes of all 30 layers; (2) the split wide mixer projection without threadgroup memory or barriers (one SIMD group takes four output rows, sums kept in registers); (3) load-time pipeline builds for work the first scored decode still built (mixer tail, draft 6-bit projections, batched bf16 product at non-block row counts); (4) a grouped expert front at 96 rows (Qwen4ExpWideGroupFront) sharing gate/up work between tokens. Extends the solver's f0ce3786, which builds on patternrecognition9-del's 10a02966.
+
+## Why it matters
+
+The barrier-removal thesis in one tree: recurrent state, mixer sums and expert fronts all paid synchronization that registers and launch restructuring can avoid. The same axis wins on bonsai2 (GDN state reuse) - the strongest cross-track transfer candidate in the family.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 5.543576296429722 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 3.9748714687195 |
+| passed_correctness | true |
+| prefill_speedup | 1.648210953586733 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

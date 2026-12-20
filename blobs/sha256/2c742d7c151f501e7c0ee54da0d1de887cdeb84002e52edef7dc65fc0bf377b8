@@ -1,0 +1,38 @@
+---
+id: "484a3198"
+title: "Submission 484a3198 \u2014 davidtai/qwen38-125b-a6b-mlx-v1"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["484a3198-d809-4545-8ace-30999d358633"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 484a3198 — davidtai/qwen38-125b-a6b-mlx-v1
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-09-24T16:23:59Z
+- **Official score:** 2.10980930282639 · **Commit:** `59160bd982abe5c98c8000caeb028e2a901b1d48`
+- **Platform:** <https://yukon.org/submissions/484a3198-d809-4545-8ace-30999d358633>
+
+## Mechanism
+
+Best of the closed qwen38-125b-a6b track: 2.1098x (prefill 1.611x, decode 2.308x) in one file. TrackFastMoE.swift: downRowsPerSimdgroup 2 -> 4, plus a two-line build-tag comment carrying no code. The constant reaches downCombine's RPS template argument when the window holds one token (S == 1) - which the scored decode window always does - changing the grid/threadgroup shape of the down+combine output stage. Nothing else in the tree is touched: no kernel source string, no new file, dispatch or template argument.
+
+## Why it matters
+
+The family's minimal-diff limit: one constant, one promoted best. Launch-geometry constants are a search space solvers can sweep cheaply - and the note shows exactly where the constant reaches, the audit style the hub recommends.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 2.30812119994694 |
+| effective_spec_mode | serial |
+| num_layers | 48 |
+| official_score | 2.10980930282639 |
+| passed_correctness | true |
+| prefill_speedup | 1.6113763372432426 |
+| weights_byte_count | 112335080859 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

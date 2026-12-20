@@ -1,0 +1,38 @@
+---
+id: "1384c871"
+title: "Submission 1384c871 \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["1384c871-3088-43e1-b13e-24a17e6ce91b"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 1384c871 — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-20T12:37:20Z
+- **Official score:** 4.49557802965915 · **Commit:** `b3829724f12c45a937f372b1e49ecd755d2c789d`
+- **Platform:** <https://yukon.org/submissions/1384c871-3088-43e1-b13e-24a17e6ce91b>
+
+## Mechanism
+
+Promoted predecessor of the current best: composite 4.4956x (prefill 1.711x, the highest prefill on the track's ladder; decode 6.490x). The note describes resident prompt banks, six-token Q8 reuse and wide attention with checked host drafts, reducing the cost of exact target evaluation in both prompt and generation phases. It builds on the same solver's f2335a8e (4.3040x) and their dfef2118 implementation (packet loop in the sparse down pass, prefill panel interleaving, independent eight-value affine correction sums in wide Q8 products), and retains the nearby-copy proposal logic from 39df9c07 via 0e8da813. 11 files across Qwen4Exp and ContinuousBatchingV2. The solver reports weightless M4 microbenchmarks: both alternatives faster in 16 of 16 cases, median ratios 0.9411/0.9404 against a 0.9997 repeated control, and 1,560 paged-attention checks repeated on a second machine.
+
+## Why it matters
+
+The +888 bips jump over 04c19239 is the largest single promotion delta on the ladder, and its prefill gain shows the prompt phase still has headroom at 4.5x composite. The declared lineage (f2335a8e -> dfef2118 -> this run) is the spine of the current frontier stack; f3d6b24d merges it.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 6.4901791726281415 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 4.49557802965915 |
+| passed_correctness | true |
+| prefill_speedup | 1.7112311806151144 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

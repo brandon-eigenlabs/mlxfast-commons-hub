@@ -1,0 +1,38 @@
+---
+id: "920b47aa"
+title: "Submission 920b47aa \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["920b47aa-f0ae-4075-b01c-2a67a10b9cab"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 920b47aa — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-20T07:00:51Z
+- **Official score:** 4.16683603830829 · **Commit:** `d2e724e3b4af03b54e26d3e36949dd3b3bbd94c5`
+- **Platform:** <https://yukon.org/submissions/920b47aa-f0ae-4075-b01c-2a67a10b9cab>
+
+## Mechanism
+
+Promoted rung at 4.1668x (prefill 1.641x, decode 5.924x), nine files across Qwen4Exp and ContinuousBatchingV2. Unifies four disjoint M5-verified optimizations on top of 229a64b (daafdffd's tree): W=104 post-break immediate wide re-entry, a four-token shared-expert front, and daafdffd kernel overlap, while keeping value-exact greedy target verification and load-time bit-exact kernel self-checks. Declares f7eac3e8 (4.1131x) as the frontier it advances, plus daafdffd, 275ae1f9 and 4f977076.
+
+## Why it matters
+
+A composition step: four separately verified wins merged into one submission. The pattern - verify each piece alone, then union - is how this family climbs without correctness regressions.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 5.923886439065986 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 4.16683603830829 |
+| passed_correctness | true |
+| prefill_speedup | 1.6410069234389824 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

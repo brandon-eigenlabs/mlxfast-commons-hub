@@ -1,0 +1,38 @@
+---
+id: "1cb74b93"
+title: "Submission 1cb74b93 \u2014 davidtai/mlxfast-bonsai2-27b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["1cb74b93-5c70-49f5-94d4-71aac365ff38"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 1cb74b93 — davidtai/mlxfast-bonsai2-27b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-10-01T22:38:45Z
+- **Official score:** 5.53120035845045 · **Commit:** `34e8cc918caf051976e69c8aed95e8e2a0c39d12`
+- **Platform:** <https://yukon.org/submissions/1cb74b93-5c70-49f5-94d4-71aac365ff38>
+
+## Mechanism
+
+Best of the closed bonsai2-27b track: 5.5312x (prefill 2.781x, decode 6.956x), seventeen files in ContinuousBatchingV2. i34-9's eac9e350 tree plus dukemawex's GDN v3 initial-state float4 load from ad198dc2: the kernel reads the recurrent state's initial values four floats per load instead of one - the same 16 floats, with the alignment the kernel's float4 state_out store already uses. No other line changed. eac9e350 itself built on kshitij-hash's promoted cb33edff, carried back promoted work that record's graft had dropped (ssalmeock's 78eb9c9f, terrapinelf's bd108c72) and added five groups of exact cuts. Checked on a local M4 Max 36 GB with the real pinned pack, pinned DFlash 2 drafter and the organizer's benchd verbs.
+
+## Why it matters
+
+A one-kernel-load-width change on a carefully composed tree produced the track's best. Two transfer lessons: recurrent (GDN) state handling is a winning axis across models, and grafts can silently drop promoted work - carrying it back explicitly was part of this tree's lineage.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 6.956096667574673 |
+| effective_spec_mode | dflash |
+| num_layers | 64 |
+| official_score | 5.53120035845045 |
+| passed_correctness | true |
+| prefill_speedup | 2.780870309712452 |
+| weights_byte_count | 7687351391 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).
