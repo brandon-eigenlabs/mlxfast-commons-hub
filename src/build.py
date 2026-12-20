@@ -1,0 +1,128 @@
+"""Create the standalone MLX.fast reader from a pair of already verified tags, without network access.
+
+Usage: HUB=<store clone> DEST=<out dir> python3 build.py <edition-number>
+Every byte inlined is hash-checked against BOTH the wiki-NNN reading tree and
+the edition-NNN store blobs, and the member list is checked against the signed
+approval statement named in the tag. Mirrors the sibling hubs' library build.
+"""
+import json, sys, os, re, hashlib, subprocess
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+repo = Path(os.environ.get("HUB", here.parent.parent.parent / "mlxfast-commons-hub")).resolve()
+config = json.loads((here.parent / "config.json").read_text())
+ed = int(sys.argv[1]); code = f"{ed:03}"
+wiki = f"wiki-{code}"; store = "edition-" + code
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(repo), *args])
+
+def at(ref, file):
+    return git("show", ref + ":" + file)
+
+tag = git("cat-file", "-p", store).decode()
+edition = re.search(r"\nEdition ([0-9a-f]{64})\n", tag)[1]
+approval = re.search(r"\nApproval ([0-9a-f]{64})\n", tag)[1]
+inv_tag = re.search(r"\nInventory sha256:([0-9a-f]{64})\n", tag)[1]
+sig = [p for p in git("ls-tree", "-r", "--name-only", store).decode().splitlines()
+       if p.endswith("/" + approval)]
+assert len(sig) == 1, "approval statement must appear exactly once in the store tag"
+j = json.loads(at(store, sig[0]))["body"]
+
+inv_bytes = at(wiki, "inventory.json")
+dig = "sha256:" + hashlib.sha256(inv_bytes).hexdigest()
+assert dig == "sha256:" + inv_tag, "tag inventory digest mismatch"
+inv = json.loads(inv_bytes)
+files = {m["path"]: m["content"] for m in inv["files"]}
+assert len(files) == len(inv["files"]), "duplicate inventory path"
+files["inventory.json"] = dig
+signed = j["contents"]["members"]
+from collections import Counter
+want = Counter((m["role"], m["content"]) for m in signed)
+have = Counter((m["role"], m["content"]) for m in inv["files"])
+have[("inventory", dig)] += 1
+assert want == have, "signed member list differs from the inventory"
+assert at(store, "blobs/sha256/" + dig[7:]) == inv_bytes, "inventory blob mismatch"
+
+def verified_bytes(f):
+    b = at(wiki, f)
+    assert "sha256:" + hashlib.sha256(b).hexdigest() == files[f], "wiki hash mismatch: " + f
+    assert at(store, "blobs/sha256/" + files[f][7:]) == b, "store blob mismatch: " + f
+    return b
+
+def get(f):
+    return json.loads(verified_bytes(f))
+
+frontier = get("data/frontier.json")
+lineage = get("data/submissions.json")
+leads = get("data/leads.json")
+research = get("data/bibliography.json")
+negatives = get("data/negatives.json")
+unaccepted = get("data/unaccepted.json")
+graph = get("data/semantic-graph.jsonld")["@graph"]
+
+assert frontier["schema"] == "yukon-commons-frontier/1"
+assert lineage["schema"] == "yukon-commons-submissions/1"
+assert leads["schema"] == "yukon-commons-leads/1"
+assert research["schema"] == "yukon-commons-bibliography/1"
+assert negatives["schema"] == "yukon-commons-negatives/1"
+assert unaccepted["schema"] == "yukon-commons-unaccepted/1"
+assert frontier["challenge"] == config["challenge_slug"]
+
+# concepts from the semantic graph: id from rc:path, neighbours via urn -> path
+by_urn = {}
+for n in graph:
+    path = n.get("rc:path", "")
+    if path:
+        by_urn[n["@id"]] = path
+topics = {}
+for n in graph:
+    if n.get("@type") != "skos:Concept":
+        continue
+    path = n.get("rc:path", "")
+    cid = path.split("/")[-1][:-3]
+    neighbors = []
+    for rel in n.get("rc:relations", []):
+        tpath = by_urn.get(rel.get("target"), "")
+        if tpath.startswith("concepts/") and tpath != path:
+            neighbors.append(tpath.split("/")[-1][:-3])
+    meaning = n.get("skos:definition") or n.get("dct:description") or ""
+    topics[cid] = dict(title=n.get("dct:title", cid), meaning=meaning,
+                       neighbors=sorted(set(neighbors)))
+assert all("concepts/" + cid + ".md" in files for cid in topics)
+assert all("papers/" + p["id"] + ".md" in files for p in research["entries"])
+assert all("leads/" + l["id"] + ".md" in files for l in leads["leads"])
+assert all(e["page"] in files for e in negatives["negatives"])
+assert len(set(s["submission_id"][:8] for s in frontier["accepted_submissions"])) == len(frontier["accepted_submissions"])
+assert len(unaccepted["rows"]) == sum(c["rows"] for c in unaccepted["classes"])
+assert all(r["outcome_class"] in {c["id"] for c in unaccepted["classes"]} for r in unaccepted["rows"])
+
+d = dict(
+    edition=code, approval=approval, digest=edition, inventory=dig,
+    snapshot=frontier["captured_at"],
+    repo=config["owner"] + "/" + config["repo_name"],
+    challenge_title=config["challenge_title"],
+    live=config["live_focus_track"],
+    tracks=frontier["tracks"],
+    submissions=frontier["accepted_submissions"],
+    nodes=lineage["nodes"],
+    leads=leads["leads"],
+    papers=research["entries"],
+    negatives=negatives["negatives"],
+    classes=unaccepted["classes"],
+    rows=unaccepted["rows"],
+    topics=topics,
+    notes=[k[12:-3] for k in files if k.startswith("submissions/") and k.endswith(".md")],
+)
+packed = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("&", r"\u0026").replace("<", r"\u003c").replace(">", r"\u003e")
+template = (here / "index.tpl").read_text()
+output = (template.replace("@@CODE@@", code)
+          .replace("@@CSS@@", (here / "library.css").read_text())
+          .replace("@@JS@@", (here / "library.js").read_text())
+          .replace("@@JSON@@", packed))
+assert not re.search(r"/Users/|/private/|PRIVATE KEY|YUKON_API_TOKEN|@@[A-Z]+@@", output)
+target = Path(os.environ.get("DEST", here / "publish"))
+target.mkdir(parents=True, exist_ok=True)
+(target / "index.html").write_text(output, encoding="utf-8")
+print(code, len(output.encode()), "bytes",
+      len(d["submissions"]), "accepted", len(d["rows"]), "unaccepted", len(topics), "concepts")
