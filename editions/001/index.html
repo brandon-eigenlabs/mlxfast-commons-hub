@@ -298,7 +298,7 @@ const disclosure = (title, list) => list.length ? '<details><summary>' + esc(tit
 const pills = ids => ids && ids.length ? '<div class="pills">' + ids.map(id => '<a class="pill" href="#c/' + esc(id) + '">' + esc(tname(id)) + '</a>').join('') + '</div>' : '';
 const actions = arr => '<div class="actions">' + arr.filter(Boolean).join('') + '</div>';
 const stat = (field, value) => '<div><span>' + esc(field) + '</span><b>' + esc(value) + '</b></div>';
-const foot = () => '<footer class="foot"><p>Independent, AI-assisted research notes. Data captured ' + esc(data.snapshot) + '. Rankings can change; check ' + link('https://yukon.org', 'Yukon') + ' for current results. Failure rows name no solver; credit stays with accepted work.</p><p>' +
+const foot = () => '<footer class="foot"><p>This site is a generated reading aid, not signed content: nothing here is evidence — the signed edition is. Independent, AI-assisted research notes. Data captured ' + esc(data.snapshot) + '. Rankings can change; check ' + link('https://yukon.org', 'Yukon') + ' for current results. Failure rows name no solver; credit stays with accepted work.</p><p>' +
   'Edition ' + esc(code) + ' · approval ' + esc(short(data.approval)) + ' · inventory ' + esc(short(data.inventory.slice(7))) + ' — every record was hash-checked against the paired tags at build time. ' +
   link(gh + '/tree/edition-' + code, 'Signed edition ↗') + link(gh + '/tree/wiki-' + code, 'Wiki ↗') + link(wiki + 'COMMONS.md', 'Evidence boundaries ↗') + '</p></footer>';
 
