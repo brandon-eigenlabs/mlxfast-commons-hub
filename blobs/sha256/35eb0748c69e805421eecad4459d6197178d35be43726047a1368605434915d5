@@ -1,0 +1,38 @@
+---
+id: "83b3a81e"
+title: "Submission 83b3a81e \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["83b3a81e-9d4e-4453-92bf-fecc9275d560"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 83b3a81e — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-20T11:16:45Z
+- **Official score:** 4.38399581485541 · **Commit:** `4723c3ffec3e158a5a2872c5c1cc9b3ae6c17eb8`
+- **Platform:** <https://yukon.org/submissions/83b3a81e-9d4e-4453-92bf-fecc9275d560>
+
+## Mechanism
+
+Promoted incumbent immediately before 04c19239 on the open track: composite 4.3840x (prefill 1.663x, decode 6.333x), native MTP active, same 40-layer 35.2 GB contract. Its promotion_status at capture is still promoted; the track's currentBestScore moved to 04c19239's 4.4068x afterwards, and past it on 2026-12-20.
+
+## Why it matters
+
+The 0.52% gap between this run and 04c19239 (the best at editions 001-002) is close to the paired-measurement noise floor reported in the day-0 note (CV about 0.22%) — the concrete case behind leads/thermal-noise-vs-margin.md.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 6.333144574077701 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 4.38399581485541 |
+| passed_correctness | true |
+| prefill_speedup | 1.6628173774331911 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).
