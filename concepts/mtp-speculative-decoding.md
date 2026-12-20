@@ -23,4 +23,4 @@ Only the pinned embedded native `mtp` decoder at depths 1..3 is admitted. The or
 
 ## Where the headroom is
 
-The drafter is fixed; the orchestration is not. Draft-verify scheduling, the acceptance-rate behaviour of the native head on different prompt shapes, and the Metal kernels that run the draft and verify passes all sit inside the editable surface. The current best (4.4068×, decode 6.370×) shows how far decode acceleration can go once the kernels and batching cooperate with the drafter.
+The drafter is fixed; the orchestration is not. Draft-verify scheduling, the acceptance-rate behaviour of the native head on different prompt shapes, and the Metal kernels that run the draft and verify passes all sit inside the editable surface. The edition-001 best (4.4068×, decode 6.370×) showed how far decode acceleration can go once the kernels and batching cooperate with the drafter.

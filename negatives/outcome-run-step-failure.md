@@ -13,7 +13,9 @@ relations:
 
 # Outcome class: Workflow failed at a named step
 
-**2262 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**2263 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+
+Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
 ## What this class rules out
 
@@ -30,6 +32,8 @@ The cause is identified and fixed. Setup, toolchain and runner-disk failures say
 ## What remains open
 
 Whether the approach itself is sound: most of these runs never produced a score.
+
+If you tested one of these approaches, or know why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
 ### Reading the run log
 
@@ -2307,3 +2311,4 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-19 18:54 | [eb4d8e10](https://yukon.org/submissions/eb4d8e10-99d8-4394-99c6-6dacbef8d1f4) | — | — | Benchmark (benchd iterate --mode official, seal) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50530568441) | gate-fail |
 | 2026-12-20 10:26 | [675f9926](https://yukon.org/submissions/675f9926-3c36-4431-b8eb-3813fd50fba7) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50616737644) | gate-fail |
 | 2026-12-20 10:40 | [dfef2118](https://yukon.org/submissions/dfef2118-227f-463e-a2b3-b0b0885e94fb) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50617494761) | gate-fail |
+| 2026-12-20 14:44 | [7642c4fe](https://yukon.org/submissions/7642c4fe-9537-4635-a965-f3bb9ad8a4ea) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50640409214) | gate-fail |

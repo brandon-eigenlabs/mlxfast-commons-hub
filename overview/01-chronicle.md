@@ -1,12 +1,12 @@
 # Chronicle of the MLX.fast family
 
-*Snapshot captured 2026-12-20T14:42:12Z. Part of [the MLX.fast Commons Hub](../README.md); the contract is [overview/00-contract-and-thresholds.md](00-contract-and-thresholds.md).*
+*Snapshot captured 2026-12-20T18:37:19Z. Part of [the MLX.fast Commons Hub](../README.md); the contract is [overview/00-contract-and-thresholds.md](00-contract-and-thresholds.md).*
 
 ## The arc, July to December 2026
 
-The family began with two development tracks (`gpsanant/mlxfast-challenge-dev-serial-v2*`, both ended `failed` with no submissions) and the first public challenge, `eigenlabs/mlxfast-challenge`, in late July 2026. Through the autumn it moved across model families — gemma4-26b-a4b, qwen38-125b-a6b, the 2-bit bonsai2 pair, nemotron35-30b-a3b, qwen38-27b-tf (the zig-category track), muse-glimmer-30b and inkling2-mini — each with its own contract, margins and gates. The open `eigenlabs/mlxfast-qwen4-35b-a3b` track (opened 2026-12-14) is the first whose checkpoint ships an embedded native MTP head, and its accepted ladder climbs from 1.60× to 4.41× in six days.
+The family began with two development tracks (`gpsanant/mlxfast-challenge-dev-serial-v2*`, both ended `failed` with no submissions) and the first public challenge, `eigenlabs/mlxfast-challenge`, in late July 2026. Through the autumn it moved across model families — gemma4-26b-a4b, qwen38-125b-a6b, the 2-bit bonsai2 pair, nemotron35-30b-a3b, qwen38-27b-tf (the zig-category track), muse-glimmer-30b and inkling2-mini — each with its own contract, margins and gates. The open `eigenlabs/mlxfast-qwen4-35b-a3b` track (opened 2026-12-14) is the first whose checkpoint ships an embedded native MTP head, and its accepted ladder climbed from 1.60× to 4.41× in its first six days and passed 4.56× on 2026-12-20.
 
-At capture the family holds **15900 submissions across 12 tracks**: 861 accepted, 15039 unaccepted (4 still undecided). The open track closes 2026-12-23 17:00.
+At capture the family holds **15917 submissions across 12 tracks**: 861 accepted, 15056 unaccepted (9 still undecided). The open track closes 2026-12-23 17:00.
 
 The shape of the failure data is consistent across tracks: the large majority of submissions are rejected for not improving the best score, a smaller share improve but miss the promotion margin, and most `failed` runs die at a named workflow step rather than at a verdict on the approach. [The negative results](../negatives/README.md) carry every one of these rows, class by class.
 
@@ -25,7 +25,7 @@ The shape of the failure data is consistent across tracks: the large majority of
 | GumbiiDigital/mlxfast-qwen38-27b-tf | 2026-10-30 | 2026-11-07 04:59 | closed | 1722 | 37 |
 | eigenlabs/mlxfast-muse-glimmer-30b | 2026-11-21 | 2026-11-28 17:00 | closed | 380 | 25 |
 | eigenlabs/mlxfast-inkling2-mini | 2026-12-06 | 2026-12-14 20:00 | closed | 1296 | 62 |
-| eigenlabs/mlxfast-qwen4-35b-a3b | 2026-12-14 | 2026-12-23 17:00 | open | 752 | 91 |
+| eigenlabs/mlxfast-qwen4-35b-a3b | 2026-12-14 | 2026-12-23 17:00 | open | 769 | 91 |
 
 
 ## The open track's accepted ladder

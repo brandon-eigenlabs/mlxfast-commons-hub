@@ -3,9 +3,9 @@
   "challenge": "yukon/mlxfast",
   "challenge_id": "yukon/mlxfast",
   "source_repository": "https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine",
-  "evaluator_commit": "fb84269dc1d5e813817e515d54adc8062111c549",
+  "evaluator_commit": "193e3a152bdbec2cfe6e7370aa594fb687f28b79",
   "mode": "scalar",
-  "captured_at": "2026-12-20T14:42:12Z",
+  "captured_at": "2026-12-20T18:37:19Z",
   "licence": "CC0-1.0",
   "tracks": [
     {

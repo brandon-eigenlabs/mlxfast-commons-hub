@@ -15,6 +15,8 @@ relations:
 
 **1 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
+Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
+
 ## What this class rules out
 
 That these submissions passed the commit-signature gate.
@@ -30,6 +32,8 @@ Sign the submission commit with a key GitHub verifies for the submitting account
 ## What remains open
 
 Everything about the approach.
+
+If you tested one of these approaches, or know why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
 ## Related leads
 

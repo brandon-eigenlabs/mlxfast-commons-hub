@@ -15,6 +15,8 @@ relations:
 
 **122 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
+Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
+
 ## What this class rules out
 
 That these runs completed their benchmark workflow.
@@ -30,6 +32,8 @@ The run log identifies the cause; treat as for the named-step class.
 ## What remains open
 
 Whether the approach itself is sound.
+
+If you tested one of these approaches, or know why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
 ## Related leads
 

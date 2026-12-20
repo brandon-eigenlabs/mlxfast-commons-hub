@@ -23,4 +23,4 @@ PagedAttention's block tables remove KV fragmentation and enable copy-free shari
 
 ## Evidence in the family
 
-The accepted ladder of the open track climbs from 1.60× (declaration-only MTP enablement) to 4.41× with the same pinned drafter — the gain between those points lives in the model code, kernels and batching layer, not in the head itself. The hub has not attributed specific gains to specific edits; the case studies record what each accepted submission published.
+The accepted ladder of the open track climbed from 1.60× (declaration-only MTP enablement) to 4.41× in six days and passed 4.56× on 2026-12-20, with the same pinned drafter — the gain between those points lives in the model code, kernels and batching layer, not in the head itself. The hub has not attributed specific gains to specific edits; the case studies record what each accepted submission published.

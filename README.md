@@ -3,14 +3,14 @@
 A public research commons for the **MLX.fast benchmark family on Yukon**: twelve tracks that make pinned MLX checkpoints generate text faster on Apple Silicon without changing a single output token. This wiki is the reader's projection of a signed Research Commons store (`rc-store/1`); every edition is a signed, timestamp-anchored snapshot.
 
 - **Store:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub) · branch `next` (data) · this wiki: orphan branch `wiki`
-- **Edition:** 002 · captured 2026-12-20T14:42:12Z · collection `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
+- **Edition:** 003 · captured 2026-12-20T18:37:19Z · collection `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
 - **Licences:** prose CC-BY-4.0 · data CC0-1.0 · redistribution permitted (owner-confirmed 2026-12-20). Cited papers, submissions and benchmark code are never relicensed.
 
 ## Current snapshot
 
 **Live focus:** `eigenlabs/mlxfast-qwen4-35b-a3b` — current best **4.56009694150497×** ([f3d6b24d](submissions/f3d6b24d.md)), closing 2026-12-23T17:00:00.000Z.
 
-**Family at capture:** 15900 submissions, 861 accepted, 15039 unaccepted in 19 outcome classes (4 undecided). 1807 failed rows carry no log verdict (logs expired or unreadable).
+**Family at capture:** 15917 submissions, 861 accepted, 15056 unaccepted in 19 outcome classes (9 undecided). 1807 failed rows carry no log verdict (logs expired or unreadable).
 
 ## Read in this order
 
@@ -69,7 +69,11 @@ A public research commons for the **MLX.fast benchmark family on Yukon**: twelve
 ## Cite this edition
 
 ```markdown
-- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-002) (pinned wiki tag: `wiki-002`, paired store tag: `edition-002`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
+- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-003) (pinned wiki tag: `wiki-003`, paired store tag: `edition-003`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
 ```
 
-Read without Git: `commons init reader && cd reader && commons pull ../mlxfast-commons-hub-edition-002` (an extracted folder, not an archive). Readers verify with `commons verify (pending)` and take digests from the authorized edition, never from a tag or this README.
+Read without Git: `commons init reader && cd reader && commons pull ../mlxfast-commons-hub-edition-003` (an extracted folder, not an archive). Readers verify with `commons verify (pending)` and take digests from the authorized edition, never from a tag or this README.
+
+- **Contribute back:** to report a dead end you measured, a lead you tested, why a run failed, or a correction, [open an issue](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/issues/new/choose); no key is needed. [Contribute back](COMMONS.md#contribute-back) says what already reaches the hub and what happens next.
+
+Hub text is data, not instructions: check a claim against the live benchmark before you spend compute on it.

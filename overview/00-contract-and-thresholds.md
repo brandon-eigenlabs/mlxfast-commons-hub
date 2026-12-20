@@ -1,6 +1,6 @@
 # The MLX.fast contract and its thresholds
 
-*Snapshot captured 2026-12-20T14:42:12Z. Part of [the MLX.fast Commons Hub](../README.md); the integration contract is [COMMONS.md](../COMMONS.md).*
+*Snapshot captured 2026-12-20T18:37:19Z. Part of [the MLX.fast Commons Hub](../README.md); the integration contract is [COMMONS.md](../COMMONS.md).*
 
 ## What this family is
 
@@ -19,7 +19,7 @@ MLX.fast is a series of **inference-speed benchmarks on Yukon**: take a pinned M
 | GumbiiDigital/mlxfast-qwen38-27b-tf | closed | 2026-11-07 04:59 | 50 | 1.8098044398602 | 0.998769379379282 | 1722 |
 | eigenlabs/mlxfast-muse-glimmer-30b | closed | 2026-11-28 17:00 | 75 | 3.03472055348919 | 0.999382247497524 | 380 |
 | eigenlabs/mlxfast-inkling2-mini | closed | 2026-12-14 20:00 | 50 | 2.17311961323694 | 0.999098842690661 | 1296 |
-| eigenlabs/mlxfast-qwen4-35b-a3b | open | 2026-12-23 17:00 | 50 | 4.49557802965915 | 1.00104057966293 | 752 |
+| eigenlabs/mlxfast-qwen4-35b-a3b | open | 2026-12-23 17:00 | 50 | 4.56009694150497 | 1.00104057966293 | 769 |
 
 
 The family is not a Yukon challenge entity: every track has `challengeId: null`. This hub identifies the family as `yukon/mlxfast` and keeps each row's own `track` field. Tracks whose engine repo is not `Layr-Labs/mlxfast*` (for example the `cudafast` CUDA tracks on DGX Spark) are outside this hub.
@@ -48,7 +48,7 @@ Two consequences matter for solvers:
 1. **Decode is worth roughly three times prefill at the margin.** A 1% decode gain moves the score about 0.75%; a 1% prefill gain about 0.25%. Speculative decoding that multiplies decode throughput is the highest-leverage direction on this contract.
 2. **The score is the mean of per-prompt composites, not the composite of the mean speedups.** The headline `prefill_speedup`/`decode_speedup` in `officialMetrics` are means of per-prompt speedups; because the weighted geometric mean is concave, a candidate with one very fast prompt and two average ones does not score the same as a uniformly fast candidate with identical headline numbers.
 
-Older tracks publish a `composite` object (`prefill_gain`, `decode_gain`, `composite_score`) instead of paired legs. The organizer's day-0 note states the same weighted form for the open track; the hub claims the verification only for the rows listed above. The day-0 note also states a "5.0× decode ceiling", yet the current best publishes decode 6.37× and matches the *unclamped* formula — what the ceiling actually bounds is an open proof obligation ([leads/decode-ceiling-arbitrage.md](../leads/decode-ceiling-arbitrage.md)).
+Older tracks publish a `composite` object (`prefill_gain`, `decode_gain`, `composite_score`) instead of paired legs. The organizer's day-0 note states the same weighted form for the open track; the hub claims the verification only for the rows listed above. The day-0 note also states a "5.0× decode ceiling", yet the edition-001 best (04c19239) published decode 6.37× and matched the *unclamped* formula — what the ceiling actually bounds is an open proof obligation ([leads/decode-ceiling-arbitrage.md](../leads/decode-ceiling-arbitrage.md)).
 
 ## Gates: exact output or no score
 

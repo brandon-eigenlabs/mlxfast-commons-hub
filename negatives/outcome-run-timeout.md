@@ -15,6 +15,8 @@ relations:
 
 **53 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
+Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
+
 ## What this class rules out
 
 That these runs finished within the workflow's time budget.
@@ -30,6 +32,8 @@ The candidate's slow path is bounded, or the hang is shown to be environmental.
 ## What remains open
 
 Whether the approach is fast enough when it does not hang.
+
+If you tested one of these approaches, or know why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
 ## Related leads
 

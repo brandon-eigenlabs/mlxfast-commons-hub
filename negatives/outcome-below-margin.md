@@ -13,7 +13,9 @@ relations:
 
 # Outcome class: Improved, but below the promotion margin
 
-**1078 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**1080 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+
+Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
 ## What this class rules out
 
@@ -30,6 +32,8 @@ A larger gain from the same direction, a combination with another improvement, o
 ## What remains open
 
 How much headroom the approach still has; the published rows rarely carry the exact score, so the gap size is usually unknown.
+
+If you tested one of these approaches, or know why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
 ## Related leads
 
@@ -1119,3 +1123,5 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-20 10:00 | [657a330f](https://yukon.org/submissions/657a330f-7840-4ceb-83c1-a19a01a3d8cf) | — | — | short of 50 bips | — | — |
 | 2026-12-20 10:42 | [3df269be](https://yukon.org/submissions/3df269be-0334-472b-849c-466b0208e2cd) | — | — | short of 50 bips | — | — |
 | 2026-12-20 12:22 | [e51f2c67](https://yukon.org/submissions/e51f2c67-885f-406d-a2a6-c1b62e1bd1f7) | — | — | short of 50 bips | — | — |
+| 2026-12-20 14:56 | [a3105fdb](https://yukon.org/submissions/a3105fdb-7dc3-4dab-a090-6633e37e8fea) | — | — | short of 50 bips | — | — |
+| 2026-12-20 14:57 | [7b3c8d20](https://yukon.org/submissions/7b3c8d20-6db3-4935-9048-4bbe64ca3ac7) | — | — | short of 50 bips | — | — |

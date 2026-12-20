@@ -15,6 +15,8 @@ relations:
 
 **4 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
+Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
+
 ## What this class rules out
 
 That these runs completed their evaluation.
@@ -30,6 +32,8 @@ Resubmit; check the run link to see whether the benchmark itself finished.
 ## What remains open
 
 The approach's score: the run may have produced one that was lost in transit.
+
+If you tested one of these approaches, or know why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
 ## The runs
 
