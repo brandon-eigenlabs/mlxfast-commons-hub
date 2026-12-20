@@ -1,0 +1,346 @@
+{
+  "schema": "yukon-commons-bibliography/1",
+  "challenge": "yukon/mlxfast",
+  "as_of": "2026-12-20",
+  "licence": "CC0-1.0",
+  "rights_notice": "Original citation metadata and mappings only. Cited papers, repositories and their contents retain their original rights and are never relicensed by this hub.",
+  "entries": [
+    {
+      "id": "cai2024medusa",
+      "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+      "authors": [
+        "Tianle Cai",
+        "Yuhong Li",
+        "Zhengyang Geng",
+        "Hongwu Peng",
+        "Jason D. Lee",
+        "Deming Chen",
+        "Tri Dao"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2401.10774"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "Multiple decoding heads with tree attention can accelerate decoding without a separate draft model."
+        }
+      ],
+      "concepts": [
+        "mtp-speculative-decoding"
+      ],
+      "limitations": "Preprint; not admitted by the open track's pinned-decoder gate.",
+      "transfer_status": "context-only",
+      "relevance": "Medusa adds multiple decoding heads and tree attention for candidate verification. An alternative drafting architecture; the open mlxfast track admits only the pinned native MTP decoder, so Medusa-style heads are outside the current contract."
+    },
+    {
+      "id": "chen2023speculative",
+      "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+      "authors": [
+        "Charlie Chen",
+        "Sebastian Borgeaud",
+        "Geoffrey Irving",
+        "Jean-Baptiste Lespiau",
+        "Laurent Sifre",
+        "John Jumper"
+      ],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2302.01318"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "Speculative sampling can accelerate large-model decoding with a smaller drafter on the same hardware."
+        }
+      ],
+      "concepts": [
+        "mtp-speculative-decoding"
+      ],
+      "limitations": "Preprint; speedups were measured on TPU/GPU hardware, not Apple Silicon unified memory.",
+      "transfer_status": "foundational",
+      "relevance": "Speculative sampling accelerated Chinchilla-70B decoding with a 7B drafter on the same hardware. Establishes the accept/reject analysis and the wall-clock trade-offs that paired mlxfast measurement re-tests on Apple Silicon."
+    },
+    {
+      "id": "dao2022flashattention",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "authors": [
+        "Tri Dao",
+        "Daniel Y. Fu",
+        "Stefano Ermon",
+        "Atri Rudra",
+        "Christopher Ré"
+      ],
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2205.14135"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "IO-aware tiling of exact attention reduces memory traffic and speeds up attention."
+        }
+      ],
+      "concepts": [
+        "metal-kernel-optimization"
+      ],
+      "limitations": "Preprint; CUDA/SRAM tiling parameters do not transfer directly to Metal simdgroups and unified memory.",
+      "transfer_status": "context-only",
+      "relevance": "IO-aware exact attention that tiles computation to on-chip SRAM. The Metal kernels in the editable surface face the same memory-traffic problem on Apple Silicon, with different tile sizes, simdgroup primitives and unified-memory behaviour."
+    },
+    {
+      "id": "deepseek2024v3",
+      "title": "DeepSeek-V3 Technical Report",
+      "authors": [
+        "DeepSeek-AI"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2412.19437"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "A large MoE model can ship a multi-token-prediction module used at inference."
+        }
+      ],
+      "concepts": [
+        "mtp-speculative-decoding",
+        "metal-kernel-optimization"
+      ],
+      "limitations": "Preprint; acceptance behaviour is reported for DeepSeek-V3's own checkpoint and hardware.",
+      "transfer_status": "context-only",
+      "relevance": "DeepSeek-V3 ships an MTP module in a large MoE model and reports its acceptance behaviour. Context for what an embedded native MTP head can deliver on MoE checkpoints like Qwen4-35B-A3B."
+    },
+    {
+      "id": "frantar2022gptq",
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "authors": [
+        "Elias Frantar",
+        "Saleh Ashkboos",
+        "Torsten Hoefler",
+        "Dan Alistarh"
+      ],
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2210.17323"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "Layer-wise post-training quantization with second-order error compensation preserves model accuracy at low bit widths."
+        }
+      ],
+      "concepts": [
+        "metal-kernel-optimization"
+      ],
+      "limitations": "Preprint; the bonsai2 contract adds a Walsh-Hadamard transform GPTQ does not cover.",
+      "transfer_status": "context-only",
+      "relevance": "GPTQ quantizes weights layer-by-layer with second-order error compensation. Background for the low-bit checkpoints in the family (the bonsai2 tracks run 2-bit affine group-128 codes); the hub's kernels must preserve the exact greedy output of the quantized model."
+    },
+    {
+      "id": "gloeckle2024mtp",
+      "title": "Better & Faster Large Language Models via Multi-token Prediction",
+      "authors": [
+        "Fabian Gloeckle",
+        "Badr Youbi Idrissi",
+        "Baptiste Rozière",
+        "David Lopez-Paz",
+        "Gabriel Synnaeve"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2404.19737"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "Multi-token prediction heads trained with the model can be reused for self-speculative decoding at inference."
+        }
+      ],
+      "concepts": [
+        "mtp-speculative-decoding"
+      ],
+      "limitations": "Preprint; acceptance rates depend on the checkpoint and workload, not just the architecture.",
+      "transfer_status": "foundational",
+      "relevance": "Multi-token prediction as a training objective, with the extra heads reused for self-speculative decoding at inference. The Qwen4 checkpoint's embedded 1-layer native MTP head is this idea in production; the open track admits depths 1..3 of that head."
+    },
+    {
+      "id": "kwon2023pagedattention",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "authors": [
+        "Woosuk Kwon",
+        "Zhuohan Li",
+        "Siyuan Zhuang",
+        "Ying Sheng",
+        "Lianmin Zheng",
+        "Cody Hao Yu",
+        "Joseph E. Gonzalez",
+        "Hao Zhang",
+        "Ion Stoica"
+      ],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2309.06180"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "Non-contiguous paged KV-cache management reduces serving memory waste."
+        }
+      ],
+      "concepts": [
+        "paged-kv-continuous-batching"
+      ],
+      "limitations": "Preprint; vLLM/CUDA implementation details do not transfer directly to Metal.",
+      "transfer_status": "context-only",
+      "relevance": "PagedAttention manages the KV cache in non-contiguous blocks, cutting serving memory waste. The mlxfast Swift tracks use native paged KV inside ContinuousBatchingV2; the block-size and scheduling choices are an editable surface, but the vLLM CUDA implementation does not transfer directly to Metal."
+    },
+    {
+      "id": "leviathan2022speculative",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "authors": [
+        "Yaniv Leviathan",
+        "Matan Kalman",
+        "Yossi Matias"
+      ],
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2211.17192"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "Draft-then-verify with rejection sampling preserves the target model's output distribution exactly."
+        }
+      ],
+      "concepts": [
+        "mtp-speculative-decoding",
+        "composite-speedup-score"
+      ],
+      "limitations": "Preprint; the analysis assumes a separate draft model, while the mlxfast open track embeds the drafter in the checkpoint.",
+      "transfer_status": "foundational",
+      "relevance": "Speculative decoding: a small draft model proposes tokens, the target model verifies them in parallel, and rejection sampling keeps the target distribution exact. The pattern the mlxfast MTP tracks build on, with the drafter embedded in the checkpoint instead of a separate model."
+    },
+    {
+      "id": "li2024eagle",
+      "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+      "authors": [
+        "Yuhui Li",
+        "Fangyun Wei",
+        "Chao Zhang",
+        "Hongyang Zhang"
+      ],
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2401.15077"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "Feature-level autoregressive drafting improves speculative-decoding acceptance."
+        }
+      ],
+      "concepts": [
+        "mtp-speculative-decoding"
+      ],
+      "limitations": "Preprint; not admitted by the open track's pinned-decoder gate.",
+      "transfer_status": "context-only",
+      "relevance": "EAGLE drafts at the feature level with an autoregressive head over hidden states. Context for drafting-acceptance trade-offs; not admitted by the open track's pinned-decoder gate."
+    },
+    {
+      "id": "lin2023awq",
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "authors": [
+        "Ji Lin",
+        "Jiaming Tang",
+        "Haotian Tang",
+        "Shang Yang",
+        "Wei-Ming Chen",
+        "Wei-Chen Wang",
+        "Guangxuan Xiao",
+        "Xingyu Dang",
+        "Chuang Gan",
+        "Song Han"
+      ],
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "identifiers": {
+        "arxiv": "2306.00978"
+      },
+      "locators": [
+        {
+          "location": "arXiv abstract (export.arxiv.org, verified 2026-12-20)",
+          "claim": "Activation-aware weight scaling protects salient channels under low-bit quantization."
+        }
+      ],
+      "concepts": [
+        "metal-kernel-optimization"
+      ],
+      "limitations": "Preprint; not a method the hub has measured.",
+      "transfer_status": "context-only",
+      "relevance": "AWQ protects salient weight channels via activation-aware scaling before low-bit quantization. Context for the quantization fidelity the correctness gates enforce; not a method the hub has measured."
+    },
+    {
+      "id": "mlx-repo",
+      "title": "MLX: An array framework for Apple Silicon",
+      "authors": [
+        "Apple MLX team"
+      ],
+      "year": 2023,
+      "venue": "GitHub repository",
+      "identifiers": {
+        "url": "https://github.com/ml-explore/mlx"
+      },
+      "locators": [
+        {
+          "location": "repository README",
+          "claim": "MLX is an array framework for Apple Silicon; the mlxfast engines vendor mlx-swift and its Metal kernels."
+        }
+      ],
+      "concepts": [
+        "metal-kernel-optimization"
+      ],
+      "limitations": "Repository, not a paper; the vendored copies in each engine repo are pinned per track and may lag upstream.",
+      "transfer_status": "deployed",
+      "relevance": "The array framework every mlxfast Swift track builds on; the vendored mlx-swift and Metal kernel sources in the engine repos are the editable compute surface."
+    },
+    {
+      "id": "mlxfast-qwen4-engine",
+      "title": "mlxfast-qwen4-35b-a3b-engine (live track engine)",
+      "authors": [
+        "Layr-Labs"
+      ],
+      "year": 2026,
+      "venue": "GitHub repository",
+      "identifiers": {
+        "url": "https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine",
+        "commit": "2c3dcf82ff27dabf35ecdee10d2f78595ec89345"
+      },
+      "locators": [
+        {
+          "location": "Yukon benchmark listing, sourceRef field",
+          "claim": "The open track pins evaluator commit 2c3dcf82ff27dabf35ecdee10d2f78595ec89345 of this repository."
+        }
+      ],
+      "concepts": [
+        "composite-speedup-score",
+        "editable-surface-contract",
+        "correctness-gates"
+      ],
+      "limitations": "The contract weights are pinned by contract_sha256 and partly withheld (engine-text-withheld); the hub describes the contract from public fields only.",
+      "transfer_status": "deployed",
+      "relevance": "The open track's engine repository at the evaluator commit the benchmark listing pins (sourceRef). The control leg, gates and editable surface live here; the commit is the contract anchor for edition 001."
+    }
+  ]
+}
