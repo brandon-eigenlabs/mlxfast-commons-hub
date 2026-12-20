@@ -10,7 +10,14 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 repo = Path(os.environ.get("HUB", here.parent.parent.parent / "mlxfast-commons-hub")).resolve()
-config = json.loads((here.parent / "config.json").read_text())
+cfg_path = here.parent / "config.json"
+if cfg_path.exists():
+    config = json.loads(cfg_path.read_text())
+else:
+    # standalone reproduction from a clone (src/build.py): fixed hub identity
+    config = {"challenge_slug": "yukon/mlxfast", "owner": "brandon-eigenlabs",
+              "repo_name": "mlxfast-commons-hub", "challenge_title": "MLX.fast",
+              "live_focus_track": "eigenlabs/mlxfast-qwen4-35b-a3b"}
 ed = int(sys.argv[1]); code = f"{ed:03}"
 wiki = f"wiki-{code}"; store = "edition-" + code
 
