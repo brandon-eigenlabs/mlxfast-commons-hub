@@ -1,6 +1,6 @@
 # Failure anatomy on the open track
 
-*Analysis at 2026-12-20T20:00:14Z of the 33 failed runs on `eigenlabs/mlxfast-qwen4-35b-a3b`. The failing step is the platform's own, named in each run's rejection reason; log verdicts and details are re-parsed from cached GitHub Actions logs **only when the failing step's log is actually present**. Part of [the MLX.fast Commons Hub](../README.md); outcome classes and per-row labels live in [negatives/](../negatives/README.md).*
+*Analysis at 2026-12-21T02:00:13Z of the 33 failed runs on `eigenlabs/mlxfast-qwen4-35b-a3b`. The failing step is the platform's own, named in each run's rejection reason; log verdicts and details are re-parsed from cached GitHub Actions logs **only when the failing step's log is actually present**. Part of [the MLX.fast Commons Hub](../README.md); outcome classes and per-row labels live in [negatives/](../negatives/README.md).*
 
 ## Where runs die
 

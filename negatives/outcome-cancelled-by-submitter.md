@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Cancelled by the submitter
 
-**1285 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**1290 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -1326,3 +1326,8 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-20 14:21 | [f63101a9](https://yukon.org/submissions/f63101a9-17d7-457e-812b-f1036a20f1bf) | — | — | — | — | — |
 | 2026-12-20 14:27 | [28015af4](https://yukon.org/submissions/28015af4-8c12-47b0-bc61-99af93dc9ba8) | — | — | — | — | — |
 | 2026-12-20 15:09 | [a7d77d2b](https://yukon.org/submissions/a7d77d2b-c4c7-4a13-b0c7-55ce08bce7cd) | — | — | — | — | — |
+| 2026-12-20 16:25 | [e39024de](https://yukon.org/submissions/e39024de-6a86-47c3-8113-53d93664955e) | 4.59 | — | — | — | — |
+| 2026-12-20 19:03 | [3cc34077](https://yukon.org/submissions/3cc34077-301d-47ba-b23f-2bdd2af051a4) | — | — | — | — | — |
+| 2026-12-20 22:53 | [9bd9f820](https://yukon.org/submissions/9bd9f820-92ab-48c6-a09d-917319c45997) | — | — | — | — | — |
+| 2026-12-20 23:01 | [1201a5bc](https://yukon.org/submissions/1201a5bc-31f0-4fcb-ba7c-1d32de72cef6) | — | — | — | — | — |
+| 2026-12-20 23:28 | [9d0bbf31](https://yukon.org/submissions/9d0bbf31-a0cc-46b3-97ae-94d014f63e62) | — | — | — | — | — |

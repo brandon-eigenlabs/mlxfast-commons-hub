@@ -1,10 +1,10 @@
 # COMMONS.md: MLX.fast (`yukon/mlxfast`)
 
-- **Owner:** brandon-eigenlabs · **Last reviewed:** 2026-12-20
+- **Owner:** brandon-eigenlabs · **Last reviewed:** 2026-12-21
 - **Target hub:** `brandon-eigenlabs/mlxfast-commons-hub` (`rc-store/1`) · **Audience:** public
 - **Signs as:** ed25519:f8b95783f227f72d4253358d7defc1709984f434c730b13e3beffbeec7fcd1f2 *(Tier 1 bare Ed25519 key, one key per hub/audience; private keys live strictly outside Git)*
 - **Collection(s):** `mlxfast-commons-hub` (genesis `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`) · **Controllers:** ed25519:f8b95783f227f72d4253358d7defc1709984f434c730b13e3beffbeec7fcd1f2, rule `any_one`
-- **Source benchmark:** the MLX.fast family on Yukon — 12 benchmark tracks whose engine repositories are `Layr-Labs/mlxfast*`; live focus `eigenlabs/mlxfast-qwen4-35b-a3b` · https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine (evaluator commit `193e3a152bdbec2cfe6e7370aa594fb687f28b79`)
+- **Source benchmark:** the MLX.fast family on Yukon — 12 benchmark tracks whose engine repositories are `Layr-Labs/mlxfast*`; live focus `eigenlabs/mlxfast-qwen4-35b-a3b` · https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine (evaluator commit `1c838ad63700574336deceff81b9fc2a9347b144`)
 - **Plan / rationale:** [overview/00-contract-and-thresholds.md](overview/00-contract-and-thresholds.md)
 - **Licence decision:** prose `CC-BY-4.0`, data `CC0-1.0`, redistribution `permitted`, confirmed by the hub owner (brandon-eigenlabs) on 2026-12-20
 - **Timestamp anchors:** stamped with `commons anchor stamp` after each edition is signed, to the calendars `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org` and `https://finney.calendar.eternitywall.com`, and upgraded hours later with `commons anchor upgrade` against the same list (`yukon-hub-guide`, `docs/03-hub-standard.md` §7.4). A pending proof is a calendar's promise; readers check an upgraded proof against Bitcoin headers they sync themselves
@@ -17,7 +17,7 @@
 Suggested citation for this edition, for a public Yukon submission note (`yukon submit --note-file`) or a Discussion about work this hub informed (its reading, leads, negative results, thresholds or literature):
 
 ```markdown
-- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-004) (pinned wiki tag: `wiki-004`, paired store tag: `edition-004`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
+- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-005) (pinned wiki tag: `wiki-005`, paired store tag: `edition-005`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
 ```
 
 A citation is not a Yukon dependency: prior Yukon submissions that a submission reuses are declared in its `--dependencies-file`. The Yukon hub guide has a fuller [collaborator template](https://github.com/brandon-eigenlabs/yukon-hub-guide/blob/main/templates/collaborator/submission-note-hub-section.md.tmpl), and explains [how to use a hub and contribute back](https://github.com/brandon-eigenlabs/yukon-hub-guide/blob/main/docs/06-collaborator-workflow.md).
@@ -35,10 +35,10 @@ To report a dead end you measured, a lead you tested, why a run failed, or a cor
 | Published bytes | How produced | What is missing / non-claims |
 |---|---|---|
 | `data/bibliography.json`, `bibliography.bib`, `bibliography.csl.json` | Primary-source verification of arXiv ePrint IDs against `export.arxiv.org` and of the engine commit against the benchmark listing | Unsurveyed works and full third-party paper texts; original rights remain with authors |
-| `data/frontier.json` | Normalized editorial snapshot of Yukon's public HTTP API (`/api/benchmarks`, `/api/benchmarks/<id>/submissions`, `/api/submissions/<id>/attribution`) via `work/tools/capture.py` at `2026-12-20T20:00:14Z`. The `yukon` CLI resolves benchmarks through challenge entities and 404s on these challenge-less tracks, so the capture reads the same public data over HTTPS | Not raw HTTP wire captures (`authored/dataset`, not `observed/exact-bytes`); the open leaderboard advances after capture |
+| `data/frontier.json` | Normalized editorial snapshot of Yukon's public HTTP API (`/api/benchmarks`, `/api/benchmarks/<id>/submissions`, `/api/submissions/<id>/attribution`) via `work/tools/capture.py` at `2026-12-21T02:00:13Z`. The `yukon` CLI resolves benchmarks through challenge entities and 404s on these challenge-less tracks, so the capture reads the same public data over HTTPS | Not raw HTTP wire captures (`authored/dataset`, not `observed/exact-bytes`); the open leaderboard advances after capture |
 | `data/submissions.json` | Provenance DAG combining attribution edges that Yukon accepted (`verified_parents`) with editorial notes (`editorial_related`). At capture, Yukon's attribution endpoints return **zero accepted edges** on every family track, so every `verified_parents` list is empty; declared dependencies in submission attributions are unverified claims and are not listed as parents | Does not list a dependency that is only declared as a parent; does not replay every submission locally; `status` and `promotion_status` are kept separate |
 | `data/leads.json`, `leads/*.md` | Curated hypotheses, proof obligations, and the limits found inside open leads | Leads are testable proposals, never official scores |
-| `data/unaccepted.json` | Every submission on the hub's tracks that Yukon did not accept, from the public HTTP API at `2026-12-20T20:00:14Z` (statuses captured: cancelled, failed, rejected, validating), each in one outcome class by its status and the form of its reason | Unaccepted runs carry no official validation; a failed run is no verdict on its approach until its cause is known |
+| `data/unaccepted.json` | Every submission on the hub's tracks that Yukon did not accept, from the public HTTP API at `2026-12-21T02:00:13Z` (statuses captured: cancelled, failed, rejected, validating), each in one outcome class by its status and the form of its reason | Unaccepted runs carry no official validation; a failed run is no verdict on its approach until its cause is known |
 | `data/negatives.json`, `negatives/README.md`, `negatives/*.md` | The register and pages of every negative result the hub states or links: its own measured dead ends, the limits inside open leads, negative results reported in public (linked with the hub's own labels, not measured), one page per outcome class with a decided row | An outcome page is `refuted-negative` only where every row carries an official value and the platform's outcome settles its claim, and then for that claim only; a cause the platform does not state is marked "probably" |
 | `data/semantic-graph.jsonld`, `concepts/*.md`, `papers/*.md`, `submissions/*.md` | Human/AI-assisted synthesis with portable `urn:rc:sha256:` identifiers | Graph edges express editorial structure, not automated entailment or credit adjudication |
 
@@ -65,11 +65,11 @@ To report a dead end you measured, a lead you tested, why a run failed, or a cor
 ### `frontier-and-lineage` (`data/frontier.json`, `data/submissions.json`)
 | Field | Value |
 |---|---|
-| Path(s) · writer | `data/frontier.json`, `data/submissions.json` · normalized read-only extract from Yukon's public HTTP API at `2026-12-20T20:00:14Z` |
+| Path(s) · writer | `data/frontier.json`, `data/submissions.json` · normalized read-only extract from Yukon's public HTTP API at `2026-12-21T02:00:13Z` |
 | Statement kind | `authored` (`type: "dataset"`, per R1 because multi-endpoint normalized extracts are transformations rather than exact raw bytes) |
 | Provenance (authored) | Extracted over HTTPS from `api.yukon.org`; no offline rerunnable workflow claim (per R12) |
 | Replication | `protocol` (re-querying Yukon later reflects newly accepted submissions; previously accepted UUIDs and evaluated commits remain immutable) |
-| Sampling | Exhaustive capture of visible public submissions across all 12 family tracks as of `2026-12-20T20:00:14Z` |
+| Sampling | Exhaustive capture of visible public submissions across all 12 family tracks as of `2026-12-21T02:00:13Z` |
 | Shelf life | `7` days while the open track is open (`365` days once closed) |
 | Licence | `CC0-1.0` (factual standings and provenance metadata; solver code/notes retain authors' terms) |
 | Availability | `{"redistribution":"permitted","obtainable":true}` |
@@ -81,17 +81,17 @@ To report a dead end you measured, a lead you tested, why a run failed, or a cor
 ### `negative-results` (`data/unaccepted.json`, `data/negatives.json`)
 | Field | Value |
 |---|---|
-| Path(s) · writer | `data/unaccepted.json` (normalized read-only extract at `2026-12-20T20:00:14Z`, one row per line), `data/negatives.json` (curated register) |
+| Path(s) · writer | `data/unaccepted.json` (normalized read-only extract at `2026-12-21T02:00:13Z`, one row per line), `data/negatives.json` (curated register) |
 | Statement kind | `authored` (`type: "dataset"`) |
 | Provenance (authored) | Extracted over HTTPS from `api.yukon.org` and curated; no offline rerunnable workflow claim (per R12) |
 | Replication | `protocol` for `data/unaccepted.json` (Yukon decides `validating` and `review` rows later); not declared for the register, like `data/leads.json` |
-| Sampling | Every unaccepted submission on the hub's tracks visible at `2026-12-20T20:00:14Z`, all statuses |
+| Sampling | Every unaccepted submission on the hub's tracks visible at `2026-12-21T02:00:13Z`, all statuses |
 | Shelf life | `data/unaccepted.json`: `7` days while the open track is open (`365` days once closed) |
 | Licence | `CC0-1.0` (factual outcomes; solver code and notes retain their authors' terms and are linked, not copied) |
 | Availability | `{"redistribution":"permitted","obtainable":true}` |
 | Forbidden keys / PII | Only structured fields, a note's title, `Model:` and `Harness:` lines, short and scanned for credentials, and whether its headings name a section about failure; never a note's body or a discussion's text or title; run-log excerpts of the failing step only, scanned for credentials, with paths taken out. No names on these rows: each links to its submission on the platform, which shows who made it, or gives the plain ID |
 | Growth · size | Immutable snapshot per edition linked via `supersedes`; one page per outcome class that holds a decided row, never one per submission |
-| Known DQ issues / errata | Outcome classes come from the form of `rejectionReason`, since Yukon has no structured failure field. Run logs read at capture on 2026-12-20T20:00:14Z, while the host kept them (GitHub Actions retains run logs for 90 days): a failed row carries a one-word `failure_label` and a short, credential-scanned `failure_excerpt` of its failing step, and `run_logs_source` says what was read; 2556 failed rows whose logs had expired or could not be read carry no verdict. The full logs are kept privately with the capture copies and are not published |
+| Known DQ issues / errata | Outcome classes come from the form of `rejectionReason`, since Yukon has no structured failure field. Run logs read at capture on 2026-12-21T02:00:13Z, while the host kept them (GitHub Actions retains run logs for 90 days): a failed row carries a one-word `failure_label` and a short, credential-scanned `failure_excerpt` of its failing step, and `run_logs_source` says what was read; 2556 failed rows whose logs had expired or could not be read carry no verdict. The full logs are kept privately with the capture copies and are not published |
 | Status | ready |
 
 ---
@@ -109,7 +109,7 @@ To report a dead end you measured, a lead you tested, why a run failed, or a cor
 
 - **`mlxfast-commons-hub`** (`818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`): `selection: "curated"`, controllers ed25519:f8b95783f227f72d4253358d7defc1709984f434c730b13e3beffbeec7fcd1f2, rule `any_one`.
 - Members use the controlled `member.role` vocabulary (`contract`, `inventory`, `guide`, `overview`, `bibliography`, `frontier-data`, `lineage-data`, `leads-data`, `semantic-graph`, `concept`, `paper-note`, `submission-note`, `lead`, `negative-result`, `report`), with `inventory.json` mapping relative paths to SHA-256 digests. Readers take the inventory's digest from the authorized edition (`commons verify`), never from a tag or the README.
-- **Edition size:** 91 members, about 22,359,944 of the 65,536 signed bytes one edition statement may use.
+- **Edition size:** 92 members, about 22,410,121 of the 65,536 signed bytes one edition statement may use.
 - **Recovery policy (R13):**
   - *Tier 1 (bare key):* If the dedicated key is lost or compromised, publish `revoke_key` if accessible and migrate to a successor collection naming `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d` in `forked_from`.
   - *Tier 2 (`rc/2` identity):* not used by this hub; the collection is controlled by one Tier 1 bare key.
