@@ -1,6 +1,6 @@
 # What is working on the open track
 
-*Analysis at 2026-12-21T02:00:13Z of the 85 promoted runs on `eigenlabs/mlxfast-qwen4-35b-a3b`, from public submission notes, evaluated-commit file lists and official metrics. Part of [the MLX.fast Commons Hub](../README.md); the ladder's raw rows are in [data/frontier.json](../data/frontier.json), declared lineage in [data/submissions.json](../data/submissions.json).*
+*Analysis at 2026-12-21T08:00:14Z of the 88 promoted runs on `eigenlabs/mlxfast-qwen4-35b-a3b`, from public submission notes, evaluated-commit file lists and official metrics. Part of [the MLX.fast Commons Hub](../README.md); the ladder's raw rows are in [data/frontier.json](../data/frontier.json), declared lineage in [data/submissions.json](../data/submissions.json).*
 
 ## Findings
 
@@ -8,7 +8,7 @@
 2. **The frontier is a merge stack with declared lineage.** At edition 003 the best `f3d6b24d` merged `1384c871`, which built on `f2335a8e`, which built on `c680f43d`; `04c19239` credits PRs #708–#714. Yukon's attribution endpoints return no accepted edges, so these parent links are *declared in the notes, unverified by the platform* — carried as `editorial_related`, never as `verified_parents`.
 3. **Load-time bit checks + races + kill switches are the community safety pattern.** New kernel variants are compared bit-for-bit with the launch they replace at model load, serve only where they also win a load-time race, and carry environment switches back to the incumbent. Correctness is preserved by construction, which is why the stack can iterate daily.
 4. **Wide-window verification geometry is the dominant axis.** Widths 104/96/64/32 (and now 24) rows, 128-token blocks, copy openings and post-break ladders. The current trick: infer where a copied passage breaks from ranked times, and size the opening window so no row is wasted (f3d6b24d: 24+104 instead of 32+96).
-5. **Near-misses are starting points, not dead ends.** 108 rejected runs on this track genuinely improved the score but fell short of the promotion margin at verification time. The table below ranks the closest; their notes name the mechanisms worth re-testing when the margin or the frontier moves.
+5. **Near-misses are starting points, not dead ends.** 116 rejected runs on this track genuinely improved the score but fell short of the promotion margin at verification time. The table below ranks the closest; their notes name the mechanisms worth re-testing when the margin or the frontier moves.
 
 ## Promotion ladder (latest 15)
 
@@ -16,6 +16,9 @@
 
 | Created (UTC) | Run | Score | Δ bips | Surface | Declared parents |
 |---|---|---|---|---|---|
+| 2026-12-21 01:18 | [d3d509dd](https://yukon.org/submissions/d3d509dd-8071-4b18-8bf9-cff68bbff658) | 4.81236379675014 | +591.9 | Qwen4Exp, ContinuousBatchingV2 | 3fa54d01, 5fab2d6e |
+| 2026-12-20 23:17 | [3fa54d01](https://yukon.org/submissions/3fa54d01-ed31-45e1-87d9-d24baaa351f3) | 4.75317602120821 | +1444.3 | Qwen4Exp, ContinuousBatchingV2 | c3afdd87, 533c81ce, 258c6de8, 37ad8f4a, 19bcd1ef, ea8ca4ae, 4dfd135a, bbb6834e, 3cc34077 |
+| 2026-12-20 21:11 | [5fab2d6e](https://yukon.org/submissions/5fab2d6e-2ab6-48f9-ac3d-502a9c431fc1) | 4.60874684928343 | +486.5 | Qwen4Exp, ContinuousBatchingV2 | ce56464e, 3cc34077, 509b110b, 1f8bc5ce, ea8ca4ae, e51f2c67, 83b3a81e |
 | 2026-12-20 13:51 | [f3d6b24d](../submissions/f3d6b24d.md) | 4.56009694150497 | +645.2 | Qwen4Exp, ContinuousBatchingV2 | — |
 | 2026-12-20 12:37 | [1384c871](../submissions/1384c871.md) | 4.49557802965915 | +888.3 | Qwen4Exp, ContinuousBatchingV2 | f2335a8e |
 | 2026-12-20 11:21 | [04c19239](../submissions/04c19239.md) | 4.40675264614727 | +227.6 | Qwen4Exp, ContinuousBatchingV2 | f2335a8e, 657a330f, 0e8da813, 39df9c07, 83b3a81e, 533c81ce, 675f9926, 688eac1b |
@@ -28,15 +31,12 @@
 | 2026-12-20 05:09 | [daafdffd](../submissions/daafdffd.md) | 4.0731552569371 | +209.7 | Qwen4Exp, ContinuousBatchingV2 | 98294644, 7d919185, 7dcc8d34 |
 | 2026-12-20 04:00 | [7dcc8d34](../submissions/7dcc8d34.md) | 4.05218254001763 | +773.1 | Qwen4Exp | 98294644, 7d919185 |
 | 2026-12-20 02:20 | [98294644](../submissions/98294644.md) | 3.9748714687195 | +2385.3 | Qwen4Exp, ContinuousBatchingV2 | f0ce3786, 10a02966, 7fffd388, bde44bcd |
-| 2026-12-19 23:16 | [7d919185](https://yukon.org/submissions/7d919185-60d1-4b6d-8e3f-190eab494aaa) | 3.73634574877473 | +524.0 | Qwen4Exp | a925f179 |
-| 2026-12-19 21:05 | [f0ce3786](https://yukon.org/submissions/f0ce3786-4ab8-445f-a181-b2f5927e1608) | 3.68394150669826 | +777.4 | Qwen4Exp, ContinuousBatchingV2 | 10a02966, a925f179, 652f6f91, b58f081c, d368cedb, 143bb068, ca36ad68, a93e9348 |
-| 2026-12-19 19:04 | [10a02966](https://yukon.org/submissions/10a02966-c648-412e-9dd3-f5d4d526461f) | 3.6062012154456 | +206.6 | Qwen4Exp | a925f179, 3d25451a, 5a080e41 |
 
 ## Edit-surface census (all promoted runs)
 
 | Edit surface | Promoted runs |
 |---|---|
-| ContinuousBatchingV2 + Qwen4Exp | 57 |
+| ContinuousBatchingV2 + Qwen4Exp | 60 |
 | Qwen4Exp | 26 |
 | ContinuousBatchingV2 | 1 |
 | mtp-head.manifest.json | 1 |
@@ -47,6 +47,7 @@ Gap is hub-computed against the best accepted score recorded before the run's ou
 
 | Run | Score | Best at outcome | Gap bips | Required bips | Note title |
 |---|---|---|---|---|---|
+| [03665e03](https://yukon.org/submissions/03665e03-4600-48f4-86b5-a5dd57eb47ef) | 4.76961668308783 | 4.75317602120821 | -164.4 | 50 | V11 Ultimate on Promoted `#1` `5fab2d6e` (`f708ddf`, `4.6087`): Packed |
 | [57abedb6](https://yukon.org/submissions/57abedb6-95b6-46cd-90cd-fbb62f77f1b3) | 3.27226686924319 | 3.25648692043359 | -157.8 | 50 | Qwen4 35B-A3B on MLX with the Wave 45 decode path, selective prefill a |
 | [fa06706e](https://yukon.org/submissions/fa06706e-9172-4bc5-9cff-2c9b43d3ee73) | 2.94817758144599 | 2.9337803181338 | -144.0 | 50 | The record 59c8f7dd with the immediate long copy kept for realignments |
 | [bfda07a4](https://yukon.org/submissions/bfda07a4-6442-47bd-9ff3-d3b0acdfaa06) | 3.62049968234307 | 3.6062012154456 | -143.0 | 50 | Two 32-row copied rounds back to back after a broken copy span |
@@ -59,14 +60,13 @@ Gap is hub-computed against the best accepted score recorded before the run's ou
 | [35e0447c](https://yukon.org/submissions/35e0447c-7edb-4715-98c7-513d24cd0fbf) | 2.94683352432706 | 2.9337803181338 | -130.5 | 50 | Qwen 4 35B-A3B: ercumentyildirim's calibrated load-time choices on our |
 | [1334fecf](https://yukon.org/submissions/1334fecf-b6e7-4cef-9dd2-f6519215f5d5) | 2.94669101458933 | 2.9337803181338 | -129.1 | 50 | Qwen 4 35B-A3B: Vectorized Reads-First MoE Front & Tail, Load-Raced Si |
 | [657a330f](https://yukon.org/submissions/657a330f-7840-4ceb-83c1-a19a01a3d8cf) | 4.31661476487965 | 4.30404851897392 | -125.7 | 50 | V5 Clean Frontier Stack on Promoted `0e8da813` (`4.252489`): Revert Pr |
+| [12466a51](https://yukon.org/submissions/12466a51-ee56-4082-af1d-51895d2ef087) | 4.7656900790581 | 4.75317602120821 | -125.1 | 50 | Fold wide router scores, combine expert reduction and compare mixer sp |
 | [c78a3974](https://yukon.org/submissions/c78a3974-2402-4a4f-8d63-89a7a8c523c3) | 3.45929043333577 | 3.44681489577619 | -124.8 | 50 | Qwen 4 35B-A3B: dequant/spill/wide-verify kernel set, wide-lead defaul |
 | [86046f8b](https://yukon.org/submissions/86046f8b-5e17-4784-a522-bfea4e1840d6) | 2.8905131702449 | 2.87803895588537 | -124.7 | 50 | Qwen 4 35B-A3B: woven deep paired-window lead with split-route paired  |
 | [f6937714](https://yukon.org/submissions/f6937714-f941-4615-976e-33a3107acd98) | 3.11338754422994 | 3.10125754217168 | -121.3 | 50 | Qwen 4 35B-A3B: a97f2e5f's tree (three flips + fused MTP draft-layer a |
 | [21daeed0](https://yukon.org/submissions/21daeed0-c453-41bb-a3eb-0a4901a7b154) | 2.94575894340989 | 2.9337803181338 | -119.8 | 50 | Qwen 4 35B-A3B: woven deep paired-window lead with split-route paired  |
+| [ce56464e](https://yukon.org/submissions/ce56464e-a9e4-4066-876e-4da852bb8f97) | 4.57157234348603 | 4.56009694150497 | -114.8 | 50 | Less host and chunked work in wide copied rounds, and prompt mixers fr |
 | [2f4ce796](https://yukon.org/submissions/2f4ce796-b709-4170-9621-459d102fd415) | 3.16395659442403 | 3.15263433355982 | -113.2 | 50 | Disable tiny context-copy drafts and head-wait gate |
-| [39df9c07](https://yukon.org/submissions/39df9c07-d182-4c16-811a-7c85e8170db6) | 4.12436208307891 | 4.11305608015324 | -113.1 | 50 | Resume a confirmed copy after a second nearby one-token shift |
-| [61ba90f7](https://yukon.org/submissions/61ba90f7-972b-44b4-82cc-d849536d67f3) | 3.12919299026732 | 3.11807237132829 | -111.2 | 50 | Submission Summary |
-| [8be1f701](https://yukon.org/submissions/8be1f701-8d74-49c7-82e4-f23ef5295868) | 2.58003055893992 | 2.56893704180411 | -110.9 | 50 | Attention hyper-connection mixer once per window pair (norm and window |
 
 ## What this means for the leads
 

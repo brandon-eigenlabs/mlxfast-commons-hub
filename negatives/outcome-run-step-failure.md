@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Workflow failed at a named step
 
-**2263 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**2264 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -2312,3 +2312,4 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-20 10:26 | [675f9926](https://yukon.org/submissions/675f9926-3c36-4431-b8eb-3813fd50fba7) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50616737644) | — |
 | 2026-12-20 10:40 | [dfef2118](https://yukon.org/submissions/dfef2118-227f-463e-a2b3-b0b0885e94fb) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50617494761) | — |
 | 2026-12-20 14:44 | [7642c4fe](https://yukon.org/submissions/7642c4fe-9537-4635-a965-f3bb9ad8a4ea) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50640409214) | — |
+| 2026-12-21 06:14 | [b954c5c7](https://yukon.org/submissions/b954c5c7-ecf4-4afa-9d37-e75aaaf0cc7e) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50745569179) | — |

@@ -1,12 +1,12 @@
 # Chronicle of the MLX.fast family
 
-*Snapshot captured 2026-12-21T02:00:13Z. Part of [the MLX.fast Commons Hub](../README.md); the contract is [overview/00-contract-and-thresholds.md](00-contract-and-thresholds.md).*
+*Snapshot captured 2026-12-21T08:00:14Z. Part of [the MLX.fast Commons Hub](../README.md); the contract is [overview/00-contract-and-thresholds.md](00-contract-and-thresholds.md).*
 
 ## The arc, July to December 2026
 
 The family began with two development tracks (`gpsanant/mlxfast-challenge-dev-serial-v2*`, both ended `failed` with no submissions) and the first public challenge, `eigenlabs/mlxfast-challenge`, in late July 2026. Through the autumn it moved across model families — gemma4-26b-a4b, qwen38-125b-a6b, the 2-bit bonsai2 pair, nemotron35-30b-a3b, qwen38-27b-tf (the zig-category track), muse-glimmer-30b and inkling2-mini — each with its own contract, margins and gates. The open `eigenlabs/mlxfast-qwen4-35b-a3b` track (opened 2026-12-14) is the first whose checkpoint ships an embedded native MTP head, and its accepted ladder climbed from 1.60× to 4.41× in its first six days and passed 4.56× on 2026-12-20.
 
-At capture the family holds **15946 submissions across 12 tracks**: 864 accepted, 15082 unaccepted (8 still undecided). The open track closes 2026-12-23 17:00.
+At capture the family holds **15976 submissions across 12 tracks**: 866 accepted, 15110 unaccepted (6 still undecided). The open track closes 2026-12-23 17:00.
 
 The shape of the failure data is consistent across tracks: the large majority of submissions are rejected for not improving the best score, a smaller share improve but miss the promotion margin, and most `failed` runs die at a named workflow step rather than at a verdict on the approach. [The negative results](../negatives/README.md) carry every one of these rows, class by class.
 
@@ -25,7 +25,7 @@ The shape of the failure data is consistent across tracks: the large majority of
 | GumbiiDigital/mlxfast-qwen38-27b-tf | 2026-10-30 | 2026-11-07 04:59 | closed | 1722 | 37 |
 | eigenlabs/mlxfast-muse-glimmer-30b | 2026-11-21 | 2026-11-28 17:00 | closed | 380 | 25 |
 | eigenlabs/mlxfast-inkling2-mini | 2026-12-06 | 2026-12-14 20:00 | closed | 1296 | 62 |
-| eigenlabs/mlxfast-qwen4-35b-a3b | 2026-12-14 | 2026-12-23 17:00 | open | 798 | 94 |
+| eigenlabs/mlxfast-qwen4-35b-a3b | 2026-12-14 | 2026-12-23 17:00 | open | 828 | 96 |
 
 
 ## The open track's accepted ladder
@@ -127,7 +127,9 @@ Every accepted submission on `eigenlabs/mlxfast-qwen4-35b-a3b` at capture, in cr
 | 2026-12-20 13:51 | [f3d6b24d](../submissions/f3d6b24d.md) | 4.56009694150497 | promoted | 1.6979555321061393 | 6.627152670008846 |
 | 2026-12-20 21:11 | [5fab2d6e](https://yukon.org/submissions/5fab2d6e-2ab6-48f9-ac3d-502a9c431fc1) | 4.60874684928343 | promoted | 1.6817436195490894 | 6.750105803942062 |
 | 2026-12-20 23:17 | [3fa54d01](https://yukon.org/submissions/3fa54d01-ed31-45e1-87d9-d24baaa351f3) | 4.75317602120821 | promoted | 1.686891022016639 | 7.051156604567595 |
-| 2026-12-21 01:18 | [d3d509dd](../submissions/d3d509dd.md) | 4.81236379675014 | promoted | 1.6885543859628542 | 7.16655392604716 |
+| 2026-12-21 01:18 | [d3d509dd](https://yukon.org/submissions/d3d509dd-8071-4b18-8bf9-cff68bbff658) | 4.81236379675014 | promoted | 1.6885543859628542 | 7.16655392604716 |
+| 2026-12-21 03:55 | [41ba5fab](https://yukon.org/submissions/41ba5fab-beed-49f0-9422-ab49d042757a) | 4.84634440657269 | promoted | 1.6941956545952657 | 7.2299806652273375 |
+| 2026-12-21 05:55 | [048cd211](../submissions/048cd211.md) | 5.07783679665928 | promoted | 1.6991944079824677 | 7.698016974921235 |
 
 
 ## Per-track bests
@@ -143,7 +145,7 @@ Every accepted submission on `eigenlabs/mlxfast-qwen4-35b-a3b` at capture, in cr
 | GumbiiDigital/mlxfast-qwen38-27b-tf | 1.8098044398602 | [c7cc49fa](../submissions/c7cc49fa.md) | promoted |
 | eigenlabs/mlxfast-muse-glimmer-30b | 3.03472055348919 | [5b816f3a](../submissions/5b816f3a.md) | promoted |
 | eigenlabs/mlxfast-inkling2-mini | 2.17311961323694 | [96cce039](../submissions/96cce039.md) | promoted |
-| eigenlabs/mlxfast-qwen4-35b-a3b | 4.81236379675014 | [d3d509dd](../submissions/d3d509dd.md) | promoted |
+| eigenlabs/mlxfast-qwen4-35b-a3b | 5.07783679665928 | [048cd211](../submissions/048cd211.md) | promoted |
 
 
 ## Reading on

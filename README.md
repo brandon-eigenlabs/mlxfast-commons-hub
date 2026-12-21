@@ -3,14 +3,14 @@
 A public research commons for the **MLX.fast benchmark family on Yukon**: twelve tracks that make pinned MLX checkpoints generate text faster on Apple Silicon without changing a single output token. This wiki is the reader's projection of a signed Research Commons store (`rc-store/1`); every edition is a signed, timestamp-anchored snapshot.
 
 - **Store:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub) · branch `next` (data) · this wiki: orphan branch `wiki`
-- **Edition:** 005 · captured 2026-12-21T02:00:13Z · collection `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
+- **Edition:** 006 · captured 2026-12-21T08:00:14Z · collection `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
 - **Licences:** prose CC-BY-4.0 · data CC0-1.0 · redistribution permitted (owner-confirmed 2026-12-20). Cited papers, submissions and benchmark code are never relicensed.
 
 ## Current snapshot
 
-**Live focus:** `eigenlabs/mlxfast-qwen4-35b-a3b` — current best **4.81236379675014×** ([d3d509dd](submissions/d3d509dd.md)), closing 2026-12-23T17:00:00.000Z.
+**Live focus:** `eigenlabs/mlxfast-qwen4-35b-a3b` — current best **5.07783679665928×** ([048cd211](submissions/048cd211.md)), closing 2026-12-23T17:00:00.000Z.
 
-**Family at capture:** 15946 submissions, 864 accepted, 15082 unaccepted in 19 outcome classes (8 undecided). 2556 failed rows carry no log verdict (logs expired or unreadable).
+**Family at capture:** 15976 submissions, 866 accepted, 15110 unaccepted in 19 outcome classes (6 undecided). 2557 failed rows carry no log verdict (logs expired or unreadable).
 
 ## Read in this order
 
@@ -25,6 +25,7 @@ A public research commons for the **MLX.fast benchmark family on Yukon**: twelve
 
 ## Case studies
 
+- [048cd211 — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/048cd211.md)
 - [04c19239 — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/04c19239.md)
 - [0e8da813 — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/0e8da813.md)
 - [1384c871 — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/1384c871.md)
@@ -43,7 +44,6 @@ A public research commons for the **MLX.fast benchmark family on Yukon**: twelve
 - [c680f43d — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/c680f43d.md)
 - [c7cc49fa — GumbiiDigital/mlxfast-qwen38-27b-tf](submissions/c7cc49fa.md)
 - [cdcd0918 — eigenlabs/mlxfast-challenge](submissions/cdcd0918.md)
-- [d3d509dd — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/d3d509dd.md)
 - [daafdffd — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/daafdffd.md)
 - [f2335a8e — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/f2335a8e.md)
 - [f3d6b24d — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/f3d6b24d.md)
@@ -82,10 +82,10 @@ A public research commons for the **MLX.fast benchmark family on Yukon**: twelve
 ## Cite this edition
 
 ```markdown
-- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-005) (pinned wiki tag: `wiki-005`, paired store tag: `edition-005`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
+- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-006) (pinned wiki tag: `wiki-006`, paired store tag: `edition-006`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
 ```
 
-Read without Git: `commons init reader && cd reader && commons pull ../mlxfast-commons-hub-edition-005` (an extracted folder, not an archive). Readers verify with `commons verify (pending)` and take digests from the authorized edition, never from a tag or this README.
+Read without Git: `commons init reader && cd reader && commons pull ../mlxfast-commons-hub-edition-006` (an extracted folder, not an archive). Readers verify with `commons verify (pending)` and take digests from the authorized edition, never from a tag or this README.
 
 - **Contribute back:** to report a dead end you measured, a lead you tested, why a run failed, or a correction, [open an issue](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/issues/new/choose); no key is needed. [Contribute back](COMMONS.md#contribute-back) says what already reaches the hub and what happens next.
 
