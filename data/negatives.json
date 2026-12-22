@@ -18,7 +18,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "no-improvement",
-      "rows": 10059
+      "rows": 10069
     },
     {
       "id": "outcome-below-margin",
@@ -34,7 +34,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "below-margin",
-      "rows": 1119
+      "rows": 1123
     },
     {
       "id": "outcome-no-code-changes",
@@ -64,7 +64,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "cancelled-by-submitter",
-      "rows": 1362
+      "rows": 1381
     },
     {
       "id": "outcome-run-step-failure",
@@ -80,7 +80,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "run-step-failure",
-      "rows": 2267
+      "rows": 2276
     },
     {
       "id": "outcome-run-failure-unscoped",

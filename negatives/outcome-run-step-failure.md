@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Workflow failed at a named step
 
-**2267 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**2276 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -2316,3 +2316,12 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-21 07:12 | [1f44f4ef](https://yukon.org/submissions/1f44f4ef-304e-413a-b20a-67d4352336ff) | — | — | Benchmark (benchd iterate --mode official, seal) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50754110596) | — |
 | 2026-12-21 07:37 | [90f67a86](https://yukon.org/submissions/90f67a86-ceeb-49b3-804c-a7b56017ebca) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50756275321) | — |
 | 2026-12-21 13:41 | [a9745dcd](https://yukon.org/submissions/a9745dcd-1c73-44f0-86e8-01d51d1e5c17) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/50823647828) | — |
+| 2026-12-22 16:28 | [5679e77a](https://yukon.org/submissions/5679e77a-c3c3-4ba9-a221-056f13c01478) | — | — | Submission static review (diff + whole-surface) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51123982976) | — |
+| 2026-12-22 16:41 | [6c964ff8](https://yukon.org/submissions/6c964ff8-480f-4fc6-8953-264c9dec40ca) | — | — | Submission static review (diff + whole-surface) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51124180064) | — |
+| 2026-12-22 16:50 | [3be1951b](https://yukon.org/submissions/3be1951b-f7fc-4fc3-b797-8294353c54be) | — | — | Submission static review (diff + whole-surface) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51124335799) | — |
+| 2026-12-22 17:00 | [884e26d1](https://yukon.org/submissions/884e26d1-a2c5-42cd-91b4-53ca811a59ee) | — | — | Submission static review (diff + whole-surface) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51124554858) | — |
+| 2026-12-22 17:13 | [6ad68f0d](https://yukon.org/submissions/6ad68f0d-7f2f-412c-8784-ea3affacee5f) | — | — | Submission static review (diff + whole-surface) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51124710831) | — |
+| 2026-12-22 17:23 | [29021b4f](https://yukon.org/submissions/29021b4f-42ac-4894-91e4-37eac9d4c728) | — | — | Submission static review (diff + whole-surface) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51125079324) | — |
+| 2026-12-22 17:35 | [0d77b0f0](https://yukon.org/submissions/0d77b0f0-1bd6-401b-a20c-0e5d8f165869) | — | — | Setup (toolchain, Metal kernels, pinned checkpoint) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51125347368) | — |
+| 2026-12-22 17:37 | [96cc73fd](https://yukon.org/submissions/96cc73fd-275e-4ad1-abc1-5f6b61be73c0) | — | — | Submission static review (diff + whole-surface) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51126473594) | — |
+| 2026-12-22 18:08 | [ce126b68](https://yukon.org/submissions/ce126b68-6e28-447b-80da-89fc80a66135) | — | — | Submission static review (diff + whole-surface) | [run](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/actions/runs/51141370980) | — |

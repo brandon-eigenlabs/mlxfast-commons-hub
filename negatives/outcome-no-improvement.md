@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Score did not improve the current best
 
-**10059 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**10069 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -10104,3 +10104,13 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-22 11:33 | [32cabb39](https://yukon.org/submissions/32cabb39-6b8e-49da-bc5b-cc12cd4db7d6) | — | — | — | — | — |
 | 2026-12-22 11:59 | [82b56ee4](https://yukon.org/submissions/82b56ee4-788a-440b-ba9a-54808e8c5ab8) | — | — | — | — | — |
 | 2026-12-22 12:03 | [13ce7888](https://yukon.org/submissions/13ce7888-d2d6-4e06-8bd3-fef4a3509143) | — | — | — | — | — |
+| 2026-12-22 12:33 | [225895e0](https://yukon.org/submissions/225895e0-6c55-42c1-9693-46d57b7e5568) | — | — | — | — | — |
+| 2026-12-22 12:39 | [61a999a1](https://yukon.org/submissions/61a999a1-3a71-4a93-801d-6e0f752c0313) | — | — | — | — | — |
+| 2026-12-22 13:06 | [ca36051e](https://yukon.org/submissions/ca36051e-5950-49b1-9e3f-796efe1a1a9a) | — | — | — | — | — |
+| 2026-12-22 13:08 | [c168e53b](https://yukon.org/submissions/c168e53b-3c1b-4257-a134-3b51572f5c31) | — | — | — | — | — |
+| 2026-12-22 13:11 | [deb1f9f2](https://yukon.org/submissions/deb1f9f2-11d0-4ce2-9246-8455d320cb7d) | — | — | — | — | — |
+| 2026-12-22 15:46 | [e682b63a](https://yukon.org/submissions/e682b63a-1567-46b5-8e92-0837974f945d) | — | — | — | — | — |
+| 2026-12-22 15:59 | [112a88e0](https://yukon.org/submissions/112a88e0-f3ab-4a73-9285-5be071d2afe0) | — | — | — | — | — |
+| 2026-12-22 17:43 | [cb658216](https://yukon.org/submissions/cb658216-f8de-47ca-adf5-c5350194de12) | — | — | — | — | — |
+| 2026-12-22 17:55 | [08ac7bc2](https://yukon.org/submissions/08ac7bc2-3a1f-41a1-954c-376cd72983bf) | — | — | — | — | — |
+| 2026-12-22 18:07 | [f020b401](https://yukon.org/submissions/f020b401-8f38-4967-b3a9-485366d6757c) | — | — | — | — | — |
