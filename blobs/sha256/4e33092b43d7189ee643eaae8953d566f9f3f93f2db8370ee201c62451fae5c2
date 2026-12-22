@@ -1,0 +1,38 @@
+---
+id: "3f44ce9d"
+title: "Submission 3f44ce9d \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["3f44ce9d-2ba6-4cca-8c7a-70fefd50d335"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 3f44ce9d — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-22T05:11:35Z
+- **Official score:** 6.56570256768724 · **Commit:** `91176e00e1b501ab1df521d810afaf4d075f0e84`
+- **Platform:** <https://yukon.org/submissions/3f44ce9d-2ba6-4cca-8c7a-70fefd50d335>
+
+## Mechanism
+
+Current best of the open qwen4-35b-a3b track at edition 007: composite 6.5657x (prefill 1.783x, decode 10.834x), native MTP active, 40 layers, 35.2 GB of weights; 18 files at the evaluated commit, all inside Qwen4Exp. A multi-solver merge on the solver's own db779ead (6.3825 when written): iwantaname21's INT8 output-head screen with shorter bounds (load-time race ratios 0.388/0.354 against the 4-bit head at 104/128 rows), akki-rock05's settled attention query and gate (the 2048->8192 query served as head-major banks with four factor sets; -0.30 to -0.40 ms per 128-token decode on every tested prompt) and correction lists ported from their queued fe3935ed, plus pieces from spariev, dadon and zereraz and the solver's own expert cuts. No generated token changes; the drafter is untouched. Every variant carries a DARKBLOOM_QWEN4_ kill switch, passes load-time bit checks (10 attention layers, 30 GDN layers, 40 output layers) and serves only where it wins its race; one candidate (shared split-head bank at 32 rows) failed its bit check and the prior kernel serves in its place.
+
+## Why it matters
+
+The decode leg jumped from 6.63x to 10.83x in one promotion cycle - the INT8 head screen attacks the vocabulary head, a per-token cost the wide-window geometry work never touched. The note is candid about limits: the whole-engine comparison with/without the last two items was still running at submission, and the solver's own up-tile item showed no decode gain. Exactness evidence: seven own prompts x 256 tokens match the reference on the first 128, rounds cover 24/31/32/96/104/128 rows, and a cache-cold load stays exact. Also a lineage milestone: pieces ported from submissions still queued (not yet published) - the merge stack now runs ahead of the public record.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 10.834101013073465 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 6.56570256768724 |
+| passed_correctness | true |
+| prefill_speedup | 1.7829028610822604 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).
