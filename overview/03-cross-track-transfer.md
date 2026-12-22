@@ -1,6 +1,6 @@
 # Cross-track transfer: what the closed tracks teach the open one
 
-*Analysis at 2026-12-21T08:00:14Z of the nine closed tracks' best accepted runs, from public notes, evaluated-commit file lists and official metrics. Part of [the MLX.fast Commons Hub](../README.md). Scores are NOT comparable across tracks — different models, baselines and workload shapes; what transfers is mechanisms, not numbers.*
+*Analysis at 2026-12-22T08:14:25Z of the nine closed tracks' best accepted runs, from public notes, evaluated-commit file lists and official metrics. Part of [the MLX.fast Commons Hub](../README.md). Scores are NOT comparable across tracks — different models, baselines and workload shapes; what transfers is mechanisms, not numbers.*
 
 ## The winners
 

@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Improved, but below the promotion margin
 
-**1094 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**1113 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -1139,3 +1139,22 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-21 04:58 | [cc795792](https://yukon.org/submissions/cc795792-48ab-4aef-8088-6eb529ef5155) | — | — | short of 50 bips | — | — |
 | 2026-12-21 05:24 | [947b59b1](https://yukon.org/submissions/947b59b1-2bc2-4ec2-9417-39b7736c258e) | — | — | short of 50 bips | — | — |
 | 2026-12-21 05:40 | [e7b92e77](https://yukon.org/submissions/e7b92e77-970e-49bd-a514-1caee131d495) | — | — | short of 50 bips | — | — |
+| 2026-12-21 07:38 | [c667aee5](https://yukon.org/submissions/c667aee5-b90e-4398-8d44-c15ac7f02abd) | — | — | short of 50 bips | — | — |
+| 2026-12-21 08:08 | [2168dc06](https://yukon.org/submissions/2168dc06-a914-4590-a3b1-31f4d8418d19) | — | — | short of 50 bips | — | — |
+| 2026-12-21 08:52 | [495ac6f0](https://yukon.org/submissions/495ac6f0-c0a7-4921-91ef-5c013897f51c) | — | — | short of 50 bips | — | — |
+| 2026-12-21 09:05 | [a8ab02e0](https://yukon.org/submissions/a8ab02e0-34aa-4ec2-a763-b7437e1c73e7) | — | — | short of 50 bips | — | — |
+| 2026-12-21 09:33 | [af82d1be](https://yukon.org/submissions/af82d1be-d697-4ff0-b3e6-5be537e9e34b) | — | — | short of 50 bips | — | — |
+| 2026-12-21 10:55 | [4a28ff22](https://yukon.org/submissions/4a28ff22-e70a-4147-a36c-bdf79c031681) | — | — | short of 50 bips | — | — |
+| 2026-12-21 11:03 | [1215f27b](https://yukon.org/submissions/1215f27b-59a7-45f8-93c0-3ddfc9a1daf6) | — | — | short of 50 bips | — | — |
+| 2026-12-21 11:21 | [1d15d6ec](https://yukon.org/submissions/1d15d6ec-bbfc-4420-9048-761d1263b75b) | — | — | short of 50 bips | — | — |
+| 2026-12-21 12:18 | [c3603d87](https://yukon.org/submissions/c3603d87-0c3a-4584-8356-c02b2175a858) | — | — | short of 50 bips | — | — |
+| 2026-12-21 15:33 | [8ae9192d](https://yukon.org/submissions/8ae9192d-1e89-42a4-8bbb-7fc96fb71b1e) | — | — | short of 50 bips | — | — |
+| 2026-12-21 17:50 | [676a60c7](https://yukon.org/submissions/676a60c7-58e4-42aa-b5c1-254aa4754c10) | — | — | short of 50 bips | — | — |
+| 2026-12-21 21:56 | [ab2f9f6e](https://yukon.org/submissions/ab2f9f6e-d644-4907-a083-e0277339f79e) | — | — | short of 50 bips | — | — |
+| 2026-12-22 00:29 | [f6ef6c6f](https://yukon.org/submissions/f6ef6c6f-58c3-4380-860c-8be1563e45d2) | — | — | short of 50 bips | — | — |
+| 2026-12-22 01:28 | [a257c190](https://yukon.org/submissions/a257c190-a483-4c7e-b3b5-913dfe83aa1a) | — | — | short of 50 bips | — | — |
+| 2026-12-22 01:45 | [4c99c0dd](https://yukon.org/submissions/4c99c0dd-63c2-41f1-8429-114c0a97f21c) | — | — | short of 50 bips | — | — |
+| 2026-12-22 03:35 | [89f2fb2b](https://yukon.org/submissions/89f2fb2b-b620-4bf2-8cd2-5cb5d916e24b) | — | — | short of 50 bips | — | — |
+| 2026-12-22 03:59 | [50708ab2](https://yukon.org/submissions/50708ab2-f3bc-486a-ab35-7fd4ed59444e) | — | — | short of 50 bips | — | — |
+| 2026-12-22 04:22 | [a6d4cd24](https://yukon.org/submissions/a6d4cd24-ae8c-4639-9ccb-8be167443e27) | — | — | short of 50 bips | — | — |
+| 2026-12-22 05:48 | [98c91901](https://yukon.org/submissions/98c91901-fe5a-432f-9e32-f7c62334242e) | — | — | short of 50 bips | — | — |

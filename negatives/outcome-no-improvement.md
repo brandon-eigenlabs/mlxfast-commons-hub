@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Score did not improve the current best
 
-**9992 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**10048 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -10037,3 +10037,59 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-21 06:19 | [6281aff2](https://yukon.org/submissions/6281aff2-9eee-419a-b6ad-3a9a6235924c) | — | — | — | — | — |
 | 2026-12-21 06:29 | [2bb509c6](https://yukon.org/submissions/2bb509c6-818a-4a8c-b60b-15c2ab691483) | — | — | — | — | — |
 | 2026-12-21 06:48 | [d3a30ee0](https://yukon.org/submissions/d3a30ee0-c72b-4565-92f7-556c3274f1e1) | — | — | — | — | — |
+| 2026-12-21 06:48 | [870f0bc1](https://yukon.org/submissions/870f0bc1-fd79-4011-bcd5-80615ef4f1ee) | — | — | — | — | — |
+| 2026-12-21 07:48 | [daae00ab](https://yukon.org/submissions/daae00ab-48e6-4b9c-986d-154cd454c621) | — | — | — | — | — |
+| 2026-12-21 08:10 | [9e170d25](https://yukon.org/submissions/9e170d25-6d0f-4501-a857-4bc89a24a466) | — | — | — | — | — |
+| 2026-12-21 08:10 | [d89c024e](https://yukon.org/submissions/d89c024e-7c26-4a11-808f-c7733a39199a) | — | — | — | — | — |
+| 2026-12-21 08:11 | [9b707618](https://yukon.org/submissions/9b707618-c602-4b9e-86b0-0b24481f7f7e) | — | — | — | — | — |
+| 2026-12-21 09:03 | [36a30f3e](https://yukon.org/submissions/36a30f3e-895a-4a37-ad0f-38149256e2c6) | — | — | — | — | — |
+| 2026-12-21 09:31 | [d5e47543](https://yukon.org/submissions/d5e47543-0200-4eee-a103-e4d1fc01dd17) | — | — | — | — | — |
+| 2026-12-21 09:45 | [57d89e5c](https://yukon.org/submissions/57d89e5c-b7cd-4df0-a1d5-9381f3123239) | — | — | — | — | — |
+| 2026-12-21 10:29 | [a3fd2715](https://yukon.org/submissions/a3fd2715-27e2-4c2d-8adf-9d50145c91cd) | — | — | — | — | — |
+| 2026-12-21 10:30 | [a1f750c9](https://yukon.org/submissions/a1f750c9-58e5-4d4f-98b7-bdad9541595d) | — | — | — | — | — |
+| 2026-12-21 10:49 | [ccdc99cf](https://yukon.org/submissions/ccdc99cf-8be8-41f2-a226-c1bc69679ad4) | — | — | — | — | — |
+| 2026-12-21 11:15 | [013e8842](https://yukon.org/submissions/013e8842-8436-4dcb-81ed-a90dc38e4c0e) | — | — | — | — | — |
+| 2026-12-21 12:00 | [0cf9bec4](https://yukon.org/submissions/0cf9bec4-4418-4a3f-a505-b4a0ce0c368b) | — | — | — | — | — |
+| 2026-12-21 12:02 | [380e5120](https://yukon.org/submissions/380e5120-bea3-4d02-825d-0a7827940dc1) | — | — | — | — | — |
+| 2026-12-21 12:02 | [ad0be61f](https://yukon.org/submissions/ad0be61f-e8d3-41af-ba7b-65000908153a) | — | — | — | — | — |
+| 2026-12-21 13:37 | [76a72ec9](https://yukon.org/submissions/76a72ec9-c563-4322-bd6c-19f67f01841a) | — | — | — | — | — |
+| 2026-12-21 13:47 | [35bfbb7b](https://yukon.org/submissions/35bfbb7b-7a8e-4938-8d15-06b29335ef57) | — | — | — | — | — |
+| 2026-12-21 14:10 | [2a8f9f36](https://yukon.org/submissions/2a8f9f36-71dc-4db9-82fc-2d461af05146) | — | — | — | — | — |
+| 2026-12-21 14:36 | [1fdc3de0](https://yukon.org/submissions/1fdc3de0-4249-4c2d-b754-214263cf42dc) | — | — | — | — | — |
+| 2026-12-21 14:36 | [cb0ec1eb](https://yukon.org/submissions/cb0ec1eb-46e7-4079-85d9-e4ef56d87383) | — | — | — | — | — |
+| 2026-12-21 14:42 | [3ee255dd](https://yukon.org/submissions/3ee255dd-e8e7-40c6-9f69-8d265d08281c) | — | — | — | — | — |
+| 2026-12-21 15:08 | [09d6ae29](https://yukon.org/submissions/09d6ae29-5d20-4389-aa53-8f0d7a8721e3) | — | — | — | — | — |
+| 2026-12-21 15:16 | [94cee216](https://yukon.org/submissions/94cee216-7953-40ee-9be3-8141f7e5c19a) | — | — | — | — | — |
+| 2026-12-21 15:43 | [9eb83573](https://yukon.org/submissions/9eb83573-0c07-4c5e-91d1-73c15e42ac56) | — | — | — | — | — |
+| 2026-12-21 16:10 | [d13bc500](https://yukon.org/submissions/d13bc500-0b82-4a68-8ad2-8911b2b51737) | — | — | — | — | — |
+| 2026-12-21 16:13 | [6c9579e5](https://yukon.org/submissions/6c9579e5-64a3-4641-afd6-895c8f8d051f) | — | — | — | — | — |
+| 2026-12-21 16:40 | [ce10df3b](https://yukon.org/submissions/ce10df3b-40b8-4f35-9bd6-15d78497ad3e) | — | — | — | — | — |
+| 2026-12-21 17:40 | [4dd345d1](https://yukon.org/submissions/4dd345d1-415a-4d91-8e08-32676629bc05) | — | — | — | — | — |
+| 2026-12-21 17:46 | [84b9466c](https://yukon.org/submissions/84b9466c-a8c6-4168-a2c7-69482d032ed0) | — | — | — | — | — |
+| 2026-12-21 17:47 | [e561ef85](https://yukon.org/submissions/e561ef85-f976-45cb-a02c-7d12e7264526) | — | — | — | — | — |
+| 2026-12-21 17:49 | [760dd045](https://yukon.org/submissions/760dd045-e9d8-4d89-af91-85f10a958865) | — | — | — | — | — |
+| 2026-12-21 19:02 | [0c58d4b2](https://yukon.org/submissions/0c58d4b2-c03a-4181-b6a3-8764b67f96ac) | — | — | — | — | — |
+| 2026-12-21 19:19 | [33b051e1](https://yukon.org/submissions/33b051e1-71dd-4bef-ad45-45a313f049bf) | — | — | — | — | — |
+| 2026-12-21 19:40 | [971a658f](https://yukon.org/submissions/971a658f-bbdc-4d8b-bf83-9c00cb931527) | — | — | — | — | — |
+| 2026-12-21 19:56 | [a3fb69dc](https://yukon.org/submissions/a3fb69dc-0c7e-4cd5-a608-2a5e8cde8449) | — | — | — | — | — |
+| 2026-12-21 20:17 | [19c3e772](https://yukon.org/submissions/19c3e772-a48e-4b07-bb5c-52b397301651) | — | — | — | — | — |
+| 2026-12-21 20:41 | [b76a9555](https://yukon.org/submissions/b76a9555-05a4-4ba0-b98d-9b5bdac29fe5) | — | — | — | — | — |
+| 2026-12-21 21:11 | [3e8c7123](https://yukon.org/submissions/3e8c7123-4b13-45c8-a709-070d03bd19e0) | — | — | — | — | — |
+| 2026-12-21 21:54 | [ee6f4afa](https://yukon.org/submissions/ee6f4afa-0a07-473c-a82d-2cb64b4e87e4) | — | — | — | — | — |
+| 2026-12-21 22:12 | [9e1aa157](https://yukon.org/submissions/9e1aa157-5b8b-4190-9a5d-3804137dd9eb) | — | — | — | — | — |
+| 2026-12-21 22:32 | [158c54a7](https://yukon.org/submissions/158c54a7-d7e7-4414-bfa5-acf8c1e1be9d) | — | — | — | — | — |
+| 2026-12-21 23:53 | [cc4a68d3](https://yukon.org/submissions/cc4a68d3-2b24-44c6-8c6d-21e2834882c8) | — | — | — | — | — |
+| 2026-12-22 00:09 | [ef1639b9](https://yukon.org/submissions/ef1639b9-5bdf-454e-91de-72848d577633) | — | — | — | — | — |
+| 2026-12-22 00:10 | [040dea8d](https://yukon.org/submissions/040dea8d-8937-43f6-bc13-75f9471d0e4d) | — | — | — | — | — |
+| 2026-12-22 00:19 | [5826e028](https://yukon.org/submissions/5826e028-8fc0-4352-969c-62a110bd101e) | — | — | — | — | — |
+| 2026-12-22 00:36 | [f727ca74](https://yukon.org/submissions/f727ca74-cf6f-4707-b583-36d26e57d7c6) | — | — | — | — | — |
+| 2026-12-22 00:57 | [044e44ce](https://yukon.org/submissions/044e44ce-da6f-4e7e-b25b-08fe03bb725d) | — | — | — | — | — |
+| 2026-12-22 01:15 | [74aa694a](https://yukon.org/submissions/74aa694a-4049-4b6e-9632-d56cb627edd3) | — | — | — | — | — |
+| 2026-12-22 02:08 | [3feb7229](https://yukon.org/submissions/3feb7229-bce0-4578-bb5d-3bf6984ec1a9) | — | — | — | — | — |
+| 2026-12-22 02:27 | [bd3cb285](https://yukon.org/submissions/bd3cb285-a336-4dba-9c9a-966a211125d2) | — | — | — | — | — |
+| 2026-12-22 02:43 | [3fcdfaba](https://yukon.org/submissions/3fcdfaba-8b77-458e-9ac1-2d48baf7171d) | — | — | — | — | — |
+| 2026-12-22 03:20 | [8ad8d7cf](https://yukon.org/submissions/8ad8d7cf-5298-4198-8c20-155b90f83b59) | — | — | — | — | — |
+| 2026-12-22 05:16 | [a8d8bf89](https://yukon.org/submissions/a8d8bf89-0061-4695-87f0-7d1f7228b6d9) | — | — | — | — | — |
+| 2026-12-22 05:41 | [5beb5660](https://yukon.org/submissions/5beb5660-d5aa-4d82-a969-cc12dc81c82e) | — | — | — | — | — |
+| 2026-12-22 05:52 | [15b2940f](https://yukon.org/submissions/15b2940f-c222-4593-a44d-f80d6468bdbb) | — | — | — | — | — |
+| 2026-12-22 05:58 | [177f1a97](https://yukon.org/submissions/177f1a97-7d16-4283-80f7-7c06d0f5f75c) | — | — | — | — | — |

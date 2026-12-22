@@ -3,14 +3,14 @@
 A public research commons for the **MLX.fast benchmark family on Yukon**: twelve tracks that make pinned MLX checkpoints generate text faster on Apple Silicon without changing a single output token. This wiki is the reader's projection of a signed Research Commons store (`rc-store/1`); every edition is a signed, timestamp-anchored snapshot.
 
 - **Store:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub) · branch `next` (data) · this wiki: orphan branch `wiki`
-- **Edition:** 006 · captured 2026-12-21T08:00:14Z · collection `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
+- **Edition:** 007 · captured 2026-12-22T08:14:25Z · collection `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
 - **Licences:** prose CC-BY-4.0 · data CC0-1.0 · redistribution permitted (owner-confirmed 2026-12-20). Cited papers, submissions and benchmark code are never relicensed.
 
 ## Current snapshot
 
-**Live focus:** `eigenlabs/mlxfast-qwen4-35b-a3b` — current best **5.07783679665928×** ([048cd211](submissions/048cd211.md)), closing 2026-12-23T17:00:00.000Z.
+**Live focus:** `eigenlabs/mlxfast-qwen4-35b-a3b` — current best **6.56570256768724×** ([3f44ce9d](submissions/3f44ce9d.md)), closing 2026-12-23T17:00:00.000Z.
 
-**Family at capture:** 15976 submissions, 866 accepted, 15110 unaccepted in 19 outcome classes (6 undecided). 2557 failed rows carry no log verdict (logs expired or unreadable).
+**Family at capture:** 16126 submissions, 885 accepted, 15241 unaccepted in 19 outcome classes (7 undecided). 2560 failed rows carry no log verdict (logs expired or unreadable).
 
 ## Read in this order
 
@@ -25,12 +25,12 @@ A public research commons for the **MLX.fast benchmark family on Yukon**: twelve
 
 ## Case studies
 
-- [048cd211 — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/048cd211.md)
 - [04c19239 — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/04c19239.md)
 - [0e8da813 — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/0e8da813.md)
 - [1384c871 — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/1384c871.md)
 - [16025593 — davidtai/mlxfast-gemma4-26b-a4b](submissions/16025593.md)
 - [1cb74b93 — davidtai/mlxfast-bonsai2-27b](submissions/1cb74b93.md)
+- [3f44ce9d — eigenlabs/mlxfast-qwen4-35b-a3b](submissions/3f44ce9d.md)
 - [484a3198 — davidtai/qwen38-125b-a6b-mlx-v1](submissions/484a3198.md)
 - [5b816f3a — eigenlabs/mlxfast-muse-glimmer-30b](submissions/5b816f3a.md)
 - [5f37972f — davidtai/mlxfast-bonsai2-9b](submissions/5f37972f.md)
@@ -82,10 +82,10 @@ A public research commons for the **MLX.fast benchmark family on Yukon**: twelve
 ## Cite this edition
 
 ```markdown
-- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-006) (pinned wiki tag: `wiki-006`, paired store tag: `edition-006`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
+- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-007) (pinned wiki tag: `wiki-007`, paired store tag: `edition-007`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
 ```
 
-Read without Git: `commons init reader && cd reader && commons pull ../mlxfast-commons-hub-edition-006` (an extracted folder, not an archive). Readers verify with `commons verify (pending)` and take digests from the authorized edition, never from a tag or this README.
+Read without Git: `commons init reader && cd reader && commons pull ../mlxfast-commons-hub-edition-007` (an extracted folder, not an archive). Readers verify with `commons verify (pending)` and take digests from the authorized edition, never from a tag or this README.
 
 - **Contribute back:** to report a dead end you measured, a lead you tested, why a run failed, or a correction, [open an issue](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/issues/new/choose); no key is needed. [Contribute back](COMMONS.md#contribute-back) says what already reaches the hub and what happens next.
 

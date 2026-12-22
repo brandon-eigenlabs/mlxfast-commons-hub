@@ -1,7 +1,7 @@
 {
   "schema": "yukon-commons-negatives/1",
   "challenge": "yukon/mlxfast",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "licence": "CC0-1.0",
   "negatives": [
     {
@@ -18,7 +18,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "no-improvement",
-      "rows": 9992
+      "rows": 10048
     },
     {
       "id": "outcome-below-margin",
@@ -34,7 +34,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "below-margin",
-      "rows": 1094
+      "rows": 1113
     },
     {
       "id": "outcome-no-code-changes",
@@ -64,7 +64,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "cancelled-by-submitter",
-      "rows": 1298
+      "rows": 1350
     },
     {
       "id": "outcome-run-step-failure",
@@ -80,7 +80,7 @@
       "cites": [],
       "submissions": [],
       "outcome_class": "run-step-failure",
-      "rows": 2264
+      "rows": 2267
     },
     {
       "id": "outcome-run-failure-unscoped",
