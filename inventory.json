@@ -1,27 +1,27 @@
 {
-  "captured_at": "2026-12-23T02:00:41Z",
+  "captured_at": "2026-12-23T08:00:41Z",
   "challenge": "yukon/mlxfast",
   "collection": "818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d",
   "files": [
     {
-      "content": "sha256:0bb795736f8e47f661aa9317a914c42db2ed28d3448f1845764a1033e51c287b",
+      "content": "sha256:31c1890649d28f4b6f0f86adde6824e90310ae132e2485c1cb877c591b8b8a32",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "COMMONS.md",
       "role": "contract",
       "size": 17141,
-      "supersedes": "sha256:5978c710edfe53811efd41e1c09715ee186db708882cede9425eafda2468bbe9",
+      "supersedes": "sha256:0bb795736f8e47f661aa9317a914c42db2ed28d3448f1845764a1033e51c287b",
       "title": "COMMONS.md: MLX.fast (`yukon/mlxfast`)",
       "type": "report"
     },
     {
-      "content": "sha256:1e0abd9ed5a5dd7d8459cfc29c139b076245e065a404c009404f484e585c2304",
+      "content": "sha256:a04141237e1457a17b7cf67dcd168dbe27878a1c3e518a77fe5bae7dfdefb244",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "README.md",
       "role": "guide",
       "size": 7348,
-      "supersedes": "sha256:c115477191be400710fa1fd0ddd9392ea964d486a82b4dc1177f4df65a03ec61",
+      "supersedes": "sha256:1e0abd9ed5a5dd7d8459cfc29c139b076245e065a404c009404f484e585c2304",
       "title": "MLX.fast Commons Hub",
       "type": "synthesis"
     },
@@ -132,18 +132,17 @@
       "path": "data/bibliography.json",
       "role": "bibliography",
       "size": 13701,
-      "supersedes": "sha256:6916ec937f861c6cddee33be9e681e18bd3723d3654a13e7955a1ba2359b3b7e",
       "title": "bibliography.json",
       "type": "dataset"
     },
     {
-      "content": "sha256:cabb374a2d0c2c9aab96f1abb8319cdb9e99585a2d5b6bfcd4d77f059d33fc0c",
+      "content": "sha256:cf705934295c87f2ea856e4af963299cab37ea90e4f2d72b63cd134b2cb4e4d7",
       "licence": "CC0-1.0",
       "media_type": "application/json",
       "path": "data/frontier.json",
       "role": "frontier-data",
-      "size": 2989962,
-      "supersedes": "sha256:d9ee40e7aa7dfe176e922fae7be5af1bd28855b7e01576a46e4537d460fdd02b",
+      "size": 3011271,
+      "supersedes": "sha256:cabb374a2d0c2c9aab96f1abb8319cdb9e99585a2d5b6bfcd4d77f059d33fc0c",
       "title": "frontier.json",
       "type": "dataset"
     },
@@ -154,51 +153,50 @@
       "path": "data/leads.json",
       "role": "leads-data",
       "size": 11348,
-      "supersedes": "sha256:e685225f5106257a3267a0776f994084f02782324db6d4f8969aefee2eb9818e",
       "title": "leads.json",
       "type": "dataset"
     },
     {
-      "content": "sha256:ef432735035c87207d6b551095660be16eeb47744803ab98484234f862d4f31a",
+      "content": "sha256:e72a682c37e7f42c591982ff77d3bbad7c2921fbd6c2a1845fedc7c50e1c7534",
       "licence": "CC0-1.0",
       "media_type": "application/json",
       "path": "data/negatives.json",
       "role": "leads-data",
       "size": 11516,
-      "supersedes": "sha256:ecb403d3e5c834c3f56eeb284edc7a8843f4e683c7ffc9f8f64b19ac019b63ce",
+      "supersedes": "sha256:ef432735035c87207d6b551095660be16eeb47744803ab98484234f862d4f31a",
       "title": "negatives.json",
       "type": "dataset"
     },
     {
-      "content": "sha256:becf5994198420ef4d393ed2fb4278507f292399b3d5cb40ff0d459c6f10a2cc",
+      "content": "sha256:70de7689ece45296fd996f2ece0cafc42b0d8b10d2dd7554f294cb3da4d34998",
       "licence": "CC0-1.0",
       "media_type": "application/ld+json",
       "path": "data/semantic-graph.jsonld",
       "role": "semantic-graph",
-      "size": 79695,
-      "supersedes": "sha256:f251cbdea2835d08f27d13ab4a70a7a880d6fe2243edc09e5a011a5b492b972a",
-      "title": "yukon/mlxfast Semantic Graph (edition-010)",
+      "size": 80544,
+      "supersedes": "sha256:becf5994198420ef4d393ed2fb4278507f292399b3d5cb40ff0d459c6f10a2cc",
+      "title": "yukon/mlxfast Semantic Graph (edition-011)",
       "type": "dataset"
     },
     {
-      "content": "sha256:e964748ac55ac1d4b8ed13d3fcff282d71ede60278f6a8760f4418cd9f712bd3",
+      "content": "sha256:efdb9964808592ff534ae6d2d3f3a4944f9180dd1b79d39dbe8c54f6cbb99098",
       "licence": "CC0-1.0",
       "media_type": "application/json",
       "path": "data/submissions.json",
       "role": "lineage-data",
-      "size": 3622607,
-      "supersedes": "sha256:186dd869c8bc072c9e38bf8b408a3b12fec34b0d072cea7709775658a16d232d",
+      "size": 3648921,
+      "supersedes": "sha256:e964748ac55ac1d4b8ed13d3fcff282d71ede60278f6a8760f4418cd9f712bd3",
       "title": "submissions.json",
       "type": "dataset"
     },
     {
-      "content": "sha256:0ba4e0ea2ab7aaa052e809d2978bff0e4aaab21810a8816de41f5e8f5a24c5df",
+      "content": "sha256:894837f0c1b8a49a37e70fe91561764b584563782c1c60dad83414312d7227e0",
       "licence": "CC0-1.0",
       "media_type": "application/json",
       "path": "data/unaccepted.json",
       "role": "lineage-data",
-      "size": 13644424,
-      "supersedes": "sha256:c456d5fe936199ceb9c0617552e305a7dcd0845eb6ccbe46efbb27d5c1df4a20",
+      "size": 13679512,
+      "supersedes": "sha256:0ba4e0ea2ab7aaa052e809d2978bff0e4aaab21810a8816de41f5e8f5a24c5df",
       "title": "unaccepted.json",
       "type": "dataset"
     },
@@ -283,13 +281,13 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:535c67f82fad6555ab4e62501c4e30d1e948a9b863298bc8ba8d17ca30e648fa",
+      "content": "sha256:d3a145a59250b1959de70722483d86d6de2df267a237d519c7c4ce99c150c6ba",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "negatives/README.md",
       "role": "guide",
       "size": 9904,
-      "supersedes": "sha256:8b3dd067f2471767a7ae645928219c6c1f0c656ece7cb212ecc4c5a736914adf",
+      "supersedes": "sha256:535c67f82fad6555ab4e62501c4e30d1e948a9b863298bc8ba8d17ca30e648fa",
       "title": "Negative results and unaccepted submissions",
       "type": "synthesis"
     },
@@ -304,13 +302,13 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:a2e5cc877ff39b522700b5ed2b8329c13844cf2f63ab0f766993f07e536fd1ee",
+      "content": "sha256:808c38919535dc5e4c09c26a3ea15ec905bdaaaaca4ba05307a59aaf66606836",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "negatives/outcome-below-margin.md",
       "role": "negative-result",
-      "size": 165250,
-      "supersedes": "sha256:a76eb03cf59f1a2f4e31e69eb84e484bc12dbe1fee071f784f98a23d3969dafb",
+      "size": 165685,
+      "supersedes": "sha256:a2e5cc877ff39b522700b5ed2b8329c13844cf2f63ab0f766993f07e536fd1ee",
       "title": "Improved, but below the promotion margin",
       "type": "synthesis"
     },
@@ -325,13 +323,13 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:590696f8d2403156b6d82a373d6803c3bb075dcc11cdb585c7eb7402d68798ac",
+      "content": "sha256:4fded9ee832eb961f2353e89eb7a1181080118a12b142810422034d2b692ea45",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "negatives/outcome-cancelled-by-submitter.md",
       "role": "negative-result",
-      "size": 184915,
-      "supersedes": "sha256:55c4b407c73c7efe763fd1ec7dd4d6dc2864233b5f0d3a27892f340602a6771c",
+      "size": 187819,
+      "supersedes": "sha256:590696f8d2403156b6d82a373d6803c3bb075dcc11cdb585c7eb7402d68798ac",
       "title": "Cancelled by the submitter",
       "type": "synthesis"
     },
@@ -386,13 +384,13 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:522f99cf95d714d3bb840be41ddacacaf2062d1e004751480c1c716566319d69",
+      "content": "sha256:5a2d221b3a5cdf5b4ec6ef92b2a18d3c9df215c5746910c45a869ae078035f51",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "negatives/outcome-no-improvement.md",
       "role": "negative-result",
-      "size": 1333071,
-      "supersedes": "sha256:c41381f9eb663fd68e015b6d8a9d1c2965a0a38d9ce0e599f8467e75faed8233",
+      "size": 1334259,
+      "supersedes": "sha256:522f99cf95d714d3bb840be41ddacacaf2062d1e004751480c1c716566319d69",
       "title": "Score did not improve the current best",
       "type": "synthesis"
     },
@@ -447,13 +445,13 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:c8418345363e34dfd9b43f7f850200d2500298ba04f95c2d64e0d1c44330b9fc",
+      "content": "sha256:0f856cbd97792f39efd64d52d1d276ead9f3a48dc67c9de76af4d8c184b4c0cc",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "negatives/outcome-run-step-failure.md",
       "role": "negative-result",
-      "size": 597685,
-      "supersedes": "sha256:db1815a1edfb11e0eb27e883babf43d808d9a3c85f38e2a0b58d48cf2cb4d4ba",
+      "size": 598483,
+      "supersedes": "sha256:c8418345363e34dfd9b43f7f850200d2500298ba04f95c2d64e0d1c44330b9fc",
       "title": "Workflow failed at a named step",
       "type": "synthesis"
     },
@@ -498,57 +496,57 @@
       "type": "synthesis"
     },
     {
-      "content": "sha256:b9561e24611e93c00594185df894302b691c81807791eb859fc53979eb569134",
+      "content": "sha256:b9842026a1005b3ef7c931ab54a2f448c6ee64423359581ca676d706f3a4fac9",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "overview/00-contract-and-thresholds.md",
       "role": "overview",
       "size": 8508,
-      "supersedes": "sha256:13fe42157bc1417f3953867acb8e09ea54e149f909d365e52ea5bca9cae5d610",
+      "supersedes": "sha256:b9561e24611e93c00594185df894302b691c81807791eb859fc53979eb569134",
       "title": "The MLX.fast contract and its thresholds",
       "type": "synthesis"
     },
     {
-      "content": "sha256:4fe676f0e886da8fe76bdf5aac0f7110f7804b0efec7ce8192070b80467ac5a0",
+      "content": "sha256:af1b42236b3c4bd2dfd9e243db09aeb10f333675cf4019a9e19be47955b3e7f6",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "overview/01-chronicle.md",
       "role": "overview",
-      "size": 26434,
-      "supersedes": "sha256:6b3edc50afdbde1391db3485c5ed8f86508d2b2497d471e5b4f59f9514891f89",
+      "size": 27474,
+      "supersedes": "sha256:4fe676f0e886da8fe76bdf5aac0f7110f7804b0efec7ce8192070b80467ac5a0",
       "title": "Chronicle of the MLX.fast family",
       "type": "synthesis"
     },
     {
-      "content": "sha256:935ed86fea0c50541e0497d9fbb54316bb02eeb834929dfd47c42fc7d177e21b",
+      "content": "sha256:5734b093d0b6a8020cd946a85b2ed174f723d443858eb36e11d3b6170ca06cdf",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "overview/02-what-is-working.md",
       "role": "overview",
-      "size": 10596,
-      "supersedes": "sha256:cdbd6edbc15bfadf98af7af1e674c6446805f406ffc5e674bab1d9f7fb8e473a",
+      "size": 10631,
+      "supersedes": "sha256:935ed86fea0c50541e0497d9fbb54316bb02eeb834929dfd47c42fc7d177e21b",
       "title": "What is working on the open track",
       "type": "synthesis"
     },
     {
-      "content": "sha256:c64972bd89a94b07a23df386fbcdae1e09a4a6f7c890103a7b27bb7820f2867c",
+      "content": "sha256:645a92a0cc516fd97b67405d47ab2dbbae60369b22e41e03d16509abffdec9e4",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "overview/03-cross-track-transfer.md",
       "role": "overview",
       "size": 4926,
-      "supersedes": "sha256:bcb1fe7f0aefd31b6b50fae036fd5d05d8c5159c3043331903056cecc75eb0d7",
+      "supersedes": "sha256:c64972bd89a94b07a23df386fbcdae1e09a4a6f7c890103a7b27bb7820f2867c",
       "title": "Cross-track transfer: what the closed tracks teach the open one",
       "type": "synthesis"
     },
     {
-      "content": "sha256:a1e3cff4e3bf3043ce4734207f4b198052961adc3646d49673b927064502e04a",
+      "content": "sha256:fd08742e18f08cab042fa2cedf2ecf3c8b20787fa10e7a79f3f7e32dc4714434",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
       "path": "overview/04-failure-anatomy.md",
       "role": "overview",
       "size": 3341,
-      "supersedes": "sha256:5987d61fe05dfd9818ea69b5b4ea0d9c17eeaf1b32293ca20844f4a9f9fcf0df",
+      "supersedes": "sha256:a1e3cff4e3bf3043ce4734207f4b198052961adc3646d49673b927064502e04a",
       "title": "Failure anatomy on the open track",
       "type": "synthesis"
     },
@@ -863,6 +861,16 @@
       "type": "synthesis"
     },
     {
+      "content": "sha256:5ac18b0f2ac92d2210896609f4746298db201748336e0a9b3bcbc2c8d7d27678",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/b96c38af.md",
+      "role": "submission-note",
+      "size": 1139,
+      "title": "Submission b96c38af — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
       "content": "sha256:454b94dfa82de6da95741e28b58b6bd389b255322316f998486ef15fe34f5e06",
       "licence": "CC-BY-4.0",
       "media_type": "text/markdown",
@@ -953,8 +961,8 @@
       "type": "synthesis"
     }
   ],
-  "prev_edition": "5148f7d86b71eee506fd57c64d2195dd0e81a06d0b674f5f61aa49f05e70e094",
+  "prev_edition": "304e0667a22a47e652cfc845bba85247e0d3db8de89fa51c3721415f09d1e045",
   "schema": "yukon-commons-inventory/1",
   "self_role": "inventory",
-  "tag": "edition-010"
+  "tag": "edition-011"
 }

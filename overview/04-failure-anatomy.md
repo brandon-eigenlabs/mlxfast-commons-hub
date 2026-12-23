@@ -1,13 +1,13 @@
 # Failure anatomy on the open track
 
-*Analysis at 2026-12-23T02:00:41Z of the 46 failed runs on `eigenlabs/mlxfast-qwen4-35b-a3b`. The failing step is the platform's own, named in each run's rejection reason; log verdicts and details are re-parsed from cached GitHub Actions logs **only when the failing step's log is actually present**. Part of [the MLX.fast Commons Hub](../README.md); outcome classes and per-row labels live in [negatives/](../negatives/README.md).*
+*Analysis at 2026-12-23T08:00:41Z of the 48 failed runs on `eigenlabs/mlxfast-qwen4-35b-a3b`. The failing step is the platform's own, named in each run's rejection reason; log verdicts and details are re-parsed from cached GitHub Actions logs **only when the failing step's log is actually present**. Part of [the MLX.fast Commons Hub](../README.md); outcome classes and per-row labels live in [negatives/](../negatives/README.md).*
 
 ## Where runs die
 
 | Failing step (platform-named) | Runs | Logs readable | Log verdicts | Representative detail (scanned) |
 |---|---|---|---|---|
 | Benchmark (benchd iterate --mode official, seal) | 23 | 0 | — | — |
-| Setup (toolchain, Metal kernels, pinned checkpoint) | 14 | 0 | — | — |
+| Setup (toolchain, Metal kernels, pinned checkpoint) | 16 | 0 | — | — |
 | Submission static review (diff + whole-surface) | 8 | 0 | — | — |
 | Ranked box hygiene (Spotlight off, isolated runner, AC power, thermal) | 1 | 0 | — | — |
 
@@ -15,7 +15,7 @@
 
 The step column is authoritative — it comes from the platform's rejection reason, not from log guessing. The verdict column is a pattern-match on the failing step's log (last 200 lines); the detail is one scanned line (paths stripped, credential-checked), usually the immediate cause, not always the root cause. Full logs are linked from each row's Yukon page while GitHub retains them (90 days).
 
-**46 of the 46 failed rows have no readable log for their failing step** — the cached zip contains other steps' logs but not the one that failed, or the log expired. Those rows keep the platform-named step and a null verdict; nothing is guessed. (A label derived from a *different* step's log would be a false statement about the failure, so the hub refuses to produce one.)
+**48 of the 48 failed rows have no readable log for their failing step** — the cached zip contains other steps' logs but not the one that failed, or the log expired. Those rows keep the platform-named step and a null verdict; nothing is guessed. (A label derived from a *different* step's log would be a false statement about the failure, so the hub refuses to produce one.)
 
 ## What the steps mean for resubmission
 
