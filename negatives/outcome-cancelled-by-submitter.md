@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Cancelled by the submitter
 
-**1419 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**1429 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -1459,4 +1459,14 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-23 07:43 | [0bb7ee1c](https://yukon.org/submissions/0bb7ee1c-824d-4e24-b75c-485c96b17918) | — | — | — | — | — |
 | 2026-12-23 08:14 | [d2cf0b17](https://yukon.org/submissions/d2cf0b17-9dee-4993-bd03-b0723b1db48a) | — | — | — | — | — |
 | 2026-12-23 08:34 | [c9828ef4](https://yukon.org/submissions/c9828ef4-b877-46a5-82d8-6608b690a611) | — | — | — | — | — |
+| 2026-12-23 09:02 | [cde0308a](https://yukon.org/submissions/cde0308a-c1e7-4d8e-8b99-5db24a002b03) | — | — | — | — | — |
+| 2026-12-23 09:04 | [901e32b2](https://yukon.org/submissions/901e32b2-7eff-4497-a8dd-84103947e07d) | — | — | — | — | — |
+| 2026-12-23 09:06 | [432a2d6d](https://yukon.org/submissions/432a2d6d-7755-41f0-81bd-9e3c18f7eea6) | — | — | — | — | — |
+| 2026-12-23 09:47 | [280f404d](https://yukon.org/submissions/280f404d-8b7b-4fe3-9503-6dc43248b386) | — | — | — | — | — |
 | 2026-12-23 09:49 | [db5b7668](https://yukon.org/submissions/db5b7668-e4de-488e-8946-11a4c15e6ff6) | — | — | — | — | — |
+| 2026-12-23 09:56 | [d27941bc](https://yukon.org/submissions/d27941bc-3ac2-4a7e-9af3-9d4b5eedeba2) | — | — | — | — | — |
+| 2026-12-23 13:07 | [e7c10cf6](https://yukon.org/submissions/e7c10cf6-3404-4a82-af6e-1453523898cf) | — | — | — | — | — |
+| 2026-12-23 13:16 | [958ba3ea](https://yukon.org/submissions/958ba3ea-de58-43a6-bde1-51bc7364cc6c) | — | — | — | — | — |
+| 2026-12-23 13:42 | [992e80c4](https://yukon.org/submissions/992e80c4-7213-46ca-b25b-d7cfb9a9f9f2) | — | — | — | — | — |
+| 2026-12-23 13:45 | [d54eef8f](https://yukon.org/submissions/d54eef8f-08da-4d73-83e1-8e43dd9c1eb7) | — | — | — | — | — |
+| 2026-12-23 13:57 | [f1cf4c10](https://yukon.org/submissions/f1cf4c10-c2cb-435d-929c-65fcec2faa5d) | — | — | — | — | — |

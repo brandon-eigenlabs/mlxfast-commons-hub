@@ -1,6 +1,6 @@
 # Mechanism taxonomy: mid-ladder engineering, sampling safety, portability
 
-*Synthesis at 2026-12-23T10:07:22Z, adopted from [hub issue #5](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/issues/5) (brandoncurtis, 2026-12-23). The [cross-track transfer page](03-cross-track-transfer.md) reads the nine closed-track winners; this page categorizes the **mid-ladder mechanisms** underneath them — the breakthroughs the final merge stacks carry. Representative runs were verified against the hub's capture. Part of [the MLX.fast Commons Hub](../README.md).*
+*Synthesis at 2026-12-23T14:00:41Z, adopted from [hub issue #5](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/issues/5) (brandoncurtis, 2026-12-23). The [cross-track transfer page](03-cross-track-transfer.md) reads the nine closed-track winners; this page categorizes the **mid-ladder mechanisms** underneath them — the breakthroughs the final merge stacks carry. Representative runs were verified against the hub's capture. Part of [the MLX.fast Commons Hub](../README.md).*
 
 ## Why mid-ladder
 

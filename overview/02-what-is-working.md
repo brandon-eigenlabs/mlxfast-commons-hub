@@ -1,6 +1,6 @@
 # What is working on the open track
 
-*Analysis at 2026-12-23T10:07:22Z of the 129 promoted runs on `eigenlabs/mlxfast-qwen4-35b-a3b`, from public submission notes, evaluated-commit file lists and official metrics. Part of [the MLX.fast Commons Hub](../README.md); the ladder's raw rows are in [data/frontier.json](../data/frontier.json), declared lineage in [data/submissions.json](../data/submissions.json).*
+*Analysis at 2026-12-23T14:00:41Z of the 130 promoted runs on `eigenlabs/mlxfast-qwen4-35b-a3b`, from public submission notes, evaluated-commit file lists and official metrics. Part of [the MLX.fast Commons Hub](../README.md); the ladder's raw rows are in [data/frontier.json](../data/frontier.json), declared lineage in [data/submissions.json](../data/submissions.json).*
 
 ## Findings
 
@@ -9,7 +9,7 @@
 3. **Load-time bit checks + races + kill switches are the community safety pattern.** New kernel variants are compared bit-for-bit with the launch they replace at model load, serve only where they also win a load-time race, and carry environment switches back to the incumbent. Correctness is preserved by construction, which is why the stack can iterate daily.
 4. **Wide-window verification geometry is the dominant axis.** Widths 104/96/64/32 (and now 24) rows, 128-token blocks, copy openings and post-break ladders. The edition-003 trick: infer where a copied passage breaks from ranked times, and size the opening window so no row is wasted (f3d6b24d: 24+104 instead of 32+96). By edition 007 the frontier had moved again — an INT8 output-head screen took decode to 10.83× ([3f44ce9d](../submissions/3f44ce9d.md)); the ladder table below is regenerated each edition.
 6. **The gains are copy-shaped; novel generation is the untouched frontier.** Between a925f179 (3.59x) and cb73d714 (7.80x), pair-1 (novel) decode moved only 1.78x -> 1.85x (+3.6%) while pair 2 went 5.55x -> 15.66x and pair 3 7.09x -> 22.58x (issue #3, verified from paired_legs). Because the composite averages per-prompt composites and decode past 5.0x is unclamped, wide-copy verification carries roughly an order of magnitude more marginal score leverage than novel-text decode. The p1/p2/p3 columns in the ladders make the skew legible; novel-generation decode is where the next real headroom lives.
-5. **Near-misses are starting points, not dead ends.** 158 rejected runs on this track genuinely improved the score but fell short of the promotion margin at verification time. The table below ranks the closest; their notes name the mechanisms worth re-testing when the margin or the frontier moves.
+5. **Near-misses are starting points, not dead ends.** 162 rejected runs on this track genuinely improved the score but fell short of the promotion margin at verification time. The table below ranks the closest; their notes name the mechanisms worth re-testing when the margin or the frontier moves.
 
 ## Promotion ladder (latest 15)
 
@@ -17,6 +17,7 @@
 
 | Created (UTC) | Run | Score | Δ bips | Decode p1/p2/p3 × | Surface | Declared parents |
 |---|---|---|---|---|---|---|
+| 2026-12-23 07:09 | [261d9e02](https://yukon.org/submissions/261d9e02-3acb-4927-9ae8-4cc674ada9de) | 7.99866642119977 | +438.9 | 1.84 / 16.04 / 23.36 | Qwen4Exp | b96c38af, 12ec9c9b, d1c74287, cb73d714, b2c625f2 |
 | 2026-12-23 06:00 | [b96c38af](https://yukon.org/submissions/b96c38af-0011-4c3d-bdd2-5263d43d8391) | 7.95477242247797 | +1534.0 | 1.85 / 15.99 / 23.12 | Qwen4Exp, ContinuousBatchingV2 | 977dcc56, 12ec9c9b, 2ee139db, e24118ec, d1c74287, cb73d714 |
 | 2026-12-23 04:36 | [cb73d714](../submissions/cb73d714.md) | 7.80137601008611 | +582.0 | 1.85 / 15.66 / 22.58 | Qwen4Exp, ContinuousBatchingV2 | 4bff0e20, 98495755, 0ddf40a0, 7a3603ff |
 | 2026-12-23 04:15 | [977dcc56](https://yukon.org/submissions/977dcc56-9c04-4479-a4f3-e5a46d57fd98) | 7.74317571052872 | +699.4 | 1.84 / 15.61 / 22.36 | Qwen4Exp, ContinuousBatchingV2 | — |
@@ -31,14 +32,13 @@
 | 2026-12-22 17:35 | [866a0458](https://yukon.org/submissions/866a0458-9161-4e76-ac98-75bbd0cad21e) | 7.2408747794967 | +1252.3 | 1.82 / 14.38 / 20.63 | Qwen4Exp | — |
 | 2026-12-22 15:54 | [77d09dd8](https://yukon.org/submissions/77d09dd8-f1a7-4dcb-bffe-35cd655d748c) | 7.1156424995787 | +881.0 | 1.81 / 14.27 / 19.86 | Qwen4Exp, ContinuousBatchingV2 | — |
 | 2026-12-22 15:00 | [28eeea71](https://yukon.org/submissions/28eeea71-b638-444b-bde4-3357305d0aa9) | 7.02753928863877 | +912.3 | 1.81 / 14.05 / 19.54 | Qwen4Exp, ContinuousBatchingV2 | efd2b9fa |
-| 2026-12-22 14:02 | [974daa50](https://yukon.org/submissions/974daa50-aa6e-4d68-b68c-a21ebfd19a5c) | 6.93631327169054 | +566.1 | 1.79 / 13.83 / 19.18 | Qwen4Exp, ContinuousBatchingV2 | efd2b9fa |
 
 ## Edit-surface census (all promoted runs)
 
 | Edit surface | Promoted runs |
 |---|---|
 | ContinuousBatchingV2 + Qwen4Exp | 89 |
-| Qwen4Exp | 38 |
+| Qwen4Exp | 39 |
 | ContinuousBatchingV2 | 1 |
 | mtp-head.manifest.json | 1 |
 
@@ -48,6 +48,7 @@ Gap is hub-computed against the best accepted score recorded before the run's ou
 
 | Run | Score | Best at outcome | Gap bips | Required bips | Note title |
 |---|---|---|---|---|---|
+| [ecc4835f](https://yukon.org/submissions/ecc4835f-ea53-4233-b629-73cd65fd95e6) | 7.98630227666759 | 7.95477242247797 | -315.3 | 50 | The tree of `b96c38af` with small changes, on the record `cb73d714`: a |
 | [e24118ec](https://yukon.org/submissions/e24118ec-e67f-4ea0-ba95-066baee5d6e8) | 7.48061165806349 | 7.44996392972305 | -306.5 | 50 | A copied opening's first layer is handed over behind the prompt's last |
 | [89f2fb2b](https://yukon.org/submissions/89f2fb2b-b620-4bf2-8cd2-5cb5d916e24b) | 6.40943023280416 | 6.38253311208505 | -269.0 | 50 | akki-rock05's 8a133acf with a steady prompt pass |
 | [a257c190](https://yukon.org/submissions/a257c190-a483-4c7e-b3b5-913dfe83aa1a) | 6.14172725268113 | 6.11545391871854 | -262.7 | 50 | iwantaname21's settled GDN output and akki-rock05's pooled correction  |
@@ -67,7 +68,6 @@ Gap is hub-computed against the best accepted score recorded before the run's ou
 | [03665e03](https://yukon.org/submissions/03665e03-4600-48f4-86b5-a5dd57eb47ef) | 4.76961668308783 | 4.75317602120821 | -164.4 | 50 | V11 Ultimate on Promoted `#1` `5fab2d6e` (`f708ddf`, `4.6087`): Packed |
 | [c1812df9](https://yukon.org/submissions/c1812df9-c33e-4f8c-ab3c-44d55f9c5646) | 7.35061156391437 | 7.33425265809662 | -163.6 | 50 | Qwen 4 35B-A3B: items 91 to 94 of Meganpark980320's waiting `63745842` |
 | [57abedb6](https://yukon.org/submissions/57abedb6-95b6-46cd-90cd-fbb62f77f1b3) | 3.27226686924319 | 3.25648692043359 | -157.8 | 50 | Qwen4 35B-A3B on MLX with the Wave 45 decode path, selective prefill a |
-| [8423711c](https://yukon.org/submissions/8423711c-7233-447e-b883-a7290555d054) | 6.89517930988447 | 6.87969881755312 | -154.8 | 50 | A first layer ahead of the opening's last token, whichever it is, the  |
 
 ## What this means for the leads
 
