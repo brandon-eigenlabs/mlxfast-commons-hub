@@ -9,10 +9,10 @@ A self-certifying [Research Commons](https://github.com/research-common/research
 
 ## Current Snapshot
 
-- **Edition tag:** [`edition-011`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/edition-011) · **Wiki tag:** [`wiki-011`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-011) · **Captured:** `2026-12-23T08:00:41Z`
+- **Edition tag:** [`edition-012`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/edition-012) · **Wiki tag:** [`wiki-012`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-012) · **Captured:** `2026-12-23T10:07:22Z`
 - **Collection resource ID:** `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
-- **Current edition ID:** `9e83a4a32bab38572939270f636aaed1486af551abddded2d57e0f0127065e54` (approval statement `19e623976c6f891a5c51099a9d59a7bba6b8ae84ba66f0c9493b76e6aa900f57`)
-- **Signed inventory (`inventory.json`):** `sha256:10bcd94ab0939d9b1078eaa5a101da12fcacfbea0b457969e16d43102d55b7c7`
+- **Current edition ID:** `3f700f6fc856407acbdcb0654115682d7253713add0e3892796b0d9fad79db63` (approval statement `84d44407815b91d1bd3fa2bafc72e12703631e6a51e8191c32f8cb047c587b84`)
+- **Signed inventory (`inventory.json`):** `sha256:e3332b44cf401abd895d194390454058a360568a8600d94fea51c3d7e33cafd4`
 - **Curator authority:** `ed25519:f8b95783f227f72d4253358d7defc1709984f434c730b13e3beffbeec7fcd1f2` *(see [`COMMONS.md`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/blob/wiki/COMMONS.md) for signing tier, disclosures, and R13 recovery policy)*
 
 ## Cite this hub
@@ -20,7 +20,7 @@ A self-certifying [Research Commons](https://github.com/research-common/research
 Suggested citation for the current edition, for a public Yukon submission note (`yukon submit --note-file`) or a Discussion about work this hub informed (its reading, leads, negative results, thresholds or literature):
 
 ```markdown
-- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-011) (pinned wiki tag: `wiki-011`, paired store tag: `edition-011`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
+- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-012) (pinned wiki tag: `wiki-012`, paired store tag: `edition-012`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
 ```
 
 This copy is not signed and names the newest edition. From the first edition that carries it, each `wiki-NNN` tag has the line for its own edition under **Cite this hub** in its `README.md` or `COMMONS.md`; for an earlier edition, use its number from [Editions](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tags). A citation is not a Yukon dependency: prior Yukon submissions that a submission reuses are declared in its `--dependencies-file`. The Yukon hub guide has a fuller [collaborator template](https://github.com/brandon-eigenlabs/yukon-hub-guide/blob/main/templates/collaborator/submission-note-hub-section.md.tmpl) and explains [how to use a hub](https://github.com/brandon-eigenlabs/yukon-hub-guide/blob/main/docs/06-collaborator-workflow.md).
@@ -47,6 +47,7 @@ The full playbook is [§4 of the guide's collaborator workflow](https://github.c
 
 | Edition | Wiki Tag | Captured (UTC) | Members | Edition ID | Approval Statement ID |
 |---|---|---|---:|---|---|
+| [`edition-012`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/edition-012) | [`wiki-012`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-012) | `2026-12-23T10:07:22Z` | 99 | `3f700f6fc856407acbdcb0654115682d7253713add0e3892796b0d9fad79db63` | `84d44407815b91d1bd3fa2bafc72e12703631e6a51e8191c32f8cb047c587b84` |
 | [`edition-011`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/edition-011) | [`wiki-011`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-011) | `2026-12-23T08:00:41Z` | 94 | `9e83a4a32bab38572939270f636aaed1486af551abddded2d57e0f0127065e54` | `19e623976c6f891a5c51099a9d59a7bba6b8ae84ba66f0c9493b76e6aa900f57` |
 | [`edition-010`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/edition-010) | [`wiki-010`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-010) | `2026-12-23T02:00:41Z` | 93 | `304e0667a22a47e652cfc845bba85247e0d3db8de89fa51c3721415f09d1e045` | `893d350718680b37e01d7aac8c4ae7942bb044e083440b3562aa30f2597559de` |
 | [`edition-009`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/edition-009) | [`wiki-009`](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-009) | `2026-12-22T20:00:41Z` | 92 | `5148f7d86b71eee506fd57c64d2195dd0e81a06d0b674f5f61aa49f05e70e094` | `94f390f87c6aaec1220680e3ff1b2526ace9bf7af4d6e6590371cb67b31cd88e` |
@@ -66,20 +67,20 @@ Build `commons` from [`research-common/research-commons`](https://github.com/res
 The IDs on this page and in the tag message tell you where to look. They are not evidence: the signed statements are. `commons verify` decides whether the edition is one the collection's controllers approved, and the inventory digest is read from that answer, not copied from here.
 
 ```sh
-git clone --branch edition-011 https://github.com/brandon-eigenlabs/mlxfast-commons-hub.git
+git clone --branch edition-012 https://github.com/brandon-eigenlabs/mlxfast-commons-hub.git
 cd mlxfast-commons-hub
 commons fsck
-commons verify 19e623976c6f891a5c51099a9d59a7bba6b8ae84ba66f0c9493b76e6aa900f57          # exit 0: the check passed; the output names the edition and who approved it
+commons verify 84d44407815b91d1bd3fa2bafc72e12703631e6a51e8191c32f8cb047c587b84          # exit 0: the check passed; the output names the edition and who approved it
 commons show 818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d          # the collection, its controllers and its current edition
 ```
 
-Check that every file in `wiki-011` is the file that edition selects (no code from this repository is run):
+Check that every file in `wiki-012` is the file that edition selects (no code from this repository is run):
 
 ```sh
-git fetch origin refs/tags/wiki-011:refs/tags/wiki-011
+git fetch origin refs/tags/wiki-012:refs/tags/wiki-012
 git clone https://github.com/brandon-eigenlabs/yukon-hub-guide.git ../yukon-hub-guide
 python3 ../yukon-hub-guide/scripts/verify_hub_and_wiki.py \
-  --store . --pin 19e623976c6f891a5c51099a9d59a7bba6b8ae84ba66f0c9493b76e6aa900f57 --wiki-git-ref wiki-011
+  --store . --pin 84d44407815b91d1bd3fa2bafc72e12703631e6a51e8191c32f8cb047c587b84 --wiki-git-ref wiki-012
 ```
 
 The script asks `commons` for the edition's member list, takes the one member with role `inventory`, checks that the inventory names this collection and lists exactly the edition's other files, and compares the tagged wiki tree with it in both directions.
@@ -88,7 +89,7 @@ To read the hub without Git, download the tag's archive from GitHub, extract it,
 
 ```sh
 commons init reader && cd reader
-commons pull ../mlxfast-commons-hub-edition-011
+commons pull ../mlxfast-commons-hub-edition-012
 ```
 
 Pull the folder, not the archive file. GitHub wraps the tree in an enclosing folder, which `commons pull` refuses in an archive, and an archive is read only up to 10,000 members where a folder is not limited that way. Files that are not part of the store, such as this `README.md`, are reported as not applied; that is expected.
