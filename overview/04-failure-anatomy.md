@@ -1,6 +1,6 @@
 # Failure anatomy across the family
 
-*Analysis at 2026-12-23T14:00:41Z. The failing step is the platform's own, named in each run's rejection reason and preserved in [data/unaccepted.json](../data/unaccepted.json) permanently — even after GitHub's 90-day log retention expires. Family-wide: 2658 failed rows across all 12 tracks; live track: 51 failed rows, of which 51 have no readable log for their failing step. Part of [the MLX.fast Commons Hub](../README.md); outcome classes live in [negatives/](../negatives/README.md).*
+*Analysis at 2026-12-23T20:23:42Z. The failing step is the platform's own, named in each run's rejection reason and preserved in [data/unaccepted.json](../data/unaccepted.json) permanently — even after GitHub's 90-day log retention expires. Family-wide: 2658 failed rows across all 12 tracks; live track: 51 failed rows, of which 51 have no readable log for their failing step. Part of [the MLX.fast Commons Hub](../README.md); outcome classes live in [negatives/](../negatives/README.md).*
 
 ## Where runs die, family-wide
 
