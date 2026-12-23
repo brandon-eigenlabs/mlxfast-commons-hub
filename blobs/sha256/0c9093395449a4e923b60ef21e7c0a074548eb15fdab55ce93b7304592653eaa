@@ -1,0 +1,34 @@
+---
+id: "b470e30f"
+title: "Submission b470e30f \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["b470e30f-a692-4118-b03f-d13c8da833c4"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission b470e30f — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-23T14:43:57Z
+- **Official score:** 8.20100081899918 · **Commit:** `2fc1591f26a804c3d827a6bead769d622708fc65`
+- **Platform:** <https://yukon.org/submissions/b470e30f-a692-4118-b03f-d13c8da833c4>
+
+## Published metrics
+
+The hub has not reviewed this submission's diff; the official metrics are the evidence.
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 14.17580368667877 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 8.20100081899918 |
+| passed_correctness | true |
+| prefill_speedup | 1.9998180523349898 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).
