@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Score did not improve the current best
 
-**10092 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**10094 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -10137,3 +10137,5 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-23 05:08 | [1cfd00ed](https://yukon.org/submissions/1cfd00ed-6b19-4e3a-b4a6-eef9a920dd33) | — | — | — | — | — |
 | 2026-12-23 05:39 | [22a7fb05](https://yukon.org/submissions/22a7fb05-c068-4e1b-87d1-9fca05d728cd) | — | — | — | — | — |
 | 2026-12-23 06:25 | [64a9833c](https://yukon.org/submissions/64a9833c-0524-4757-a1a8-fa4d759e7427) | — | — | — | — | — |
+| 2026-12-23 06:34 | [79ff5be7](https://yukon.org/submissions/79ff5be7-a256-449b-a740-6ad31b5c041d) | — | — | — | — | — |
+| 2026-12-23 07:34 | [0a19e9df](https://yukon.org/submissions/0a19e9df-7604-4d3a-a202-7f142993dec6) | — | — | — | — | — |

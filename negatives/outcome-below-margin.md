@@ -13,7 +13,7 @@ relations:
 
 # Outcome class: Improved, but below the promotion margin
 
-**1130 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**1134 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
 
 Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
 
@@ -1175,3 +1175,7 @@ One row per unaccepted run in this class, in creation order. No solver is named 
 | 2026-12-22 23:56 | [e24118ec](https://yukon.org/submissions/e24118ec-e67f-4ea0-ba95-066baee5d6e8) | — | — | short of 50 bips | — | — |
 | 2026-12-23 04:19 | [2ee139db](https://yukon.org/submissions/2ee139db-f115-475e-8526-9b7927236912) | — | — | short of 50 bips | — | — |
 | 2026-12-23 06:26 | [b2c625f2](https://yukon.org/submissions/b2c625f2-7236-4dca-9838-f3dd74cd4098) | — | — | short of 50 bips | — | — |
+| 2026-12-23 06:48 | [ecc4835f](https://yukon.org/submissions/ecc4835f-ea53-4233-b629-73cd65fd95e6) | — | — | short of 50 bips | — | — |
+| 2026-12-23 07:03 | [7bbfe0c3](https://yukon.org/submissions/7bbfe0c3-49ac-492a-953d-b72df40e0ede) | — | — | short of 50 bips | — | — |
+| 2026-12-23 07:54 | [f4b5fed0](https://yukon.org/submissions/f4b5fed0-3b33-4873-bfba-b18d29369177) | — | — | short of 50 bips | — | — |
+| 2026-12-23 08:19 | [b1f17b9b](https://yukon.org/submissions/b1f17b9b-4e6a-4582-8172-04a7bef5a1ad) | — | — | short of 50 bips | — | — |

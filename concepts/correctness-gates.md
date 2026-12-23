@@ -15,7 +15,7 @@ relations:
 
 ## The gates
 
-The open track requires 100% exact greedy token match on the timed decode window against the serial control, plus 64-step hidden teacher-forced conformance. Some tracks add a semantic GPQA gate and a public behavior gate; every track runs a static review of the submitted diff for benchmark bypasses and a gate that the diff stays inside the protected base's editable surface.
+The open track requires 100% exact greedy token match on the timed decode window against the serial control (3 x (1 + 128) = 387 tokens), plus a 64-step hidden teacher-forced conformance pass that retains a 10% mismatch fraction. "Exact output or no score" is the timed-window bar, not a whole-input guarantee: Era 1 tracks allowed similar-output re-quantization, promoted fast paths have later patched their own rounding bounds, and T>0 / batched / long-context regimes are untested. Read [verification limits and errata](verification-limits-and-errata.md) before treating a promoted score as production-quality parity. Some tracks add a semantic GPQA gate and a public behavior gate; every track runs a static review of the submitted diff for benchmark bypasses and a gate that the diff stays inside the protected base's editable surface.
 
 ## Why exactness
 
