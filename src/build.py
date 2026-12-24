@@ -18,6 +18,8 @@ else:
     config = {"challenge_slug": "yukon/mlxfast", "owner": "brandon-eigenlabs",
               "repo_name": "mlxfast-commons-hub", "challenge_title": "MLX.fast",
               "live_focus_track": "eigenlabs/mlxfast-qwen4-35b-a3b"}
+if not __debug__:
+    raise SystemExit("Verification requires Python without optimization")
 ed = int(sys.argv[1]); code = f"{ed:03}"
 wiki = f"wiki-{code}"; store = "edition-" + code
 
@@ -104,7 +106,50 @@ assert len(set(s["submission_id"][:8] for s in frontier["accepted_submissions"])
 assert len(unaccepted["rows"]) == sum(c["rows"] for c in unaccepted["classes"])
 assert all(r["outcome_class"] in {c["id"] for c in unaccepted["classes"]} for r in unaccepted["rows"])
 
+scope = get("data/track-scope.json") if "data/track-scope.json" in files else None
+replay = get("data/qwen4-replay.json") if "data/qwen4-replay.json" in files else None
+if ed >= 15:
+    credits = get("data/submission-credits.json")
+    assert credits["schema"] == "yukon-commons-submission-credits/1"
+    assert all(credits[k] == unaccepted[k] for k in ["challenge", "captured_at", "licence", "rights_notice"])
+    credit_by_id = {r["submission_id"]: r for r in credits["rows"]}
+    assert len(credit_by_id) == len(credits["rows"]) == len(unaccepted["rows"])
+    assert set(credit_by_id) == {r["submission_id"] for r in unaccepted["rows"]}
+    for row in unaccepted["rows"]:
+        public = credit_by_id[row["submission_id"]]
+        assert row["status"] == public["status"]
+        assert set(public) == {"submission_id", "status", "submitted_by", "coauthors"}
+        assert isinstance(public["coauthors"], list)
+        handles = ([] if public["submitted_by"] is None else [public["submitted_by"]]) + public["coauthors"]
+        assert all(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", name) for name in handles)
+        row.update(submitted_by=public["submitted_by"], coauthors=public["coauthors"])
+    assert all(n["concepts"] and set(n["concepts"]) <= topics.keys() for n in lineage["nodes"])
+    assert scope and replay and scope["schema"]=="mlxfast-track-scope/1" and replay["schema"]=="mlxfast-focus-replay/1"
+    assert scope["captured_at"]==replay["captured_at"]==frontier["captured_at"]
+    assert len(scope["tracks"])==len({t["id"] for t in scope["tracks"]})==12
+    assert {s["id"]:s["name"] for s in scope["tracks"]}=={t["benchmark_id"]:t["name"] for t in frontier["tracks"]}
+    assert all(re.fullmatch(r"https://github\.com/Layr-Labs/mlxfast[A-Za-z0-9_-]*",t["sourceUrl"]) for t in scope["tracks"])
+    assert {s["id"] for s in replay["accepted"]}=={s["submission_id"] for s in frontier["accepted_submissions"] if s["track"]==config["live_focus_track"]}
+    assert {s["id"] for s in replay["below_margin"]}=={s["submission_id"] for s in unaccepted["rows"] if s["track"]==config["live_focus_track"] and s["outcome_class"]=="below-margin"}
+    assert len({s["short_id"] for s in unaccepted["rows"]})==len(unaccepted["rows"])
+    assert all(re.fullmatch("[0-9a-f]{40}",s["evaluated_commit"]) for s in frontier["accepted_submissions"])
+    sources={r["submission_id"]:r for r in scope["accepted_sources"]}
+    assert len(sources)==len(scope["accepted_sources"])==len(frontier["accepted_submissions"])
+    for row in frontier["accepted_submissions"]:
+        src=sources[row["submission_id"]]
+        assert src["benchmark_id"]==row["benchmark_id"] and src["source"]==row["evaluated_commit"]
+        assert (row["promotion_status"]=="promoted")==bool(src["promoted"])==bool(src["promoted_at"])
+        assert src["promotion_status"]==row["promotion_status"]
+        assert src["official_score"]==row["metrics_exact"]["official_score"]
+        assert isinstance(src["coauthors"], list)
+        assert all(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}",name) for name in src["coauthors"])
+        assert all(re.fullmatch("[0-9a-f]{40}",src[k]) for k in ("source","tree"))
+        if src["promoted"]:
+            assert all(re.fullmatch("[0-9a-f]{40}",src[k]) for k in ("promoted","promoted_tree"))
+            assert (src["tree"]!=src["promoted_tree"])==(src["comparison"]=="different-tree")
+    assert Counter(x["comparison"] for x in sources.values())=={"same-commit":663,"same-tree":220,"different-tree":2,"promotion-only":1,"no-promotion":24}
 d = dict(
+    replay=replay, scope=scope,
     edition=code, approval=approval, digest=edition, inventory=dig,
     snapshot=frontier["captured_at"],
     repo=config["owner"] + "/" + config["repo_name"],
@@ -127,7 +172,7 @@ output = (template.replace("@@CODE@@", code)
           .replace("@@CSS@@", (here / "library.css").read_text())
           .replace("@@JS@@", (here / "library.js").read_text())
           .replace("@@JSON@@", packed))
-assert not re.search(r"/Users/|/private/|PRIVATE KEY|YUKON_API_TOKEN|@@[A-Z]+@@", output)
+assert not re.search(r"/(?:Users|home|private)/|PRIVATE KEY|YUKON_API_TOKEN|@@[A-Z]+@@", output)
 target = Path(os.environ.get("DEST", here / "publish"))
 target.mkdir(parents=True, exist_ok=True)
 (target / "index.html").write_text(output, encoding="utf-8")

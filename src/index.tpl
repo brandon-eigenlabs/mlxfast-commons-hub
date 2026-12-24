@@ -11,7 +11,7 @@
   <style>@@CSS@@</style>
 </head>
 <body>
-  <a class="skip" href="#article">Skip to the reading pane</a>
+  <a id="skipReading" class="skip" href="#article">Skip to the reading pane</a>
   <header>
     <nav aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="MLX.fast research library home">

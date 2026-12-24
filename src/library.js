@@ -5,9 +5,12 @@ const data = JSON.parse(el('data').textContent);
 const code = data.edition;
 const gh = 'https://github.com/' + data.repo;
 const wiki = gh + '/blob/wiki-' + code + '/';
-const yukonSub = id => 'https://yukon.org/submissions/' + id;
+const yukonSub = id => 'https://api.yukon.org/api/submissions/' + id;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const link = (url, label) => '<a href="' + esc(url) + '">' + esc(label) + '</a>';
+const link = (url, label) => {
+  if (typeof url !== 'string' || !/^(?:https:\/\/[^/\s\\]+(?:[/?#][^\s\\]*)?|#[^\s\\]+)$/.test(url)) return esc(label) + ' (link unavailable)';
+  return '<a href="' + esc(url) + '">' + esc(label) + '</a>';
+};
 const short = id => String(id).slice(0, 8);
 const fmt = n => Number(n).toLocaleString('en-US');
 const x = n => n == null || n === '' ? '—' : Number(n).toFixed(3) + '×';
@@ -17,6 +20,12 @@ const stamp = t => t ? String(t).slice(0, 16).replace('T', ' ') : '—';
 const norm = t => String(t ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const trackTail = t => String(t).split('/').pop();
 
+const sources = new Map((data.scope?.tracks || []).map(t => [t.name,t]));
+const sourceRecords = new Map((data.scope?.accepted_sources || []).map(s => [s.submission_id,s]));
+const replay = new Map((data.replay?.accepted || []).map(r => [r.id,r]));
+const margins = new Map((data.replay?.below_margin || []).map(r => [r.id,r]));
+const archives = data.scope && data.scope.tracks.every(t => t.status === 'closed' || t.status === 'failed');
+const promotedAt = row => replay.get(row.submission_id)?.promoted_at || row.created_at;
 const nodes = new Map(data.nodes.map(n => [n.id, n]));
 const classes = new Map(data.classes.map(c => [c.id, c]));
 const rowsByClass = new Map();
@@ -59,6 +68,7 @@ for (const s of data.submissions) {
     sid: s.submission_id, track: s.track, promotion: s.promotion_status,
     official: (s.metrics_float64 || {}).official_score, date: s.created_at,
     evaluated: s.evaluated_at, commit: s.evaluated_commit, solver: s.solver,
+    coauthors: sourceRecords.get(s.submission_id)?.coauthors || [],
     model: s.model || n.model, harness: s.harness || n.harness,
     prefill: m.prefill_speedup, decode: m.decode_speedup, spec: m.effective_spec_mode,
     concepts: n.concepts || [], node: n, metrics: m
@@ -75,12 +85,12 @@ for (const e of data.negatives) {
 const records = Array.from(index.values());
 const bySub = id => index.get('s/' + short(id));
 const tname = id => (data.topics[id] || {}).title || id;
-const rtype = r => ({s: 'Submission', p: 'Paper', c: 'Concept', q: 'Open lead', n: 'Negative result'}[r.kind]);
+const rtype = r => ({s: 'Submission', p: 'Paper', c: 'Concept', q: 'Research lead', n: 'Negative result'}[r.kind]);
 const count = n => n + (n === 1 ? ' record' : ' records');
 
 const liveRows = data.submissions.filter(s => s.track === data.live);
 const livePromoted = liveRows.filter(s => s.promotion_status === 'promoted')
-  .slice().sort((a, b) => a.created_at.localeCompare(b.created_at));
+  .slice().sort((a, b) => promotedAt(a).localeCompare(promotedAt(b)));
 const bestLive = liveRows.length ? liveRows.reduce((a, b) =>
   ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, liveRows[0]) : null;
 const bestAll = data.submissions.length ? data.submissions.reduce((a, b) =>
@@ -97,11 +107,11 @@ const disclosure = (title, list) => list.length ? '<details><summary>' + esc(tit
 const pills = ids => ids && ids.length ? '<div class="pills">' + ids.map(id => '<a class="pill" href="#c/' + esc(id) + '">' + esc(tname(id)) + '</a>').join('') + '</div>' : '';
 const actions = arr => '<div class="actions">' + arr.filter(Boolean).join('') + '</div>';
 const stat = (field, value) => '<div><span>' + esc(field) + '</span><b>' + esc(value) + '</b></div>';
-const foot = () => '<footer class="foot"><p>This site is a generated reading aid, not signed content: nothing here is evidence — the signed edition is. Independent, AI-assisted research notes. Data captured ' + esc(data.snapshot) + '. Rankings can change; check ' + link('https://yukon.org', 'Yukon') + ' for current results. Failure rows name no solver; credit stays with accepted work.</p><p>' +
+const foot = () => '<footer class="foot"><p>This site is a generated reading aid. Verify the signed edition for evidence. Independent, AI-assisted research notes. Data captured ' + esc(data.snapshot) + '. ' + (archives ? 'Closed-track snapshot. The public listing supplies credits for every outcome.' : 'Check the dated source on Yukon.') + '</p><p>' +
   'Edition ' + esc(code) + ' · approval ' + esc(short(data.approval)) + ' · inventory ' + esc(short(data.inventory.slice(7))) + ' — every record was hash-checked against the paired tags at build time. ' +
   link(gh + '/tree/edition-' + code, 'Signed edition ↗') + link(gh + '/tree/wiki-' + code, 'Wiki ↗') + link(wiki + 'COMMONS.md', 'Evidence boundaries ↗') + '</p></footer>';
 
-const cats = [['', 'All records'], ['p', 'Papers'], ['c', 'Concepts'], ['q', 'Open leads'], ['s', 'Accepted submissions'], ['n', 'Negative results'], ['u', 'Unaccepted runs']];
+const cats = [['', 'All records'], ['p', 'Papers'], ['c', 'Concepts'], ['q', 'Research leads'], ['s', 'Accepted submissions'], ['n', 'Negative results'], ['u', 'Unaccepted runs']];
 const option = ([value, name]) => '<option value="' + esc(value) + '">' + esc(name) + '</option>';
 el('kind').innerHTML = cats.map(option).join('');
 el('topic').innerHTML = [['', 'All concepts']].concat(Object.entries(data.topics).map(([id, t]) => [id, t.title]).sort((a, b) => a[1].localeCompare(b[1]))).map(option).join('');
@@ -109,13 +119,20 @@ el('topic').innerHTML = [['', 'All concepts']].concat(Object.entries(data.topics
 const active = () => location.hash.slice(1) || 'home';
 const matches = (r, k, t, terms) =>
   (!k || r.kind === k) && (!t || (r.concepts || []).includes(t)) &&
-  terms.every(w => norm(r.title + ' ' + (r.sub || '') + ' ' + (r.authors || []).join(' ') + ' ' + (r.solver || '') + ' ' + (r.sid || '') + ' ' + (r.track || '') + ' ' + (r.meaning || '') + ' ' + (r.hypothesis || '') + ' ' + (r.claim || '')).includes(w));
+  terms.every(w => norm(r.title + ' ' + (r.sub || '') + ' ' + (r.authors || []).join(' ') + ' ' + (r.solver || '') + ' ' + (r.coauthors || []).join(' ') + ' ' + (r.sid || '') + ' ' + (r.track || '') + ' ' + (r.meaning || '') + ' ' + (r.hypothesis || '') + ' ' + (r.claim || '')).includes(w));
 
+function rowTopics(r) {
+  const tags = [];
+  if (r.official?.score != null) tags.push('composite-speedup-score');
+  if (r.outcome_class === 'below-margin') tags.push('promotion-margin-bips');
+  if (['manifest-invalid', 'no-code-changes', 'archive-empty'].includes(r.outcome_class)) tags.push('editable-surface-contract');
+  return tags;
+}
 function rowHits(terms, t) {
   const out = [];
   for (const r of data.rows) {
-    if (t && !(nodes.get(r.submission_id) || {}).concepts) { /* rows carry no concepts; topic filter only narrows via class leads */ }
-    const hay = norm(r.short_id + ' ' + r.submission_id + ' ' + r.track + ' ' + (r.reason || '') + ' ' + (r.stage || '') + ' ' + (r.failure_label || '') + ' ' + (r.title || ''));
+    if (t && !rowTopics(r).includes(t)) continue;
+    const hay = norm((r.submitted_by || '') + ' ' + (r.coauthors || []).join(' ') + ' ' + r.short_id + ' ' + r.submission_id + ' ' + r.track + ' ' + (r.reason || '') + ' ' + (r.stage || '') + ' ' + (r.failure_label || '') + ' ' + (r.title || ''));
     if (terms.every(w => hay.includes(w))) {
       out.push(r);
       if (out.length >= 300) break;
@@ -129,18 +146,18 @@ function filter() {
   const terms = norm(el('search').value).split(/\s+/).filter(Boolean);
   let hits;
   if (k === 'u') {
-    if (!terms.length) {
+    if (!terms.length && !t) {
       hits = data.classes.filter(c => c.page).map(c => ({key: 'n/outcome-' + c.id, title: c.title, sub: fmt(c.rows) + ' runs', kind: 'n'}));
     } else {
       hits = rowHits(terms, t).map(r => ({key: 'u/' + r.outcome_class + '/' + r.short_id, title: 'Run ' + r.short_id + ' · ' + (classes.get(r.outcome_class) || {}).title, sub: r.status + ' · ' + day(r.created_at), kind: 'u'}));
     }
   } else {
     hits = records.filter(r => matches(r, k, t, terms));
-    if (!hits.length && terms.length && /^[0-9a-f-]{6,}$/.test(terms[0])) {
+    if (!k && !hits.length && terms.length && /^[0-9a-f-]{6,}$/.test(terms[0])) {
       hits = rowHits(terms, t).map(r => ({key: 'u/' + r.outcome_class + '/' + r.short_id, title: 'Run ' + r.short_id + ' · ' + (classes.get(r.outcome_class) || {}).title, sub: r.status + ' · ' + day(r.created_at), kind: 'u'}));
     }
   }
-  el('count').textContent = k === 'u' && terms.length ? count(hits.length) + (hits.length >= 300 ? ' (first 300)' : '') : count(hits.length);
+  el('count').textContent = count(hits.length) + (hits.length >= 300 && hits[0]?.key.startsWith('u/') ? ' (first 300)' : '');
   el('list').innerHTML = hits.map(r => '<a class="entry" id="result-' + esc(r.key.replace(/\//g, '-')) + '" href="#' + esc(r.key) + '"><span class="meta"><span>' + esc(r.kind === 'u' ? 'Unaccepted run' : rtype(r)) + '</span><span>' + esc(r.sub || '') + '</span></span><strong>' + esc(r.title) + '</strong></a>').join('') ||
     '<p class="empty">Nothing matches. Try a shorter term, a submission ID, or Reset.</p>';
   highlight();
@@ -165,7 +182,7 @@ function reset(kind = '') {
   el('topic').value = '';
   el('search').value = '';
   filter();
-  browse(true);
+  browse(true, true);
 }
 
 let all = false;
@@ -173,34 +190,34 @@ function plot() {
   const pane = el('drawing');
   if (!pane) return;
   const pts = all ? livePromoted : livePromoted.slice(-12);
-  if (!pts.length) { pane.innerHTML = '<p class="sidenote">No promoted submissions on the live track yet.</p>'; return; }
+  if (!pts.length) { pane.innerHTML = '<p class="sidenote">No promoted submissions on the focus track.</p>'; return; }
   const W = 860, H = 230, L = 52, R = 18, T = 18, B = 34;
-  const t0 = Date.parse(pts[0].created_at), t1 = Date.parse(pts[pts.length - 1].created_at) || t0 + 1;
+  const t0 = Date.parse(promotedAt(pts[0])), t1 = Date.parse(promotedAt(pts[pts.length - 1])) || t0 + 1;
   const scores = pts.map(p => (p.metrics_float64 || {}).official_score || 0);
   const lo = Math.min.apply(null, scores), hi = Math.max.apply(null, scores);
   const span = (hi - lo) || 1;
   const X = t => L + (W - L - R) * ((Date.parse(t) - t0) / ((t1 - t0) || 1));
   const Y = v => T + (H - T - B) * (1 - (v - lo) / span);
-  const path = pts.map((p, i) => (i ? 'L' : 'M') + X(p.created_at).toFixed(1) + ' ' + Y((p.metrics_float64 || {}).official_score || 0).toFixed(1)).join(' ');
-  const chart = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Promoted composite scores on the live track over time">'];
+  const path = pts.map((p, i) => (i ? 'L' : 'M') + X(promotedAt(p)).toFixed(1) + ' ' + Y((p.metrics_float64 || {}).official_score || 0).toFixed(1)).join(' ');
+  const chart = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Promoted composite scores on the focus track over time">'];
   for (let i = 0; i <= 4; i++) {
     const v = lo + span * i / 4, y = Y(v);
     chart.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#2c534c" stroke-width="1"/>');
     chart.push('<text x="' + (L - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + v.toFixed(2) + '</text>');
   }
-  chart.push('<text x="' + L + '" y="' + (H - 8) + '">' + day(pts[0].created_at) + '</text>');
-  chart.push('<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + day(pts[pts.length - 1].created_at) + '</text>');
+  chart.push('<text x="' + L + '" y="' + (H - 8) + '">' + day(promotedAt(pts[0])) + '</text>');
+  chart.push('<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + day(promotedAt(pts[pts.length - 1])) + '</text>');
   chart.push('<path d="' + path + '" fill="none" stroke="#7fc4a8" stroke-width="2"/>');
   pts.forEach((p, i) => {
     const s = short(p.submission_id), v = (p.metrics_float64 || {}).official_score || 0;
-    chart.push('<a href="#s/' + s + '" data-i="' + i + '" aria-label="Submission ' + s + ', score ' + v.toFixed(4) + '"><circle class="point" cx="' + X(p.created_at).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="4.5"/></a>');
+    chart.push('<a href="#s/' + s + '" data-i="' + i + '" aria-label="Submission ' + s + ', score ' + v.toFixed(4) + '"><circle class="point" cx="' + X(promotedAt(p)).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="4.5"/></a>');
   });
   chart.push('</svg>');
   pane.innerHTML = chart.join('');
   const peek = el('peek');
   const showPeek = i => {
     const p = pts[i];
-    peek.innerHTML = '#' + (i + 1) + ' &nbsp; ' + link('#s/' + short(p.submission_id), short(p.submission_id)) + ' &nbsp; ' + score((p.metrics_float64 || {}).official_score) + '× · ' + esc(stamp(p.created_at));
+    peek.innerHTML = '#' + (livePromoted.length - pts.length + i + 1) + ' &nbsp; ' + link('#s/' + short(p.submission_id), short(p.submission_id)) + ' &nbsp; ' + score((p.metrics_float64 || {}).official_score) + '× · ' + esc(stamp(promotedAt(p)));
   };
   pane.querySelectorAll('a').forEach(a => {
     a.addEventListener('mouseenter', () => showPeek(+a.dataset.i));
@@ -213,29 +230,31 @@ function plot() {
 }
 
 function home() {
-  const nav = [['p', data.papers.length + ' papers'], ['c', Object.keys(data.topics).length + ' concepts'], ['q', data.leads.length + ' open leads'], ['s', fmt(data.submissions.length) + ' accepted'], ['n', data.negatives.length + ' negative results'], ['u', fmt(data.rows.length) + ' unaccepted runs']];
+  const nav = [['p', data.papers.length + ' papers'], ['c', Object.keys(data.topics).length + ' concepts'], ['q', data.leads.length + ' research leads'], ['s', fmt(data.submissions.length) + ' accepted'], ['n', data.negatives.length + ' negative results'], ['u', fmt(data.rows.length) + ' unaccepted runs']];
   const bestNode = bestLive ? (nodes.get(bestLive.submission_id) || {}) : {};
   const plate = bestLive ?
-    '<section class="plate" aria-label="Live track frontier"><div class="curveHeader"><div><div class="keynum">Best official composite · ' + esc(trackTail(data.live)) + '</div><div class="num">' + score((bestLive.metrics_float64 || {}).official_score) + ' <small>×</small></div></div>' +
+    '<section class="plate" aria-label="Qwen4 frontier"><div class="curveHeader"><div><div class="keynum">Best official composite · ' + esc(trackTail(data.live)) + '</div><div class="num">' + score((bestLive.metrics_float64 || {}).official_score) + ' <small>×</small></div></div>' +
     '<div class="tabs" role="group" aria-label="Number of chart points"><button id="latest">Latest 12</button><button id="all">All ' + livePromoted.length + '</button></div></div>' +
     '<div class="chart" id="drawing"></div><div id="peek"></div></section>' :
-    '<p class="sidenote">No accepted submissions on the live track at capture.</p>';
+    '<p class="sidenote">No accepted submissions on the focus track at capture.</p>';
   return '<div class="welcome"><div class="eyebrow">Field notes · Edition ' + esc(code) + '</div><h1>How fast can Apple Silicon generate?</h1>' +
-    '<p class="lede">Follow an MLX.fast submission from a speculative-decoding paper to a measured composite speedup on a ranked M5 Max — and read every unaccepted run, so a failed attempt is never mistaken for a dead end.</p></div>' +
+    '<p class="lede">' + (archives ? 'Archive · Ten tracks closed and two failed without entries. Trace the last Qwen4 promotion and its three paired measurements. Read the failed and rejected runs before drawing conclusions.' : 'Read the benchmark contract and check which tracks were active at capture.') + '</p></div>' +
     '<div class="navlinks">' + nav.map(([key, label]) => '<button data-kind="' + key + '">' + esc(label) + '</button>').join('') + '</div>' +
     plate +
-    '<p class="sidenote">Composite = mean over paired prompts of prefill_speedup^0.25 × decode_speedup^0.75, verified from published paired legs. Higher is faster. Select a point for its record. Snapshot ' + esc(data.snapshot) + '.</p>' +
+    '<p class="sidenote">Composite = mean over paired prompts of prefill_speedup^0.25 × decode_speedup^0.75, verified from published paired legs. Higher is faster. ' + (data.replay ? 'Dates follow completed promotions. ' : 'Dates follow submission creation. ') + 'Select a point for its record. Snapshot ' + esc(data.snapshot) + '.</p>' +
     '<h2>Where to start</h2>' + menu([
-      bestLive ? route('#s/' + short(bestLive.submission_id), 'Trace the live best', bestNode.title || short(bestLive.submission_id)) : null,
+      bestLive ? route('#s/' + short(bestLive.submission_id), 'Trace the best Qwen4 score', bestNode.title || short(bestLive.submission_id)) : null,
+      data.replay ? route(wiki + 'overview/06-submission-analysis.md', 'Reproduce the comparisons', 'Check all 140 accepted Qwen4 scores, the final six steps and both Git histories.') : '',
+      data.replay ? route('#u/below-margin/' + data.replay.below_margin[0].short, 'Inspect the closest margin rejection', 'Compare the official decision with the reconstructed threshold.') : '',
       route('#tracks', 'The twelve tracks', 'Best scores, acceptance counts and activity across the family.'),
       route(wiki + 'overview/00-contract-and-thresholds.md', 'Read the contract and thresholds', 'Editable surfaces, gates, margins and the scoring formula.'),
-      route(wiki + 'overview/01-chronicle.md', 'Read the chronicle', 'The open-track ladder and the family timeline.'),
-      route('#q/mtp-draft-depth', 'Start with the open leads', 'What to test next, and when to stop.'),
+      route(wiki + 'overview/01-chronicle.md', 'Read the chronicle', 'The Qwen4 ladder and the family timeline.'),
+      route('#q/mtp-draft-depth', 'Start with the research leads', 'Archival checks and questions for successor benchmarks.'),
       route('#n/outcome-no-improvement', 'Read the negative results', fmt(data.rows.length) + ' unaccepted runs in ' + data.classes.length + ' classes — most say nothing about the approach.'),
       route('#n/reported-dflash-decoder', 'The dflash report', 'A fail-closed decoder reported by the organizer; untested by the hub.'),
-      route(wiki + 'COMMONS.md', 'Check the evidence boundaries', 'What is signed, what is captured, and what is not claimed.')
-    ]) +
-    '<h2>Use the collection</h2><p>Search by term, author, concept or run ID. Accepted submissions carry their official metrics and provenance; unaccepted runs carry the platform’s verbatim outcome and, where the log survived, a one-word cause label. Press <kbd>/</kbd> to search. Every record links to its signed wiki entry and its Yukon page.</p>';
+      route(wiki + 'COMMONS.md', 'Check the evidence boundaries', 'Scope, dates and verification limits.')
+    ].filter(Boolean)) +
+    '<h2>Use the collection</h2><p>Search by term, author, concept or run ID. Choose Unaccepted runs to search those submitters and coauthors. The margin filter selects below-margin outcomes. The score filter selects measured outcomes. The editable-surface filter selects missing changes, empty archives and invalid manifests. Accepted submissions show the official metrics. Unaccepted runs show the recorded outcome. A matched step label can describe an exit without explaining its cause. Press <kbd>/</kbd> to search. Use the paired tags to verify the edition.</p>';
 }
 
 function tracks() {
@@ -248,11 +267,11 @@ function tracks() {
     const list = byTrack.get(t.name) || [];
     const best = list.length ? list.reduce((a, b) => ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, list[0]) : null;
     const last = list.reduce((a, b) => !a || b.created_at > a.created_at ? b : a, null);
-    return '<tr><td>' + esc(t.name) + '</td><td class="num">' + fmt(list.length) + '</td><td class="num">' + (best ? score((best.metrics_float64 || {}).official_score) : '—') + '</td><td>' + (best ? link('#s/' + short(best.submission_id), short(best.submission_id)) : '—') + '</td><td>' + (last ? day(last.created_at) : '—') + '</td></tr>';
+    return '<tr><td>' + esc(t.name) + (sources.has(t.name) ? ' · ' + esc(sources.get(t.name).status) : '') + '</td><td class="num">' + fmt(list.length) + '</td><td class="num">' + (best ? score((best.metrics_float64 || {}).official_score) : '—') + '</td><td>' + (best ? link('#s/' + short(best.submission_id), short(best.submission_id)) : '—') + '</td><td>' + (last ? day(last.created_at) : '—') + '</td></tr>';
   }).join('');
-  return '<p class="lede">Twelve benchmark tracks share the MLX.fast name; one is open at capture. Margins, closing dates and editable surfaces are in the contract.</p>' +
+  return '<p class="lede">' + (archives ? 'Ten tracks closed. Two development tracks failed without submissions.' : 'Consult the contract for track status at capture.') + ' Margins, closing dates and editable surfaces are in the contract.</p>' +
     actions([link(wiki + 'overview/00-contract-and-thresholds.md', 'Contract & thresholds ↗'), link(wiki + 'overview/01-chronicle.md', 'Chronicle ↗')]) +
-    '<div class="tablewrap"><table><caption>Accepted submissions per track at ' + esc(data.snapshot) + '</caption><thead><tr><th>Track</th><th class="num">Accepted</th><th class="num">Best composite</th><th>Best run</th><th>Last activity</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="tablewrap"><table><caption>Accepted submissions per track at ' + esc(data.snapshot) + '</caption><thead><tr><th>Track</th><th class="num">Accepted</th><th class="num">Best composite</th><th>Best run</th><th>Latest accepted submission</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<p class="sidenote">Tracks with zero accepted submissions produced no frontier; their unaccepted runs are still carried in the negative results.</p>';
 }
 
@@ -272,7 +291,7 @@ function concept(r) {
   return '<p class="lede">' + esc(r.meaning) + '</p>' +
     actions([link(wiki + 'concepts/' + r.id + '.md', 'Wiki entry ↗')]) +
     pills(r.neighbors) +
-    section('Open leads', subset('q')) + section('Submissions', subset('s')) + section('Literature', subset('p'));
+    section('Research leads', subset('q')) + section('Submissions', subset('s')) + section('Literature', subset('p'));
 }
 
 function lead(r) {
@@ -286,27 +305,88 @@ function lead(r) {
     section('Literature', (r.papers || []).map(id => index.get('p/' + id)));
 }
 
+function auditPairs(sid) {
+  const item = replay.get(sid);
+  if (!item) return '';
+  const prev = replay.get(item.prior_id);
+  const base = sources.get(data.live).sourceUrl + '/commit/';
+  const cells = item.pairs.map((p, i) => {
+    const step = prev ? ((Number(p.composite) - Number(prev.pairs[i].composite)) / 3).toFixed(6) : '—';
+    return '<tr><td>' + esc(p.pair) + '</td><td>' + x(p.prefill_ratio) + '</td><td>' + x(p.decode_ratio) +
+      '</td><td>' + score(p.composite) + '</td><td>' + step + '</td></tr>';
+  }).join('');
+  return '<h2>Paired measurements</h2><p>' + (prev ? 'Gain of <b>' + Number(item.delta_bips).toFixed(4) +
+    ' bips</b> over the previous promotion ' + link('#s/' + short(prev.id), short(prev.id)) + '. Each contribution is the change in that pair’s composite divided by three.' :
+    'No preceding promotion is compared for this record.') + '</p>' +
+    '<div class="tablewrap"><table><caption>Qwen4 · per-prompt results</caption><thead><tr><th>Pair</th><th>Prefill</th><th>Decode</th><th>Composite</th><th>Contribution</th></tr></thead><tbody>' +
+    cells + '</tbody></table></div>' +
+    '<p class="sidenote">Score published ' + esc(stamp(item.scored_at)) + ' UTC. ' +
+    (item.promoted ? 'Promoted ' + esc(stamp(item.promoted_at)) + ' UTC. Submitted parent ' + esc(short(item.submitted_parent)) +
+      ' and promotion parent ' + esc(short(item.promoted_parent)) + '. Both commits have the same resulting tree.' : 'This accepted run was superseded.') + '</p>' +
+    actions([item.promoted ? link(base + item.promoted, 'Promotion ' + short(item.promoted) + ' ↗') : '',
+      link(wiki + 'overview/06-submission-analysis.md', 'Replay method ↗'), link(wiki + 'data/qwen4-replay.json', 'Timing data ↗')]);
+}
+
+function marginNote(id) {
+  const m = margins.get(id);
+  if (!m) return '';
+  return '<h2>Reconstructed margin</h2><p>' + Number(m.gain_bips).toFixed(4) + ' bips above ' +
+    link('#s/' + short(m.reference_id), short(m.reference_id)) + ', the last completed promotion before score publication. ' +
+    Number(m.shortfall_bips).toFixed(4) + ' bips below the ' + esc(m.required_bips) +
+    '-bip requirement. The official decision comes from Yukon. Its internal reference is unknown.</p>' +
+    actions([link(wiki + 'overview/02-what-is-working.md', 'See the closest calls ↗')]);
+}
+
+function sourceDetail(r) {
+  const src = sourceRecords.get(r.sid);
+  if (!src) return '';
+  const text = {
+    'same-commit': 'The source and promotion point to the same commit.',
+    'same-tree': 'The commits differ but their Git trees match.',
+    'no-promotion': 'No promotion revision is recorded.',
+    'promotion-only': 'Only the promoted revision is known. The submitted revision is unavailable.',
+    'different-tree': 'Submitted and promoted files differ. Compare the two revisions before using this score.'
+  }[src.comparison];
+  const other = src.promoted && src.promoted !== src.source && !replay.has(r.sid) ?
+    link(sources.get(r.track).sourceUrl + '/commit/' + src.promoted, 'Promotion ' + short(src.promoted) + ' ↗') : '';
+  const intro = src.field === 'submission branch' ? 'The public submission branch is the only source locator. ' : '';
+  const method = src.comparison === 'different-tree' ? link(wiki + 'overview/06-submission-analysis.md#checking-the-other-tracks', 'Check the changed files ↗') : '';
+  return '<p class="sidenote">' + esc(intro + text) + ' Source field · ' + esc(src.field) + '.</p>' +
+    actions([other,method,link(wiki + 'data/track-scope.json','Track and source data ↗')]);
+}
+
 function submission(r) {
   const n = r.node || {};
   const m = r.metrics || {};
   const metricRows = Object.keys(m).sort().map(k => '<tr><td>' + esc(k) + '</td><td>' + esc(m[k]) + '</td></tr>').join('');
   const parents = (n.verified_parents || []).map(bySub);
+  const source = sourceRecords.get(r.sid);
+  const declaration = source?.declaration === 'not_provided' ? 'No declaration was provided.' :
+    source?.declared_dependencies === 0 ? 'The declaration explicitly listed no dependencies.' :
+    Number.isInteger(source?.declared_dependencies) ? 'Declared dependencies · ' + source.declared_dependencies + '.' : '';
+  const ancestry = source?.attribution_http_status === 404 ? 'Attribution unavailable (HTTP 404). Ancestry is unknown.' :
+    source?.attribution_http_status === 200 ? declaration + ' The attribution response contained no accepted parent edges.' :
+    'The Hub records no verified parents for this submission.';
   const related = (n.editorial_related || []).map(p => typeof p === 'string' ? bySub(p) : null).filter(Boolean);
   return '<div class="ident">' + esc(r.sid) + '</div>' +
     '<div class="stats">' + stat('Official composite', x(r.official)) + stat('Prefill', x(r.prefill)) + stat('Decode', x(r.decode)) + stat('Submitted, UTC', stamp(r.date)) + stat('Promotion', r.promotion) + '</div>' +
-    actions([link(yukonSub(r.sid), 'Yukon page ↗'), data.notes.includes(r.id) ? link(wiki + 'submissions/' + r.id + '.md', 'Case study ↗') : '', r.commit ? link('https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/' + r.commit, 'Evaluated commit ' + short(r.commit) + ' ↗') : '']) +
-    '<p class="muted">' + esc(r.track) + (r.solver ? ' · ' + esc(r.solver) : '') + (r.model ? ' · model: ' + esc(r.model) : '') + (r.harness ? ' · harness: ' + esc(r.harness) : '') + (r.spec ? ' · spec mode: ' + esc(r.spec) : '') + '</p>' +
+    actions([link(yukonSub(r.sid), 'Yukon record (JSON) ↗'), data.notes.includes(r.id) ? link(wiki + 'submissions/' + r.id + '.md', 'Case study ↗') : '', r.commit && sources.has(r.track) ? link(sources.get(r.track).sourceUrl + '/commit/' + r.commit, 'Source commit ' + short(r.commit) + ' ↗') : '']) +
+    '<p><b>Submitted by</b> ' + esc(r.solver || '—') + (archives ? ' · <b>Coauthors</b> ' + esc(r.coauthors.join(', ') || '—') : '') + '</p>' +
+    '<p class="muted">' + esc(r.track) + (r.model ? ' · model: ' + esc(r.model) : '') + (r.harness ? ' · harness: ' + esc(r.harness) : '') + (r.spec ? ' · spec mode: ' + esc(r.spec) : '') + '</p>' +
     pills(r.concepts) +
+    sourceDetail(r) + auditPairs(r.sid) +
     para('Mechanism', n.mechanism) + para('Evidence', n.evidence) + para('Caveats', n.caveats) +
-    (parents.length ? section('Verified parents (Yukon attribution)', parents) : '<p class="sidenote">No verified attribution edges were published for this submission at capture.</p>') +
-    (related.length ? disclosure('Editorially related (declared, unverified)', related) : '') +
-    '<details><summary>All published metrics (' + Object.keys(m).length + ')</summary><div class="tablewrap"><table><tbody>' + metricRows + '</tbody></table></div></details>';
+    (parents.length ? section('Verified parents (Yukon attribution)', parents) : '<p class="sidenote">' + esc(ancestry) + '</p>') +
+    (related.length ? disclosure('Editorial references (unverified)', related) : '') +
+    '<details><summary>Published scalar metrics (' + Object.keys(m).length + ')</summary><div class="tablewrap"><table><tbody>' + metricRows + '</tbody></table></div></details>';
 }
+
+const creditedRows = data.rows.length > 0 && data.rows.every(r => Array.isArray(r.coauthors));
 
 function rowTable(cls) {
   const rows = rowsByClass.get(cls) || [];
-  const head = '<div class="rowfilter"><input id="rowfilter" type="search" placeholder="Filter these ' + fmt(rows.length) + ' runs by ID, reason, track or label" aria-label="Filter runs"><span class="sidenote" id="rowcount"></span></div>' +
-    '<div class="tablewrap"><table><thead><tr><th>Run</th><th>Track</th><th>Status</th><th>Outcome detail</th><th>Created</th><th>Log label</th></tr></thead><tbody id="rowbody"></tbody></table></div>' +
+  const head = '<div class="rowfilter"><input id="rowfilter" type="search" placeholder="Filter these ' + fmt(rows.length) + ' runs by ID, track, reason, label' + (creditedRows ? ' or author' : '') + '" aria-label="Filter runs"><span class="sidenote" id="rowcount"></span></div>' +
+    '<div class="tablewrap"><table><thead><tr><th>Run</th>' + (creditedRows ? '<th>Submitted by</th><th>Coauthors</th>' : '') + '<th>Track</th><th>Status</th><th>Outcome detail</th><th>Created</th><th>Log label</th></tr></thead><tbody id="rowbody"></tbody></table></div>' +
     '<button class="more" id="rowmore" type="button"></button>';
   return head;
 }
@@ -317,12 +397,19 @@ function bindRowTable(cls) {
   if (!body) return;
   let shown = 150, term = '';
   const render = () => {
-    const t = norm(term);
-    const hit = t ? rows.filter(r => norm(r.short_id + ' ' + (r.reason || '') + ' ' + r.track + ' ' + (r.failure_label || '') + ' ' + (r.stage || '')).includes(t)) : rows;
+    const terms = norm(term).trim().split(/\s+/).filter(Boolean);
+    const hit = terms.length ? rows.filter(r => {
+      const fields = [r.short_id, r.submission_id, r.track, r.status, r.reason, r.stage,
+                      r.failure_label, r.submitted_by, ...(r.coauthors || [])];
+      const hay = norm(fields.filter(Boolean).join(' '));
+      return terms.every(w => hay.includes(w));
+    }) : rows;
     cnt.textContent = fmt(hit.length) + ' of ' + fmt(rows.length);
     body.innerHTML = hit.slice(0, shown).map(r =>
-      '<tr><td>' + link('#u/' + cls + '/' + r.short_id, r.short_id) + '</td><td>' + esc(trackTail(r.track)) + '</td><td>' + esc(r.status) + '</td><td>' + esc(String(r.stage || r.reason || '').slice(0, 90)) + '</td><td>' + day(r.created_at) + '</td><td>' + esc(r.failure_label || '—') + '</td></tr>').join('') ||
-      '<tr><td colspan="6">No run matches.</td></tr>';
+      '<tr><td>' + link('#u/' + cls + '/' + r.short_id, r.short_id) + '</td>' +
+      (creditedRows ? '<td>' + esc(r.submitted_by || '—') + '</td><td>' + esc(r.coauthors.join(', ') || '—') + '</td>' : '') +
+      '<td>' + esc(trackTail(r.track)) + '</td><td>' + esc(r.status) + '</td><td>' + esc(String(r.stage || r.reason || '').slice(0, 90)) + '</td><td>' + day(r.created_at) + '</td><td>' + esc(r.failure_label || '—') + '</td></tr>').join('') ||
+      '<tr><td colspan="' + (creditedRows ? 8 : 6) + '">No run matches.</td></tr>';
     more.textContent = hit.length > shown ? 'Show 500 more (' + fmt(hit.length - shown) + ' remaining)' : '';
     more.style.display = hit.length > shown ? '' : 'none';
   };
@@ -339,8 +426,9 @@ function negative(r) {
       '<div class="stats">' + stat('Runs', fmt(r.nrows)) + stat('Status', r.status || '—') + stat('Class', r.outcome_class) + '</div>' +
       actions([link(wiki + r.page, 'Class reading ↗'), link(wiki + 'negatives/README.md', 'Negatives index ↗'), link(wiki + 'data/unaccepted.json', 'Raw rows (JSON) ↗')]) +
       para('Platform rule', c.rule) + para('When to revisit', r.revisit) +
-      '<p class="sidenote">A class page says what its outcome shows and what it does not. Most classes say nothing about the approaches themselves: a failed run is a failed run until its log is read, and a rejected score is a statement about a number, not a method. No solver is named on any failure row.</p>' +
-      section('Related open leads', leadRecs) +
+      '<p class="sidenote">An outcome describes a particular run. A failed setup cannot rule out an algorithm. A rejected score concerns that measurement under the platform rules.' +
+      (creditedRows ? ' The ' + link(wiki + 'data/submission-credits.json', 'public credits') + ' identify who submitted or coauthored the work. They do not assign responsibility for a failure.' : '') + '</p>' +
+      section('Related research leads', leadRecs) +
       '<h2>The runs</h2>' + rowTable(r.outcome_class);
   }
   return '<p class="lede">' + esc(r.claim) + '</p>' +
@@ -348,29 +436,32 @@ function negative(r) {
     actions([r.url ? link(r.url, 'Source ↗') : '', link(wiki + r.page, 'Hub page ↗')]) +
     para('When to revisit', r.revisit) +
     '<p class="sidenote">Reported in public, linked not copied. The hub has not measured this itself.</p>' +
-    section('Related open leads', (r.leads || []).map(id => index.get('q/' + id)).filter(Boolean)) +
+    section('Related research leads', (r.leads || []).map(id => index.get('q/' + id)).filter(Boolean)) +
     section('Submissions', (r.subs || []).map(bySub));
 }
 
 function run(key) {
   const parts = key.split('/');
   const r = rowByShort.get(parts[2]);
-  if (!r) return '<h1>Run unavailable</h1><p>No unaccepted run with that short ID in this edition.</p>';
+  if (!r || r.outcome_class !== parts[1] || parts.length !== 3) return '<h1>Run unavailable</h1><p>No unaccepted run with that short ID in this edition.</p>';
   const c = classes.get(r.outcome_class) || {};
   const sc = v => v && v.score != null ? score(v.score) : '—';
   return '<div class="ident">' + esc(r.submission_id) + '</div>' +
     '<div class="stats">' + stat('Status', r.status) + stat('Class', c.title || r.outcome_class) + stat('Created, UTC', stamp(r.created_at)) + stat('Outcome, UTC', stamp(r.outcome_at)) + (r.minutes_to_outcome != null ? stat('Minutes to outcome', fmt(r.minutes_to_outcome)) : '') + '</div>' +
-    actions([link(yukonSub(r.submission_id), 'Yukon page ↗'), r.run_url ? link(r.run_url, 'Workflow run ↗') : '', link('#n/outcome-' + r.outcome_class, 'Class page →')]) +
+    actions([link(yukonSub(r.submission_id), 'Yukon record (JSON) ↗'), r.run_url ? link(r.run_url, 'Workflow run ↗') : '', link('#n/outcome-' + r.outcome_class, 'Class page →')]) +
+    (Array.isArray(r.coauthors) ? '<p><b>Submitted by</b> ' + esc(r.submitted_by || '—') + ' · <b>Coauthors</b> ' + esc(r.coauthors.join(', ') || '—') + '</p>' : '') +
+    pills(rowTopics(r)) +
     '<p class="muted">' + esc(r.track) + (r.stage ? ' · failed step: ' + esc(r.stage) : '') + '</p>' +
-    (r.reason ? '<h3>Platform reason (verbatim)</h3><blockquote>' + esc(r.reason) + '</blockquote>' : '') +
-    (r.failure_label ? '<p><span class="badge">log label: ' + esc(r.failure_label) + '</span></p>' : '<p class="sidenote">No log label: the run log was expired or unreadable at capture. No verdict on the approach is recorded.</p>') +
+    (r.reason ? '<h3>Platform reason (screened)</h3><blockquote>' + esc(r.reason) + '</blockquote>' : '') +
+    (r.failure_label ? '<p><span class="badge">log label: ' + esc(r.failure_label) + '</span></p>' : r.status === 'failed' ? '<p class="sidenote">No matched failure diagnostic was recorded.</p>' : '') +
     (r.failure_excerpt ? '<blockquote>' + esc(r.failure_excerpt) + '</blockquote>' : '') +
-    '<div class="stats">' + stat('Claimed', sc(r.claimed)) + stat('Official', sc(r.official)) + stat('Best at submission', sc(r.best_at_submission)) + stat('Best at outcome', sc(r.best_at_outcome)) + '</div>' +
+    '<div class="stats">' + stat('Claimed', sc(r.claimed)) + stat('Official', sc(r.official)) + stat('Best at submission', sc(r.best_at_submission)) + stat('Reconstructed prior score', sc(r.best_at_outcome)) + '</div>' +
+    marginNote(r.submission_id) +
     (r.title ? para('Note title', r.title) : '') +
-    '<p class="sidenote">Failure rows name no solver. The platform page shows who submitted; credit stays where the work is described.</p>';
+    '<p class="sidenote">Note titles may cite other submissions. Credit comes from the public listing. A failed run alone cannot establish who caused a problem.</p>';
 }
 
-function show() {
+function show(moveFocus = true) {
   const key = active();
   browse(false);
   let article, r = index.get(key);
@@ -394,16 +485,37 @@ function show() {
   if (r && r.kind === 'n' && r.nkind === 'outcome-class') bindRowTable(r.outcome_class);
   highlight();
   el('article').scrollTop = 0;
-  el('article').focus({preventScroll: true});
+  if (moveFocus) el('article').focus({preventScroll: true});
 }
 
+// Keep the current record's URL intact while moving between panes.
+function returnToArticle() {
+  browse(false);
+  el('article').focus({preventScroll: true});
+}
+el('skipReading').addEventListener('click', event => {
+  event.preventDefault();
+  returnToArticle();
+});
+el('list').addEventListener('click', event => {
+  const target = event.target.closest('a.entry');
+  if (target && target.getAttribute('href') === '#' + active() &&
+      !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    returnToArticle();
+  }
+});
 el('search').addEventListener('input', filter);
 el('kind').addEventListener('change', filter);
 el('topic').addEventListener('change', filter);
 el('clear').addEventListener('click', () => reset());
 el('libraryBtn').addEventListener('click', () => browse(!document.body.classList.contains('open'), true));
 window.addEventListener('keydown', e => {
-  if (e.key === '/' && !/input|select|textarea/i.test(document.activeElement.tagName)) {
+  if (e.key === 'Escape' && document.body.classList.contains('open')) {
+    e.preventDefault();
+    returnToArticle();
+  }
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|select|textarea/i.test(document.activeElement.tagName)) {
     e.preventDefault();
     browse(true, true);
   }
@@ -411,5 +523,5 @@ window.addEventListener('keydown', e => {
 window.addEventListener('resize', () => { if (active() === 'home') plot(); });
 window.addEventListener('hashchange', show);
 filter();
-show();
+show(false);
 })();
