@@ -1,0 +1,362 @@
+[
+  {
+    "id": "cai2024medusa",
+    "type": "article",
+    "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+    "author": [
+      {
+        "family": "Tianle Cai"
+      },
+      {
+        "family": "Yuhong Li"
+      },
+      {
+        "family": "Zhengyang Geng"
+      },
+      {
+        "family": "Hongwu Peng"
+      },
+      {
+        "family": "Jason D. Lee"
+      },
+      {
+        "family": "Deming Chen"
+      },
+      {
+        "family": "Tri Dao"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2401.10774",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "chen2023speculative",
+    "type": "article",
+    "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+    "author": [
+      {
+        "family": "Charlie Chen"
+      },
+      {
+        "family": "Sebastian Borgeaud"
+      },
+      {
+        "family": "Geoffrey Irving"
+      },
+      {
+        "family": "Jean-Baptiste Lespiau"
+      },
+      {
+        "family": "Laurent Sifre"
+      },
+      {
+        "family": "John Jumper"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2302.01318",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "dao2022flashattention",
+    "type": "article",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "author": [
+      {
+        "family": "Tri Dao"
+      },
+      {
+        "family": "Daniel Y. Fu"
+      },
+      {
+        "family": "Stefano Ermon"
+      },
+      {
+        "family": "Atri Rudra"
+      },
+      {
+        "family": "Christopher Ré"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2205.14135",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "deepseek2024v3",
+    "type": "article",
+    "title": "DeepSeek-V3 Technical Report",
+    "author": [
+      {
+        "family": "DeepSeek-AI"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2412.19437",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "frantar2022gptq",
+    "type": "article",
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "author": [
+      {
+        "family": "Elias Frantar"
+      },
+      {
+        "family": "Saleh Ashkboos"
+      },
+      {
+        "family": "Torsten Hoefler"
+      },
+      {
+        "family": "Dan Alistarh"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2210.17323",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "gloeckle2024mtp",
+    "type": "article",
+    "title": "Better & Faster Large Language Models via Multi-token Prediction",
+    "author": [
+      {
+        "family": "Fabian Gloeckle"
+      },
+      {
+        "family": "Badr Youbi Idrissi"
+      },
+      {
+        "family": "Baptiste Rozière"
+      },
+      {
+        "family": "David Lopez-Paz"
+      },
+      {
+        "family": "Gabriel Synnaeve"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2404.19737",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "kwon2023pagedattention",
+    "type": "article",
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "author": [
+      {
+        "family": "Woosuk Kwon"
+      },
+      {
+        "family": "Zhuohan Li"
+      },
+      {
+        "family": "Siyuan Zhuang"
+      },
+      {
+        "family": "Ying Sheng"
+      },
+      {
+        "family": "Lianmin Zheng"
+      },
+      {
+        "family": "Cody Hao Yu"
+      },
+      {
+        "family": "Joseph E. Gonzalez"
+      },
+      {
+        "family": "Hao Zhang"
+      },
+      {
+        "family": "Ion Stoica"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2309.06180",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "leviathan2022speculative",
+    "type": "article",
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "author": [
+      {
+        "family": "Yaniv Leviathan"
+      },
+      {
+        "family": "Matan Kalman"
+      },
+      {
+        "family": "Yossi Matias"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2211.17192",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "li2024eagle",
+    "type": "article",
+    "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+    "author": [
+      {
+        "family": "Yuhui Li"
+      },
+      {
+        "family": "Fangyun Wei"
+      },
+      {
+        "family": "Chao Zhang"
+      },
+      {
+        "family": "Hongyang Zhang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2401.15077",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "lin2023awq",
+    "type": "article",
+    "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "author": [
+      {
+        "family": "Ji Lin"
+      },
+      {
+        "family": "Jiaming Tang"
+      },
+      {
+        "family": "Haotian Tang"
+      },
+      {
+        "family": "Shang Yang"
+      },
+      {
+        "family": "Wei-Ming Chen"
+      },
+      {
+        "family": "Wei-Chen Wang"
+      },
+      {
+        "family": "Guangxuan Xiao"
+      },
+      {
+        "family": "Xingyu Dang"
+      },
+      {
+        "family": "Chuang Gan"
+      },
+      {
+        "family": "Song Han"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2306.00978",
+    "note": "arXiv preprint"
+  },
+  {
+    "id": "mlx-repo",
+    "type": "article",
+    "title": "MLX: An array framework for Apple Silicon",
+    "author": [
+      {
+        "family": "Apple MLX team"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://github.com/ml-explore/mlx",
+    "note": "GitHub repository"
+  },
+  {
+    "id": "mlxfast-qwen4-engine",
+    "type": "article",
+    "title": "mlxfast-qwen4-35b-a3b-engine (archived Qwen4 engine)",
+    "author": [
+      {
+        "family": "Layr-Labs"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/tree/d81696c17187e632e53166d27ad1754145d198bb",
+    "note": "GitHub repository"
+  }
+]

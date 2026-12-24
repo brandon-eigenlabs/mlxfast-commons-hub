@@ -1,0 +1,39 @@
+---
+id: "16025593"
+title: "Submission 16025593 \u2014 davidtai/mlxfast-gemma4-26b-a4b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["16025593-db4f-49a7-88d1-b61de5d500c9"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 16025593 — davidtai/mlxfast-gemma4-26b-a4b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-09-08T11:04:03Z
+- **Official score:** 2.55378230585 · **Commit:** `cd589324adfad7f4a48fbac221fb723d8e3351d1`
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/16025593-db4f-49a7-88d1-b61de5d500c9>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-gemma4-26b-a4b-engine/commit/cd589324adfad7f4a48fbac221fb723d8e3351d1).
+
+## Mechanism
+
+Best of the closed gemma4-26b-a4b track: 2.5538x, four files in the vendored batched-inference directory. Prompt-plane value stage: the batched prompt attention walks query rows in blocks, forming each block's score rectangle, deriving per-row softmax statistics, then multiplying by the value operand and assembling the slices into an axis order different from the value stage's natural output. This ticket leaves the first two steps exactly in place and groups the eight query blocks' value work into one launch that writes the final layout directly. The composed prompt-attention functions are split textually into producing and consuming halves (every guard and intermediate preserved), with one admission clause added ahead of the block walk. Single commit on the tip.
+
+## Why it matters
+
+Layout-aware launch fusion: when assembly is only a permutation of what the value stage naturally produces, write the final layout in the producing launch and delete the assembly pass. A prompt-phase win distinct from the decode-heavy Qwen4 track.
+
+## Published metrics
+
+| Metric | Value |
+|---|---|
+| composite.composite_score | 2.553782305849999 |
+| composite.decode_gain | 2.942364674367339 |
+| composite.prefill_gain | 1.6697290411941097 |
+| official_score | 2.55378230585 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

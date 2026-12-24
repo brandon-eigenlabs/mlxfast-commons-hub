@@ -1,0 +1,54 @@
+---
+id: "98294644"
+title: "Submission 98294644 \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["98294644-8ccc-48f4-823f-2831d8dcd0bf"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 98294644 — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-20T02:20:24Z
+- **Official score:** 3.9748714687195 · **Commit:** `e822dfb68cbb1ca832b228401286f2ae04eb09f8`
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/98294644-8ccc-48f4-823f-2831d8dcd0bf>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/e822dfb68cbb1ca832b228401286f2ae04eb09f8).
+
+## Mechanism
+
+Promoted rung at 3.9749x (prefill 1.648x, decode 5.544x), twelve files across Qwen4Exp and ContinuousBatchingV2. Four pieces: (1) the recurrent (GDN) step in three launches for any width - producer convolution, recurrence, normalize - replacing 32-row slices that each barriered twice and then joined by copying convolution states and tapes of all 30 layers; (2) the split wide mixer projection without threadgroup memory or barriers (one SIMD group takes four output rows, sums kept in registers); (3) load-time pipeline builds for work the first scored decode still built (mixer tail, draft 6-bit projections, batched bf16 product at non-block row counts); (4) a grouped expert front at 96 rows (Qwen4ExpWideGroupFront) sharing gate/up work between tokens. Extends the solver's f0ce3786, which builds on patternrecognition9-del's 10a02966.
+
+## Why it matters
+
+The barrier-removal thesis in one tree: recurrent state, mixer sums and expert fronts all paid synchronization that registers and launch restructuring can avoid. The bonsai2 work on GDN state reuse suggests a comparison. Isolate the synchronization change on each track before attributing a gain to it.
+
+## Check the result
+
+Yukon published the score at `2026-12-20T03:36:29.699Z`. [Submitted tree change](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/e822dfb68cbb1ca832b228401286f2ae04eb09f8) from `74d02d593d2c` touches 12 paths. [Promotion](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/24ea1edcb5f8f2661fc4b1472c72df4464f351b5) at `2026-12-20T03:42:48.098Z` has parent `e561f9d0c9f6` and the same resulting Git tree `05d49ef8aeee14771f0912bca3f06625f0efc239`. Against the preceding promotion [7d919185](https://api.yukon.org/api/submissions/7d919185-60d1-4b6d-8e3f-190eab494aaa) (3.73634574877473×), the relative gain is **+638.3931 bips**. The score comparison, code history and dependency declarations are separate evidence.
+
+| Pair | Prefill × | Decode × | Composite | Change in mean score from this pair |
+|---|---:|---:|---:|---:|
+| 1 | 1.66177 | 1.78167 | 1.750910 | +0.004403 |
+| 2 | 1.63582 | 6.70379 | 4.711662 | +0.057778 |
+| 3 | 1.64704 | 8.14527 | 5.462042 | +0.176345 |
+
+Use the [raw timing fields](../data/qwen4-replay.json) and the [replay method](../overview/06-submission-analysis.md). Printed values are rounded. Each contribution divides the difference in that pair’s composite by three. These measurements describe a whole submission.
+
+## Published metrics
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 5.543576296429722 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 3.9748714687195 |
+| passed_correctness | true |
+| prefill_speedup | 1.648210953586733 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

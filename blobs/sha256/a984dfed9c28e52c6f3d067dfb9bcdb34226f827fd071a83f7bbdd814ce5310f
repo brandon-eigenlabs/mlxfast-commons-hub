@@ -1,0 +1,54 @@
+---
+id: "6656e5f6"
+title: "Submission 6656e5f6 \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["6656e5f6-e29e-4b35-9a0f-f82f54af86f0"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 6656e5f6 — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-14T18:31:51Z
+- **Official score:** 1.60439657579659 · **Commit:** `732624ed19290e230b891fc93d6b57ea7ff830a0`
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/6656e5f6-e29e-4b35-9a0f-f82f54af86f0>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/732624ed19290e230b891fc93d6b57ea7ff830a0).
+
+## Mechanism
+
+The organizer's day-0 incumbent on the Qwen4 track. A one-file declaration edit to mtp-head.manifest.json enables the checkpoint's embedded one-layer native multi-token-prediction drafter at draft depth 3 (spec.enabled true, spec.num_speculative_tokens 3); no Swift, Metal or C++ kernel file is touched. The checkpoint already ships the trained drafter weights (76 mtp.* tensors across the shards), and the engine verifies draft proposals with exact greedy verification, so accepted output stays token-for-token identical to serial decoding.
+
+## Why it matters
+
+The first promotion provides a baseline for the subsequent record. It also shows why the manifest belongs in the edit-surface census.
+
+## Check the result
+
+Yukon published the score at `2026-12-14T18:50:17.523Z`. [Submitted tree change](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/732624ed19290e230b891fc93d6b57ea7ff830a0) from `c85b63498e30` touches 1 paths. [Promotion](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/732624ed19290e230b891fc93d6b57ea7ff830a0) at `2026-12-14T18:50:25.695Z` has parent `c85b63498e30` and the same resulting Git tree `2d0d3d96ca002371071befdcf1d0e0a998a0b0b2`. This is the first promotion. No prior promotion is available. The score comparison, code history and dependency declarations are separate evidence.
+
+| Pair | Prefill × | Decode × | Composite | Change in mean score from this pair |
+|---|---:|---:|---:|---:|
+| 1 | 1.01036 | 1.11305 | 1.086437 | — |
+| 2 | 1.01631 | 2.19631 | 1.811452 | — |
+| 3 | 1.01467 | 2.36705 | 1.915301 | — |
+
+Use the [raw timing fields](../data/qwen4-replay.json) and the [replay method](../overview/06-submission-analysis.md). Printed values are rounded. Each contribution divides the difference in that pair’s composite by three. These measurements describe a whole submission.
+
+## Published metrics
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 1.8921380508747678 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 1.60439657579659 |
+| passed_correctness | true |
+| prefill_speedup | 1.0137778369026273 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

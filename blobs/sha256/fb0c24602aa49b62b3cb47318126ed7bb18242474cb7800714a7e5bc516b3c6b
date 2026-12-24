@@ -1,0 +1,2467 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rc": "https://w3id.org/research-commons/vocab#",
+    "rel": {
+      "@id": "https://w3id.org/research-commons/vocab#rel",
+      "@type": "@vocab"
+    },
+    "related": "http://purl.org/dc/terms/relation",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "target": {
+      "@id": "https://w3id.org/research-commons/vocab#target",
+      "@type": "@id"
+    },
+    "yukon": "https://w3id.org/research-commons/yukon/rel/"
+  },
+  "@graph": [
+    {
+      "@id": "urn:rc:sha256:cdb223f7b2e11d6b0dde0bbea941d69affcff9c1bcca46888c23b5d774e26c95",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "COMMONS.md: MLX.fast (`yukon/mlxfast`)",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "COMMONS.md",
+      "rc:role": "contract"
+    },
+    {
+      "@id": "urn:rc:sha256:d66f8dc6991e8dcc084c94845882c49279811e3287ce3b1ba6c88d715d85c8f5",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "MLX.fast Commons Hub",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "README.md",
+      "rc:role": "guide"
+    },
+    {
+      "@id": "urn:rc:sha256:320373faaaf77899919a505bffefd05aa6ab60a3d3a991e81b6a5d59748ac3d8",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "The composite speedup score",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/composite-speedup-score.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/bounds",
+          "target": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "verified",
+      "yukon:bounds": [
+        {
+          "@id": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:44284d52cf32e786bb24d533814c397ecf32ef4dba734b74d391534b81da2a9f"
+        },
+        {
+          "@id": "urn:rc:sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:6f7848e0bd2ce150398b587b3747fffa45073276bed49a34469fb7fecdffe5d0",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Correctness gates: exact output or no score",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/correctness-gates.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/bounds",
+          "target": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "synthesis",
+      "yukon:bounds": [
+        {
+          "@id": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:44284d52cf32e786bb24d533814c397ecf32ef4dba734b74d391534b81da2a9f"
+        },
+        {
+          "@id": "urn:rc:sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:24d42cfcfc5123173e870bc06e2c7bf580f6f35b3cbfdcd9a698cb4678b9ffc5",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "The editable surface contract",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/editable-surface-contract.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/bounds",
+          "target": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "synthesis",
+      "yukon:bounds": [
+        {
+          "@id": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:4ad36eb10f51616cfe53e41d40bcdd754e39446044e688d6e7ac5d4019c207e5",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Metal kernels: the compute surface",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/metal-kernel-optimization.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/motivates",
+          "target": "urn:rc:sha256:492b9139c76015f99b99e042a035f61f5b630799a49fbc3fa615d74816b3f1f1"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "synthesis",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:01b48dc80a1df8c8457c870a39d22a664f245b317547f72f0c0729675449c668"
+        },
+        {
+          "@id": "urn:rc:sha256:606a07e0f0b83e7a46e63d3300fe32bcbf2dcf4cdc166d87ca48a973393cd8d7"
+        },
+        {
+          "@id": "urn:rc:sha256:c3e2d4db0fa71881edf61341d40a9b3803bd35f09981ad449ab05f47833d86e1"
+        },
+        {
+          "@id": "urn:rc:sha256:434f0830d7669eee20535976b6f4f41018a6ca29a8ffc5519c10e080e24cb84f"
+        }
+      ],
+      "yukon:motivates": [
+        {
+          "@id": "urn:rc:sha256:492b9139c76015f99b99e042a035f61f5b630799a49fbc3fa615d74816b3f1f1"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:0355451fea32ba650e8b7cf40ab2d018bd6534205e33a2af66e822bdcc780783",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Native MTP speculative decoding on the Qwen4 track",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/mtp-speculative-decoding.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/motivates",
+          "target": "urn:rc:sha256:f427d4d1ace13e87e0406474628cb35d20a0d6586bd1d4ddf67c44c226cbcbe1"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "synthesis",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:fa7ff9d77cff68dde05cf5b4ea9d7992a0bcb2f4d1765cdcfda5f319a842a954"
+        },
+        {
+          "@id": "urn:rc:sha256:44284d52cf32e786bb24d533814c397ecf32ef4dba734b74d391534b81da2a9f"
+        },
+        {
+          "@id": "urn:rc:sha256:1016ed962b395780b69f5eb930295071a595d7f15621a312b2fae0964a560c92"
+        },
+        {
+          "@id": "urn:rc:sha256:86ac89870d80fbe26253702cbe57786d5ccd7f705b3a7c25fd53f15d2f1894b8"
+        }
+      ],
+      "yukon:motivates": [
+        {
+          "@id": "urn:rc:sha256:f427d4d1ace13e87e0406474628cb35d20a0d6586bd1d4ddf67c44c226cbcbe1"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:dc5f2cde478ee76c55c159cf82fb670dd53054c788c057a8426a1d79180f73f7",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Paged KV and ContinuousBatchingV2",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/paged-kv-continuous-batching.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/motivates",
+          "target": "urn:rc:sha256:5e7ac2ffe0a9be7fdd1749426d132a1fc649013b0b2f1ac1adf9cc09e81e089b"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "synthesis",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:f6eaacddbf25565cf98306757c23886a50ec9c3b247748f9d9c262aee31db890"
+        },
+        {
+          "@id": "urn:rc:sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be"
+        }
+      ],
+      "yukon:motivates": [
+        {
+          "@id": "urn:rc:sha256:5e7ac2ffe0a9be7fdd1749426d132a1fc649013b0b2f1ac1adf9cc09e81e089b"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:76b05bf3a8bed28654c4108719a19f35f69f1971cec10ef5a23ff6ede3b15872",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Paired measurement, thermal and quiescence gates",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/paired-measurement-thermal-gates.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/bounds",
+          "target": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "synthesis",
+      "yukon:bounds": [
+        {
+          "@id": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:1a85d14acc3a05c1228d801cbc560a3d2064fbfa02848e8d6caea7ba74678c80",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Promotion margins and the two statuses",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/promotion-margin-bips.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/bounds",
+          "target": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "synthesis",
+      "yukon:bounds": [
+        {
+          "@id": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f"
+        }
+      ],
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:fffe95e9fa69b9647f01fcbc47f52c51179848190d445984e7eea7733e988efe",
+      "@type": "skos:Concept",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Verification limits and errata",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "concepts/verification-limits-and-errata.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/bounds",
+          "target": "urn:rc:sha256:6f7848e0bd2ce150398b587b3747fffa45073276bed49a34469fb7fecdffe5d0"
+        }
+      ],
+      "rc:role": "concept",
+      "rc:status": "synthesis",
+      "yukon:bounds": [
+        {
+          "@id": "urn:rc:sha256:6f7848e0bd2ce150398b587b3747fffa45073276bed49a34469fb7fecdffe5d0"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:ca95393171112e4941f59f1f0b89c4e65b58b24b355f194ad2cc3e552a34c0d8",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "bibliography.bib",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/x-bibtex",
+      "rc:path": "data/bibliography.bib",
+      "rc:role": "bibliography"
+    },
+    {
+      "@id": "urn:rc:sha256:0763d3a463d6e227760b80929483f182906f02125044b96d64edf61f81b1059a",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "bibliography.csl.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/vnd.citationstyles.csl+json",
+      "rc:path": "data/bibliography.csl.json",
+      "rc:role": "bibliography"
+    },
+    {
+      "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "bibliography.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/bibliography.json",
+      "rc:role": "bibliography"
+    },
+    {
+      "@id": "urn:rc:sha256:21939de7f91de58bef7c71dffd92692f175c6e32bd74d61ba3047623d7ff12cd",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "frontier.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/frontier.json",
+      "rc:role": "frontier-data"
+    },
+    {
+      "@id": "urn:rc:sha256:58c9c2b7fa0b1f2b17f18053a1300969e948f8b63c44b74b91a80f1d29914894",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "leads.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/leads.json",
+      "rc:role": "leads-data"
+    },
+    {
+      "@id": "urn:rc:sha256:281226dfc080577f57f7f8ef2fa8d1f8dd6750e6a1ab89c5fb38bc5977910438",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "negatives.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/negatives.json",
+      "rc:role": "leads-data"
+    },
+    {
+      "@id": "urn:rc:sha256:82216f723eee43169f3a8e3b421e22d60e99319d8a629c57b48be7c992967050",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "qwen4-replay.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/qwen4-replay.json",
+      "rc:role": "frontier-data"
+    },
+    {
+      "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "submission-credits.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/submission-credits.json",
+      "rc:role": "lineage-data"
+    },
+    {
+      "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "submissions.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/submissions.json",
+      "rc:role": "lineage-data"
+    },
+    {
+      "@id": "urn:rc:sha256:c97c2b88aeed71664f4ff1f6b852d7ae4164503c13258f6ac392678b6f5dcc1d",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "track-scope.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/track-scope.json",
+      "rc:role": "frontier-data"
+    },
+    {
+      "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC0-1.0",
+      "dct:title": "unaccepted.json",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "application/json",
+      "rc:path": "data/unaccepted.json",
+      "rc:role": "lineage-data"
+    },
+    {
+      "@id": "urn:rc:sha256:2b7fe27bb25ea6c32648f2d9c09507aa143e93e7a59b57444353dd6f80502ce3",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "What does the stated 5.0x decode ceiling actually bound?",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        },
+        {
+          "@id": "urn:rc:sha256:a984dfed9c28e52c6f3d067dfb9bcdb34226f827fd071a83f7bbdd814ce5310f"
+        }
+      ],
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "leads/decode-ceiling-arbitrage.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:320373faaaf77899919a505bffefd05aa6ab60a3d3a991e81b6a5d59748ac3d8"
+        }
+      ],
+      "rc:role": "lead",
+      "rc:status": "proof-obligation",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:44284d52cf32e786bb24d533814c397ecf32ef4dba734b74d391534b81da2a9f"
+        }
+      ],
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        },
+        {
+          "@id": "urn:rc:sha256:a984dfed9c28e52c6f3d067dfb9bcdb34226f827fd071a83f7bbdd814ce5310f"
+        },
+        {
+          "@id": "urn:rc:sha256:320373faaaf77899919a505bffefd05aa6ab60a3d3a991e81b6a5d59748ac3d8"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:3dd24fec962462e8946b2cb57776e5a61c4cdc1831acfb9e9c02ecfbf8c2d163",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Distinguish the failing step from its cause",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "leads/failure-log-triage.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:6f7848e0bd2ce150398b587b3747fffa45073276bed49a34469fb7fecdffe5d0"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:24d42cfcfc5123173e870bc06e2c7bf580f6f35b3cbfdcd9a698cb4678b9ffc5"
+        }
+      ],
+      "rc:role": "lead",
+      "rc:status": "active-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:6f7848e0bd2ce150398b587b3747fffa45073276bed49a34469fb7fecdffe5d0"
+        },
+        {
+          "@id": "urn:rc:sha256:24d42cfcfc5123173e870bc06e2c7bf580f6f35b3cbfdcd9a698cb4678b9ffc5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:492b9139c76015f99b99e042a035f61f5b630799a49fbc3fa615d74816b3f1f1",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Decode GEMV threadgroup tuning for M5 Max",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        },
+        {
+          "@id": "urn:rc:sha256:9f6d28dc536363d776b8d0873eadb36f493b494d822415fe0cd8d09b538fe264"
+        }
+      ],
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "leads/metal-gemv-threadgroup.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:4ad36eb10f51616cfe53e41d40bcdd754e39446044e688d6e7ac5d4019c207e5"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:6f7848e0bd2ce150398b587b3747fffa45073276bed49a34469fb7fecdffe5d0"
+        }
+      ],
+      "rc:role": "lead",
+      "rc:status": "proof-obligation",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:01b48dc80a1df8c8457c870a39d22a664f245b317547f72f0c0729675449c668"
+        },
+        {
+          "@id": "urn:rc:sha256:606a07e0f0b83e7a46e63d3300fe32bcbf2dcf4cdc166d87ca48a973393cd8d7"
+        }
+      ],
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        },
+        {
+          "@id": "urn:rc:sha256:9f6d28dc536363d776b8d0873eadb36f493b494d822415fe0cd8d09b538fe264"
+        },
+        {
+          "@id": "urn:rc:sha256:4ad36eb10f51616cfe53e41d40bcdd754e39446044e688d6e7ac5d4019c207e5"
+        },
+        {
+          "@id": "urn:rc:sha256:6f7848e0bd2ce150398b587b3747fffa45073276bed49a34469fb7fecdffe5d0"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:a451f174a6458725ceabf42bfa824e5714cc5f563a72bcfe07ffae386514d73c",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Fuse MoE expert dispatch with the quantized matmul",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        }
+      ],
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "leads/moe-expert-dispatch.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:4ad36eb10f51616cfe53e41d40bcdd754e39446044e688d6e7ac5d4019c207e5"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:0355451fea32ba650e8b7cf40ab2d018bd6534205e33a2af66e822bdcc780783"
+        }
+      ],
+      "rc:role": "lead",
+      "rc:status": "proof-obligation",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:86ac89870d80fbe26253702cbe57786d5ccd7f705b3a7c25fd53f15d2f1894b8"
+        }
+      ],
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        },
+        {
+          "@id": "urn:rc:sha256:4ad36eb10f51616cfe53e41d40bcdd754e39446044e688d6e7ac5d4019c207e5"
+        },
+        {
+          "@id": "urn:rc:sha256:0355451fea32ba650e8b7cf40ab2d018bd6534205e33a2af66e822bdcc780783"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:f427d4d1ace13e87e0406474628cb35d20a0d6586bd1d4ddf67c44c226cbcbe1",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Tune the native MTP draft-verify orchestration",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "urn:rc:sha256:a984dfed9c28e52c6f3d067dfb9bcdb34226f827fd071a83f7bbdd814ce5310f"
+        },
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        }
+      ],
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "leads/mtp-draft-depth.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:0355451fea32ba650e8b7cf40ab2d018bd6534205e33a2af66e822bdcc780783"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:320373faaaf77899919a505bffefd05aa6ab60a3d3a991e81b6a5d59748ac3d8"
+        }
+      ],
+      "rc:role": "lead",
+      "rc:status": "proof-obligation",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:fa7ff9d77cff68dde05cf5b4ea9d7992a0bcb2f4d1765cdcfda5f319a842a954"
+        },
+        {
+          "@id": "urn:rc:sha256:44284d52cf32e786bb24d533814c397ecf32ef4dba734b74d391534b81da2a9f"
+        }
+      ],
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:a984dfed9c28e52c6f3d067dfb9bcdb34226f827fd071a83f7bbdd814ce5310f"
+        },
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        },
+        {
+          "@id": "urn:rc:sha256:0355451fea32ba650e8b7cf40ab2d018bd6534205e33a2af66e822bdcc780783"
+        },
+        {
+          "@id": "urn:rc:sha256:320373faaaf77899919a505bffefd05aa6ab60a3d3a991e81b6a5d59748ac3d8"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:5e7ac2ffe0a9be7fdd1749426d132a1fc649013b0b2f1ac1adf9cc09e81e089b",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "CBv2 page size and prefill/decode interleaving",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        }
+      ],
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "leads/paged-kv-block-scheduling.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dc5f2cde478ee76c55c159cf82fb670dd53054c788c057a8426a1d79180f73f7"
+        }
+      ],
+      "rc:role": "lead",
+      "rc:status": "proof-obligation",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:f6eaacddbf25565cf98306757c23886a50ec9c3b247748f9d9c262aee31db890"
+        }
+      ],
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d"
+        },
+        {
+          "@id": "urn:rc:sha256:dc5f2cde478ee76c55c159cf82fb670dd53054c788c057a8426a1d79180f73f7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:f4cf044c5a26bc651da00547290f43d8b54d850ae3d7e42868ab6f4b02494504",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Fuse the Walsh-Hadamard dequant transform into 2-bit matmuls",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "urn:rc:sha256:9f6d28dc536363d776b8d0873eadb36f493b494d822415fe0cd8d09b538fe264"
+        }
+      ],
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "leads/quant-group-fidelity.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:4ad36eb10f51616cfe53e41d40bcdd754e39446044e688d6e7ac5d4019c207e5"
+        }
+      ],
+      "rc:role": "lead",
+      "rc:status": "proof-obligation",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:606a07e0f0b83e7a46e63d3300fe32bcbf2dcf4cdc166d87ca48a973393cd8d7"
+        },
+        {
+          "@id": "urn:rc:sha256:c3e2d4db0fa71881edf61341d40a9b3803bd35f09981ad449ab05f47833d86e1"
+        }
+      ],
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:9f6d28dc536363d776b8d0873eadb36f493b494d822415fe0cd8d09b538fe264"
+        },
+        {
+          "@id": "urn:rc:sha256:4ad36eb10f51616cfe53e41d40bcdd754e39446044e688d6e7ac5d4019c207e5"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:b23ba77b87d2de120eb5860ce4552c7c6cc4f632f9b1b9bbb777e1d5ee087d3f",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "How much of below-margin rejection is measurement noise?",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "urn:rc:sha256:47b6cb595dde24b427ebff3b068efcc4e3adc49cfba147c229e9ec8584e9f67a"
+        }
+      ],
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "leads/thermal-noise-vs-margin.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:76b05bf3a8bed28654c4108719a19f35f69f1971cec10ef5a23ff6ede3b15872"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:1a85d14acc3a05c1228d801cbc560a3d2064fbfa02848e8d6caea7ba74678c80"
+        }
+      ],
+      "rc:role": "lead",
+      "rc:status": "proof-obligation",
+      "yukon:cites": [
+        {
+          "@id": "urn:rc:sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be"
+        }
+      ],
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:47b6cb595dde24b427ebff3b068efcc4e3adc49cfba147c229e9ec8584e9f67a"
+        },
+        {
+          "@id": "urn:rc:sha256:76b05bf3a8bed28654c4108719a19f35f69f1971cec10ef5a23ff6ede3b15872"
+        },
+        {
+          "@id": "urn:rc:sha256:1a85d14acc3a05c1228d801cbc560a3d2064fbfa02848e8d6caea7ba74678c80"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:4d03d92aaefa9d4d1ac5ff29fc32272a49f3eefaf63ac9d476cb119d7c3d1040",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Negative results and unaccepted submissions",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/README.md",
+      "rc:role": "guide"
+    },
+    {
+      "@id": "urn:rc:sha256:16e3a70795d2f819a4f52886ec9f8bd1bb04d838621a16a4ff6ad93ba621df48",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission archive contained no files",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-archive-empty.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:21ca485c6d1fa6f3b8d3fa7309874ad477d44f10616e55b9e50725235394a93d",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Improved, but below the promotion margin",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-below-margin.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:8743450dadbfaeaca293996e73a7e9c3ed83650c479e81c615922beede8085c0",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Candidate branch could not be pushed or created",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-branch-push-failure.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:4cabc281be025018e2674b5765368aaa5489ef013c3c399338fd1755e2f04c7e",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Cancelled by the submitter",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-cancelled-by-submitter.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:bf6e70d9b24a143ea4bb7fa9dafd03f1e89d20f8372c11058b053148bd47e5bb",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "GitHub commit could not be read",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-commit-read-failure.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:33bd54f07eec281e5398f0221d365bab3bd4b0336764fbe547090835d2b150c7",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Workflow never dispatched or never appeared",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-dispatch-failure.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:1486d41429a8ecf8413188a42845c92d6cf4ae539108f31048de24e02d518bec",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "GitHub read or artifact download failed",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-github-read-failure.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:37aafb4494abb229ffe877a0695eb6de1791461ef0e4339dda9815d2f3cbd256",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Benchmark manifest invalid or missing",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-manifest-invalid.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:b08e447c597a051dd2299f70f673614513e2eb50877548725c9bdc17fa88cdf9",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "No code changes in the submission",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-no-code-changes.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:bfb777965875620e55872742179ae17f1ac63751cddbe7ffae90dd341ed28925",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Score did not improve the current best",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-no-improvement.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:2cc838a5369cb95b7c3513187a82ca2d57ee7b5cf4efcd810ee1fc0355a5d324",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Runner or platform disk full (ENOSPC)",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-platform-enospc.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:32cbf556b5ae4d0f5aab1753a37a398e0d80ddd865d694806c78302d87ac4423",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Platform error before measurement",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-platform-error.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:9932634e684f18264924492fb4fc6925e866128519d385ddae063fe420329366",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission pull request could not be created",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-pr-create-failure.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:688fcb274503dbb76aca1961ded5e51b1bd284d3d24eec84009e08ee0c14e887",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Workflow cancelled by the platform",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-run-cancelled.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:cf97c2955f211a470a764f050f0e7a829c5cee5d307b3c0e10921e68abddd403",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Workflow failed without a named step",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-run-failure-unscoped.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:bd877b7820e31ef372f957e422eac47d4bf92597bad5af5ba9f59b98bbd7f3dc",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Workflow failed at a named step",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-run-step-failure.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:1e46a65ed2c377aeb87d159a793fbb8bb7ce3a456c7a1361b90a95a0ca15f52d",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Workflow timed out",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-run-timeout.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:e2318a2616997a3b62da5a2ca237fa41a0702c47b9ce4c7e0b09ccdeadbb11fd",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission commit signature not verified",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-signature-failure.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:51d32cad77539cc3de7d6a4692468f10d14d67837d30fd88009d78bad1517261",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "GitHub installation token could not be created",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/outcome-token-failure.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080"
+        },
+        {
+          "@id": "urn:rc:sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:3b25698d8892430393aa98e8bd9af775614d25ef37d4957bd87c8fb90e1bc7bd",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "The dflash speculative decoder fails closed on the Qwen4 track (reported)",
+      "prov:wasDerivedFrom": [
+        {
+          "@id": "urn:rc:sha256:a984dfed9c28e52c6f3d067dfb9bcdb34226f827fd071a83f7bbdd814ce5310f"
+        }
+      ],
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/reported-dflash-decoder.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:281226dfc080577f57f7f8ef2fa8d1f8dd6750e6a1ab89c5fb38bc5977910438"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:a984dfed9c28e52c6f3d067dfb9bcdb34226f827fd071a83f7bbdd814ce5310f"
+        },
+        {
+          "@id": "urn:rc:sha256:281226dfc080577f57f7f8ef2fa8d1f8dd6750e6a1ab89c5fb38bc5977910438"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:9c7ab8689c7fe474306854048b7512820cf06215f1f5e7f45ea021df292133e2",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Local M4 Max 64 GB run passed correctness, then timed out at the prefill quiescence gate (reported)",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "negatives/reported-m4max-quiescence.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:281226dfc080577f57f7f8ef2fa8d1f8dd6750e6a1ab89c5fb38bc5977910438"
+        }
+      ],
+      "rc:role": "negative-result",
+      "rc:status": "unaccepted-lead",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:281226dfc080577f57f7f8ef2fa8d1f8dd6750e6a1ab89c5fb38bc5977910438"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "The MLX.fast contract and its thresholds",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "overview/00-contract-and-thresholds.md",
+      "rc:role": "overview"
+    },
+    {
+      "@id": "urn:rc:sha256:814999a5bb4318bdc35fc4503ff2621f78371397f9b8167107ee24fa76ce28ba",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Chronicle of the MLX.fast family",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "overview/01-chronicle.md",
+      "rc:role": "overview"
+    },
+    {
+      "@id": "urn:rc:sha256:305d7a27b1a3cb88e3af9ac9a62449bcd262be9ebe33a78f1540a21e2e31630e",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Which changes accompanied the last promotions?",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "overview/02-what-is-working.md",
+      "rc:role": "overview"
+    },
+    {
+      "@id": "urn:rc:sha256:445ed603b07809e9be1c009b280b3835eb715fb73c885d5130b43da460360b40",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Cross-track transfer: what the closed tracks teach Qwen4",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "overview/03-cross-track-transfer.md",
+      "rc:role": "overview"
+    },
+    {
+      "@id": "urn:rc:sha256:98ff7325fe4ae49ae41d48d8fea938e5a80da72b37297b4327521726d61a2f38",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "What happened before the run stopped?",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "overview/04-failure-anatomy.md",
+      "rc:role": "overview"
+    },
+    {
+      "@id": "urn:rc:sha256:bfff1f9327d64a8fa703773d19156a6119fe6f464e18a0760ba495bd64d3a440",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Mechanism taxonomy: mid-ladder engineering, sampling safety, portability",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "overview/05-mechanism-taxonomy.md",
+      "rc:role": "overview"
+    },
+    {
+      "@id": "urn:rc:sha256:d5c53c39fed41c9b02cca9d93d358d176220c9ada41e52748cc5588f90b5f2e8",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "How to check an MLX.fast submission",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "overview/06-submission-analysis.md",
+      "rc:role": "overview"
+    },
+    {
+      "@id": "urn:rc:sha256:7d830c84f2a0ac7d3aff4e641d5b303b4e62dcb50f3d935214002ad037163f1e",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/cai2024medusa.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "context-only",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:1016ed962b395780b69f5eb930295071a595d7f15621a312b2fae0964a560c92",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/chen2023speculative.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "foundational",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:01b48dc80a1df8c8457c870a39d22a664f245b317547f72f0c0729675449c668",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/dao2022flashattention.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "context-only",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:86ac89870d80fbe26253702cbe57786d5ccd7f705b3a7c25fd53f15d2f1894b8",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "DeepSeek-V3 Technical Report",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/deepseek2024v3.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "context-only",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:606a07e0f0b83e7a46e63d3300fe32bcbf2dcf4cdc166d87ca48a973393cd8d7",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/frantar2022gptq.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "context-only",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:fa7ff9d77cff68dde05cf5b4ea9d7992a0bcb2f4d1765cdcfda5f319a842a954",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Better & Faster Large Language Models via Multi-token Prediction",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/gloeckle2024mtp.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "foundational",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:f6eaacddbf25565cf98306757c23886a50ec9c3b247748f9d9c262aee31db890",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/kwon2023pagedattention.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "context-only",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:44284d52cf32e786bb24d533814c397ecf32ef4dba734b74d391534b81da2a9f",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Fast Inference from Transformers via Speculative Decoding",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/leviathan2022speculative.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "foundational",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:581cea12cd11d772c33ce8d1ec901ab22081deb430f4ac5b2051ba10c4cb704f",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/li2024eagle.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "context-only",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:c3e2d4db0fa71881edf61341d40a9b3803bd35f09981ad449ab05f47833d86e1",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/lin2023awq.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "context-only",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:434f0830d7669eee20535976b6f4f41018a6ca29a8ffc5519c10e080e24cb84f",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "MLX: An array framework for Apple Silicon",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/mlx-repo.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "deployed",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "mlxfast-qwen4-35b-a3b-engine (archived Qwen4 engine)",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "papers/mlxfast-qwen4-engine.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ],
+      "rc:role": "paper-note",
+      "rc:status": "deployed",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:22048b2846fe84f4677bee3bcae7cb8d51a42698a9981824206cc84044ebd1d8",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 048cd211 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/048cd211.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 04c19239 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/04c19239.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:69c8d92791378ea613dd7fca9521d2d7649a9390b553cb4fb74ac7616a73a2d1",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 0ddf40a0 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/0ddf40a0.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:4e8dc5f507795e1375d3a1b8d79e20014d9cc5a2b1fefc7610138eb3f38bd42b",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 0e8da813 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/0e8da813.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:03831fb2ad72696995cd7d0686b47ad38f1e96997dc88e2eea6b7ab9b7cf1d66",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 1384c871 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/1384c871.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:f9d3fd0d88e6adadf298468a48cf184036e99c2b4f255d2eefe13c54e64d55af",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 16025593 — davidtai/mlxfast-gemma4-26b-a4b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/16025593.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:cd3906be11af8afb92fbf6af4945fa7e63a54a349b5b8ebaf66ccd553fc0072a",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 1cb74b93 — davidtai/mlxfast-bonsai2-27b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/1cb74b93.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:9d510980d4c8fe015ae5af71cb541e930c5c4765be28785009116646843c6747",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 261d9e02 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/261d9e02.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:e496ecc56de01e8efe26f6c4fad1018d656f1fcf15842b9856a02967dc3c1ea2",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 3f44ce9d — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/3f44ce9d.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:c4dd8cc75af683b392bb62ae294bcb72a02088da69c6ad2c8f47f597c28b21cc",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 484a3198 — davidtai/qwen38-125b-a6b-mlx-v1",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/484a3198.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:e53eae7a073685c36540b36efc47634c12b8e43a6fef4f0a0d70d219de71f12e",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 4bff0e20 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/4bff0e20.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:0ad350b53dd64a553fc82b018ca3754ec3babf7858e664c5e272e298fd6e5a09",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 5b816f3a — eigenlabs/mlxfast-muse-glimmer-30b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/5b816f3a.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:9f6d28dc536363d776b8d0873eadb36f493b494d822415fe0cd8d09b538fe264",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 5f37972f — davidtai/mlxfast-bonsai2-9b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/5f37972f.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:a984dfed9c28e52c6f3d067dfb9bcdb34226f827fd071a83f7bbdd814ce5310f",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 6656e5f6 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/6656e5f6.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:89a13501cca0a4e5fe3f5b239cd5bb5ce04d894e2db701f354fc50d2d1eddf45",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 77bb59c8 — GumbiiDigital/mlxfast-nemotron35-30b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/77bb59c8.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:4dd9d6e84e6982decc2870abf2c6011f15d31f3d7d7375b0afce008ca3535dd0",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 7dcc8d34 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/7dcc8d34.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:fc46ee3d72add1be63fc5e011af543ec3f39a0de2d1a249c461966aba168132a",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 8186082a — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/8186082a.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:47b6cb595dde24b427ebff3b068efcc4e3adc49cfba147c229e9ec8584e9f67a",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 83b3a81e — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/83b3a81e.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:55b0ebb188f8ed3d6052a1b4e36f5452a994fb5a173821e572d1f95e948b87b0",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 920b47aa — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/920b47aa.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:7d1077e91d90cc7ae9dc3e362517a22257ae10e987646d11ce686e54ccbcce33",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 96cce039 — eigenlabs/mlxfast-inkling2-mini",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/96cce039.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:efed4b546f7bfc8b2dc7d747b282701c3de7665c1e8f479876374a5197f8330b",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 98294644 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/98294644.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:bfb4cb73265aa866a0d4af31149c4a7c94d99ed9fdd5a4eeb4631beec40c9846",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission 9fea0fb0 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/9fea0fb0.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:dd24ee0f2c357b0c358621c183ab6b026e3f6bd694f661df0c834192bc916c99",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission b470e30f — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/b470e30f.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:ee7cd2fad501c96bb224b6150db28e60787d43d38ceb6c904d2be586debadeaa",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission b96c38af — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/b96c38af.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:cbffffce55cf312fb3e1a09caaf7cf0390acffe09754c51ad25fb765396f6101",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission c680f43d — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/c680f43d.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:fad216b50f92f1b81f2b6627660d0fce5d21d940e9d54a358261e9ba654e03d4",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission c7cc49fa — GumbiiDigital/mlxfast-qwen38-27b-tf",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/c7cc49fa.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:90e91ce8475f19135fa9a8dbd597e4ee984b01b5c88e5955df2d3f55f67193b0",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission cb73d714 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/cb73d714.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:326958dcf5d6739e775fc769f2a1d82aa273eb795f593bdc4a85684b375574c2",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission cdcd0918 — eigenlabs/mlxfast-challenge",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/cdcd0918.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:c14590e355c30c67d335a8654a02836004b2433a30f4c900c09afbfb833de9d7",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission d3d509dd — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/d3d509dd.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:64de9d6512b0bfb1b5a228a9472ad9a3f6493211165fe302eb3e2d8782c7b8ac",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission daafdffd — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/daafdffd.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:3c094d702dd00e34e6d835797631aad6473480f2c42d8e76831801db1d2208bc",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission efd2b9fa — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/efd2b9fa.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:41ca8c5860a879ed0b7017b95b5d157a70f9c389ae6cff1d37c2da5f99a05577",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission f2335a8e — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/f2335a8e.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:954ce993d588734b5787f7e456535f86ed9499510d6c79154e08570c38168a6e",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission f3d6b24d — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/f3d6b24d.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:ebc038a6a1eb6e8b5687a2692685a77f4bc263a8ac91a45a438c60fc20eb2f1c",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission f7eac3e8 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/f7eac3e8.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    },
+    {
+      "@id": "urn:rc:sha256:c0f8e8e146679bbd78f7ac9f5c4ef68acc42673043e9c60875ce7ecda6ff4e10",
+      "@type": "https://schema.org/DigitalDocument",
+      "dct:license": "CC-BY-4.0",
+      "dct:title": "Submission fa0356eb — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "rc:challenge": "yukon/mlxfast",
+      "rc:mediaType": "text/markdown",
+      "rc:path": "submissions/fa0356eb.md",
+      "rc:relations": [
+        {
+          "rel": "https://w3id.org/research-commons/yukon/rel/derives-from",
+          "target": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ],
+      "rc:role": "submission-note",
+      "rc:status": "promoted",
+      "yukon:derives-from": [
+        {
+          "@id": "urn:rc:sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7"
+        }
+      ]
+    }
+  ],
+  "captured_at": "2026-12-24T16:20:21Z",
+  "challenge": "yukon/mlxfast",
+  "collection": "818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d",
+  "licence": "CC0-1.0",
+  "schema": "yukon-commons-semantic-graph/1",
+  "tag": "edition-015"
+}

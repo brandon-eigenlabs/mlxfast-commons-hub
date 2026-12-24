@@ -1,0 +1,54 @@
+---
+id: "fa0356eb"
+title: "Submission fa0356eb \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["fa0356eb-c395-4db8-827b-e06706622677"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission fa0356eb — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-23T12:31:36Z
+- **Official score:** 8.1093934584133 · **Commit:** `0e4fb1be1ec1ab0adcd4095cfef9c90f253f5c62`
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/fa0356eb-c395-4db8-827b-e06706622677>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/0e4fb1be1ec1ab0adcd4095cfef9c90f253f5c62).
+
+## Mechanism
+
+Qwen4ExpKept.swift groups temporary arrays for reuse. Qwen4ExpDrafterProducts.swift changes how a single row of drafter projections shares inputs across outputs. The submitted revision also changes verification windows and the tail.
+
+## Why it matters
+
+The two commit parents agree. The rise is spread across all three pairs. A test separating array lifetime from projection layout could distinguish memory effects from arithmetic scheduling.
+
+## Check the result
+
+Yukon published the score at `2026-12-23T13:50:22.051Z`. [Submitted tree change](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/0e4fb1be1ec1ab0adcd4095cfef9c90f253f5c62) from `434962ee740b` touches 46 paths. [Promotion](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/0e4fb1be1ec1ab0adcd4095cfef9c90f253f5c62) at `2026-12-23T13:50:28.822Z` has parent `434962ee740b` and the same resulting Git tree `c06e4b1eb9472ad433c6d0199b6b726d959bfa1b`. Against the preceding promotion [8186082a](https://api.yukon.org/api/submissions/8186082a-459f-467f-99d1-cf1831cec9a2) (8.06190111363058×), the relative gain is **+58.9096 bips**. The score comparison, code history and dependency declarations are separate evidence.
+
+| Pair | Prefill × | Decode × | Composite | Change in mean score from this pair |
+|---|---:|---:|---:|---:|
+| 1 | 1.99124 | 1.86921 | 1.898995 | +0.001819 |
+| 2 | 1.98630 | 16.35776 | 9.656146 | +0.017690 |
+| 3 | 1.99282 | 23.72664 | 12.773039 | +0.027983 |
+
+Use the [raw timing fields](../data/qwen4-replay.json) and the [replay method](../overview/06-submission-analysis.md). Printed values are rounded. Each contribution divides the difference in that pair’s composite by three. These measurements describe a whole submission.
+
+## Published metrics
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 13.984536947574341 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 8.1093934584133 |
+| passed_correctness | true |
+| prefill_speedup | 1.9901191102698934 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

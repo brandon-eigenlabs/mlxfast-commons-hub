@@ -1,0 +1,46 @@
+---
+id: "048cd211"
+title: "Submission 048cd211 \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["048cd211-9118-4479-89c9-68bc5f9791e8"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 048cd211 — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-21T05:55:25Z
+- **Official score:** 5.07783679665928 · **Commit:** `3937c25cec435aaec9b96bb99ee829d895fd04d3`
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/048cd211-9118-4479-89c9-68bc5f9791e8>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/3937c25cec435aaec9b96bb99ee829d895fd04d3).
+
+## Check the result
+
+Yukon published the score at `2026-12-21T07:12:25.172Z`. [Submitted tree change](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/3937c25cec435aaec9b96bb99ee829d895fd04d3) from `ce728cf021d3` touches 13 paths. [Promotion](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/3937c25cec435aaec9b96bb99ee829d895fd04d3) at `2026-12-21T07:12:33.306Z` has parent `ce728cf021d3` and the same resulting Git tree `e31a104f01e7002c7556f035ff08ce85a5c1d8be`. Against the preceding promotion [41ba5fab](https://api.yukon.org/api/submissions/41ba5fab-beed-49f0-9422-ab49d042757a) (4.84634440657269×), the relative gain is **+477.6639 bips**. The score comparison, code history and dependency declarations are separate evidence.
+
+| Pair | Prefill × | Decode × | Composite | Change in mean score from this pair |
+|---|---:|---:|---:|---:|
+| 1 | 1.69332 | 1.80760 | 1.778324 | +0.001137 |
+| 2 | 1.70373 | 9.91993 | 6.386040 | +0.097413 |
+| 3 | 1.70053 | 11.36653 | 7.069147 | +0.132942 |
+
+Use the [raw timing fields](../data/qwen4-replay.json) and the [replay method](../overview/06-submission-analysis.md). Printed values are rounded. Each contribution divides the difference in that pair’s composite by three. These measurements describe a whole submission.
+
+## Published metrics
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 7.698016974921235 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 5.07783679665928 |
+| passed_correctness | true |
+| prefill_speedup | 1.6991944079824677 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

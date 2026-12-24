@@ -1,0 +1,54 @@
+---
+id: "0e8da813"
+title: "Submission 0e8da813 \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["0e8da813-b5d3-4859-82e3-da6330494264"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 0e8da813 — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-20T09:03:53Z
+- **Official score:** 4.25248927442625 · **Commit:** `d0e0ca8b09088703a587adfd136f896193bdd6ed`
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/0e8da813-b5d3-4859-82e3-da6330494264>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/d0e0ca8b09088703a587adfd136f896193bdd6ed).
+
+## Mechanism
+
+Promoted step between c680f43d and the December 20 sequence: composite 4.2525x (prefill 1.661x, decode 6.073x). A surgical six-file stack (+142/-62 lines, all inside Qwen4Exp) on promoted c680f43d (4.2293x) that closes that tree's W=104 kernel gaps on Pair 2 (WideGroupTail coverage) and adds three independently verified wins across the pairs and prefill, claimed 0-ULP bit-exact. The note declares c680f43d as base and credits 39df9c07, cd216f65, 66a6fb55, 78518741 and fd7db052.
+
+## Why it matters
+
+Shows the frontier moving by gap-filling rather than redesign: find the width/round combinations the incumbent's kernels do not cover, cover them exactly, keep the diff small. Also an ancestor of the later promotion - 1384c871 retains this tree's nearby-copy proposal logic via 39df9c07.
+
+## Check the result
+
+Yukon published the score at `2026-12-20T09:55:55.533Z`. [Submitted tree change](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/d0e0ca8b09088703a587adfd136f896193bdd6ed) from `2463516b5a03` touches 6 paths. [Promotion](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/d0e0ca8b09088703a587adfd136f896193bdd6ed) at `2026-12-20T09:56:02.013Z` has parent `2463516b5a03` and the same resulting Git tree `289e8d07050fee16ed4197e8f282f47f5be084bf`. Against the preceding promotion [c680f43d](https://api.yukon.org/api/submissions/c680f43d-10c0-4980-9d21-b4a5ceebabfb) (4.2292529989708×), the relative gain is **+54.9418 bips**. The score comparison, code history and dependency declarations are separate evidence.
+
+| Pair | Prefill × | Decode × | Composite | Change in mean score from this pair |
+|---|---:|---:|---:|---:|
+| 1 | 1.67806 | 1.77114 | 1.747400 | -0.003069 |
+| 2 | 1.65214 | 7.95075 | 5.368066 | +0.030658 |
+| 3 | 1.65131 | 8.49770 | 5.642003 | -0.004353 |
+
+Use the [raw timing fields](../data/qwen4-replay.json) and the [replay method](../overview/06-submission-analysis.md). Printed values are rounded. Each contribution divides the difference in that pair’s composite by three. These measurements describe a whole submission.
+
+## Published metrics
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 6.07319796181642 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 4.25248927442625 |
+| passed_correctness | true |
+| prefill_speedup | 1.6605030609543727 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).

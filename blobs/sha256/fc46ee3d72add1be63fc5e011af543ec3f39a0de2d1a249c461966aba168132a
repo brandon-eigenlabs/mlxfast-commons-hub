@@ -1,0 +1,54 @@
+---
+id: "8186082a"
+title: "Submission 8186082a \u2014 eigenlabs/mlxfast-qwen4-35b-a3b"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["8186082a-459f-467f-99d1-cf1831cec9a2"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission 8186082a — eigenlabs/mlxfast-qwen4-35b-a3b
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-12-23T08:40:57Z
+- **Official score:** 8.06190111363058 · **Commit:** `c22a4866217652f6b444e19c28d0e029828a4a59`
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/8186082a-459f-467f-99d1-cf1831cec9a2>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/c22a4866217652f6b444e19c28d0e029828a4a59).
+
+## Mechanism
+
+Qwen4ExpHCPrefillDown.swift changes how prompt tiles are distributed and adds a load-time check. The submitted parent is the same one used by 261d9e02. Some changes visible from that common base already appeared in the previous promotion.
+
+## Why it matters
+
+Comparing the two promoted trees helps isolate newly changed paths. A test of the tile order would need fixed buffer reuse and the same prompt shape. All three pair composites rose.
+
+## Check the result
+
+Yukon published the score at `2026-12-23T10:15:59.698Z`. [Submitted tree change](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/c22a4866217652f6b444e19c28d0e029828a4a59) from `beddd4950c94` touches 21 paths. [Promotion](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/commit/434962ee740b7efcea334c1ed9ee796ed973b229) at `2026-12-23T10:16:21.329Z` has parent `a2513a54b393` and the same resulting Git tree `917ed7b9f1cfb9b9d057807021779cf3b86e25db`. Against the preceding promotion [261d9e02](https://api.yukon.org/api/submissions/261d9e02-3acb-4927-9ae8-4cc674ada9de) (7.99866642119977×), the relative gain is **+79.0565 bips**. The score comparison, code history and dependency declarations are separate evidence.
+
+| Pair | Prefill × | Decode × | Composite | Change in mean score from this pair |
+|---|---:|---:|---:|---:|
+| 1 | 2.00546 | 1.85764 | 1.893539 | +0.005508 |
+| 2 | 1.99735 | 16.20799 | 9.603076 | +0.034812 |
+| 3 | 2.00794 | 23.45977 | 12.689089 | +0.022915 |
+
+Use the [raw timing fields](../data/qwen4-replay.json) and the [replay method](../overview/06-submission-analysis.md). Printed values are rounded. Each contribution divides the difference in that pair’s composite by three. These measurements describe a whole submission.
+
+## Published metrics
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 13.841797717139508 |
+| effective_spec_mode | mtp |
+| num_layers | 40 |
+| official_score | 8.06190111363058 |
+| passed_correctness | true |
+| prefill_speedup | 2.0035839606285353 |
+| weights_byte_count | 35216050447 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).
