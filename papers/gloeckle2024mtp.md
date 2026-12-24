@@ -19,7 +19,7 @@ Source: <https://arxiv.org/abs/2404.19737>
 
 ## Why it is here
 
-Multi-token prediction as a training objective, with the extra heads reused for self-speculative decoding at inference. The Qwen4 checkpoint's embedded 1-layer native MTP head is this idea in production; the open track admits depths 1..3 of that head.
+Multi-token prediction as a training objective, with the extra heads reused for self-speculative decoding at inference. The Qwen4 checkpoint's embedded 1-layer native MTP head is this idea in production; the Qwen4 track admits depths 1..3 of that head.
 
 ## Locator
 

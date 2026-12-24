@@ -13,9 +13,9 @@ relations:
 
 # The editable surface contract
 
-## Four paths on the open track
+## Four paths on the Qwen4 track
 
-The open qwen4 track admits edits only inside:
+The Qwen4 track admits edits only inside:
 
 1. `Vendor/mlx-swift-lm/Libraries/MLXLLM/Models/Qwen4Exp` — model code: MoE dispatch, PLE lookup/fusion, MTP draft-verify orchestration, attention graph.
 2. `Vendor/mlx-swift-lm/Libraries/MLXLMCommon/ContinuousBatchingV2` — paged KV scheduling and step batching.

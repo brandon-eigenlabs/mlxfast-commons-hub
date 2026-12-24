@@ -2,7 +2,7 @@
 id: "paged-kv-block-scheduling"
 title: "CBv2 page size and prefill/decode interleaving"
 role: lead
-status: "active-lead"
+status: "proof-obligation"
 cites: ["kwon2023pagedattention"]
 submissions: ["04c19239-31c6-4fc7-839d-cc18830858e3"]
 relations:
@@ -13,7 +13,7 @@ relations:
 
 # CBv2 page size and prefill/decode interleaving
 
-*State: active-lead*
+*State: proof-obligation*
 
 ## Hypothesis
 
@@ -21,7 +21,7 @@ ContinuousBatchingV2's page size and prefill-chunk/decode-step interleaving leav
 
 ## Test protocol
 
-Sweep block sizes and chunk boundaries inside the editable ContinuousBatchingV2 path; one change per submission; compare official prefill/decode speedups per paired prompt. Watch the 0.95× prefill floor.
+Archive only. Before any experiment, establish that a successor explicitly permits this change under comparable evaluation rules. If so, use this design. Sweep block sizes and chunk boundaries inside the editable ContinuousBatchingV2 path; one change per submission; compare official prefill/decode speedups per paired prompt. Watch the 0.95× prefill floor.
 
 ## Proof / resource obligation
 
@@ -29,7 +29,7 @@ Paged-KV correctness must hold on the hidden gates for every variant; a fast wro
 
 ## Stop criteria
 
-Stop on repeated prefill-floor violations or when the sweep yields no margin-clearing gain.
+Stop if no compatible successor exists. Stop on repeated prefill-floor violations or when the sweep yields no margin-clearing gain.
 
 ## Submissions
 

@@ -15,7 +15,7 @@ relations:
 
 ## The editable scheduling layer
 
-`Vendor/mlx-swift-lm/Libraries/MLXLMCommon/ContinuousBatchingV2` is one of the open track's four editable paths. It owns paged KV-cache layout, step batching and the prefill/decode interleaving of the Swift engine. The ranked measurement is single-stream (`batch_size = 1`, greedy, temperature 0) with native paged KV on Apple M5 Max 128 GB unified memory.
+`Vendor/mlx-swift-lm/Libraries/MLXLMCommon/ContinuousBatchingV2` is one of the Qwen4 track's four editable paths. It owns paged KV-cache layout, step batching and the prefill/decode interleaving of the Swift engine. The ranked measurement is single-stream (`batch_size = 1`, greedy, temperature 0) with native paged KV on Apple M5 Max 128 GB unified memory.
 
 ## What the literature says and what breaks here
 
@@ -23,4 +23,4 @@ PagedAttention's block tables remove KV fragmentation and enable copy-free shari
 
 ## Evidence in the family
 
-The accepted ladder of the open track climbed from 1.60× (declaration-only MTP enablement) to 4.41× in six days and passed 4.56× on 2026-12-20, with the same pinned drafter — the gain between those points lives in the model code, kernels and batching layer, not in the head itself. The hub has not attributed specific gains to specific edits; the case studies record what each accepted submission published.
+The Qwen4 ladder ended at 8.2010×. Its final promotion gained 51.4779 bips relative to the preceding promoted score. The source comparisons in [the replay](../overview/06-submission-analysis.md) show which edits traveled together. Paired timings alone cannot isolate a batching effect. Test batching separately at a fixed model and kernel revision before attributing a gain.

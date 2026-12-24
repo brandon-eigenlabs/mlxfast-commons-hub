@@ -7,15 +7,16 @@ cites: []
 submissions: []
 relations:
   - {rel: derives-from, target: "data/unaccepted.json"}
+  - {rel: derives-from, target: "data/submission-credits.json"}
 ---
 
 *[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
 
 # Outcome class: Platform error before measurement
 
-**2 unaccepted runs.** An unaccepted lead, not a verdict on the approach.
+**2 unaccepted runs.** 0 carry an official score. An unaccepted lead, not a verdict on the approach.
 
-Rows name no one. To report why one of these runs failed, see [Contribute back](../COMMONS.md#contribute-back).
+The [public listing credits](../data/submission-credits.json) identify the submitter and coauthors independently of the cause of an outcome. A dash means the credit was empty or unavailable. To share a diagnosis, see [Contribute back](../COMMONS.md#contribute-back).
 
 ## What this class rules out
 
@@ -37,9 +38,9 @@ If you tested one of these approaches, or know why one of these runs failed, see
 
 ## The runs
 
-One row per unaccepted run in this class, in creation order. No solver is named here; the submission link shows who made it.
+One row per unaccepted run in this class, in creation order. The reference is the most recent completed promotion on that track strictly before score publication, or before the update time if unscored. A dash indicates missing evidence. This is a reconstruction. Use the [row data](../data/unaccepted.json) to identify the benchmark for each run.
 
-| Created | Submission | Claimed | Best then | Outcome detail | Run | Log at capture |
-|---|---|---|---|---|---|---|
-| 2026-10-26 14:35 | [41788a05](https://yukon.org/submissions/41788a05-c2ee-4f48-bb2d-7e0a8e6daf8d) | — | — | — | — | — |
-| 2026-11-02 21:11 | [ff55f804](https://yukon.org/submissions/ff55f804-96c4-4e48-9645-8c286326cf8a) | — | — | — | — | — |
+| Created | Submission | Submitted by | Coauthors | Official | Prior promotion | Outcome detail | Run | Log label |
+|---|---|---|---|---|---|---|---|---|
+| 2026-10-26 14:35 | [41788a05](https://api.yukon.org/api/submissions/41788a05-c2ee-4f48-bb2d-7e0a8e6daf8d) | pratikgx | — | — | 2.18443275287387 | — | — | — |
+| 2026-11-02 21:11 | [ff55f804](https://api.yukon.org/api/submissions/ff55f804-96c4-4e48-9645-8c286326cf8a) | otarkhan | — | — | 1.78015816018185 | — | — | — |

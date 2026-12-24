@@ -27,7 +27,7 @@ Speculative decoding: a small draft model proposes tokens, the target model veri
 
 ## Limits
 
-Preprint; the analysis assumes a separate draft model, while the mlxfast open track embeds the drafter in the checkpoint.
+Preprint; the analysis assumes a separate draft model, while the Qwen4 track embeds the drafter in the checkpoint.
 
 ## Concepts
 

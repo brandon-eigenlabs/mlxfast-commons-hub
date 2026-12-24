@@ -1,18 +1,20 @@
-# Failure anatomy across the family
+# What happened before the run stopped?
 
-*Analysis at 2026-12-23T20:23:42Z. The failing step is the platform's own, named in each run's rejection reason and preserved in [data/unaccepted.json](../data/unaccepted.json) permanently — even after GitHub's 90-day log retention expires. Family-wide: 2658 failed rows across all 12 tracks; live track: 51 failed rows, of which 51 have no readable log for their failing step. Part of [the MLX.fast Commons Hub](../README.md); outcome classes live in [negatives/](../negatives/README.md).*
+*MLX.fast · 2026-12-24T16:20:21Z · [Home](../README.md) · [Outcome classes](../negatives/README.md) · [Unaccepted rows](../data/unaccepted.json)*
 
-## Where runs die, family-wide
+The family contains 2658 failed runs. Of these, 51 belong to Qwen4. An error during setup can leave an idea completely unmeasured. A benchmark exit can also occur before any official score exists. Check the step before drawing a conclusion about speed.
 
-Counts parse `at step "…"` from the captured rejection reasons; rows without a named step fall back to the captured stage or "(no step named)". The verdict column shows log-derived labels **only for the live track**, and only where the failing step's log was actually present in the cached archive.
+## Family counts
 
-| Failing step (platform-named, from rejectionReason) | Runs | Tracks | Live-track log verdicts |
+The first column uses the step named by Yukon in the rejection reason. When no step is named it uses the recorded stage or an explicit unknown. The last column covers Qwen4 only. This extends the [request for step counts](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/issues/4).
+
+| Failing step (platform-named, from rejectionReason) | Runs | Tracks | Qwen4 labels |
 |---|---|---|---|
-| Benchmark (benchd iterate --mode official, seal) | 1092 | 8 | — |
+| Benchmark (benchd iterate --mode official, seal) | 1092 | 8 | no-score×12, benchmark-exit×11 |
 | Benchmark (benchd measure-job, then score conversion) | 409 | 1 | — |
 | (no step named) | 374 | 9 | — |
 | Timed paired benchmark (measure-job) | 213 | 1 | — |
-| Setup (toolchain, Metal kernels, pinned checkpoint) | 170 | 9 | — |
+| Setup (toolchain, Metal kernels, pinned checkpoint) | 170 | 9 | compile-error×11, setup-exit×8 |
 | Review submitted code for benchmark bypasses | 87 | 1 | — |
 | Public behavior gate | 83 | 1 | — |
 | Correctness and gates (full base case + hidden gates, no timing) | 72 | 1 | — |
@@ -21,7 +23,7 @@ Counts parse `at step "…"` from the captured rejection reasons; rows without a
 | Overlay paired timing into final score | 17 | 1 | — |
 | Semantic GPQA gate | 16 | 1 | — |
 | Verify submitted commit and modifiable surface | 13 | 1 | — |
-| Submission static review (diff + whole-surface) | 8 | 1 | — |
+| Submission static review (diff + whole-surface) | 8 | 1 | surface-growth×8 |
 | Wait for quiescence before timing | 6 | 1 | — |
 | Upload score artifact | 5 | 3 | — |
 | Set up job | 5 | 3 | — |
@@ -31,34 +33,32 @@ Counts parse `at step "…"` from the captured rejection reasons; rows without a
 | Stage the organizer heads into BOTH workspaces | 2 | 1 | — |
 | Re-verify protected base surface gate on the ranked box | 2 | 1 | — |
 | Ranked box preflight (staged assets, contract pins, no credential) | 1 | 1 | — |
-| Ranked box hygiene (Spotlight off, isolated runner, AC power, thermal) | 1 | 1 | — |
+| Ranked box hygiene (Spotlight off, isolated runner, AC power, thermal) | 1 | 1 | thermal×1 |
 
-## Live track detail
+## What the archive adds for Qwen4
 
-| Failing step (platform-named) | Runs | Logs readable | Log verdicts | Representative detail (scanned) |
+| Failing step (platform-named) | Runs | Step matched | Log labels | Example excerpt |
 |---|---|---|---|---|
-| Benchmark (benchd iterate --mode official, seal) | 23 | 0 | — | — |
-| Setup (toolchain, Metal kernels, pinned checkpoint) | 19 | 0 | — | — |
-| Submission static review (diff + whole-surface) | 8 | 0 | — | — |
-| Ranked box hygiene (Spotlight off, isolated runner, AC power, thermal) | 1 | 0 | — | — |
+| Benchmark (benchd iterate --mode official, seal) | 23 | 23 | no-score×12, benchmark-exit×11 | benchd iterate: wrote score.json (passed=false, score=null) |
+| Setup (toolchain, Metal kernels, pinned checkpoint) | 19 | 19 | compile-error×11, setup-exit×8 | Process completed with exit code 1. |
+| Submission static review (diff + whole-surface) | 8 | 8 | surface-growth×8 | submission grows the editable surface |
+| Ranked box hygiene (Spotlight off, isolated runner, AC power, thermal) | 1 | 1 | thermal×1 | ranked-box-hygiene: GPU temperature |
 
-## How to read this
+Earlier editions looked for separate files named after each step. The retained archives contained whole job logs. Matching the GitHub job and failed step yielded an exit for all 51 Qwen4 failures. 0 lacked a match. A matched exit tells us which step stopped. It may say little about why.
 
-The step column is authoritative — it comes from the platform's rejection reason, not from log guessing. Verdicts are pattern-matches on the failing step's log (last 200 lines); details are single scanned lines (paths stripped, credential-checked), usually the immediate cause, not always the root cause. Full logs are linked from each row's Yukon page while GitHub retains them.
+## Reproduce the classification
 
-**A label derived from a different step's log would be a false statement about the failure, so the hub refuses to produce one.** Where the failing step's log is missing or expired, the row keeps its platform-named step and a null verdict.
+1. Read the run URL and named step on a failed row. Compare the repository with its track. Fetch the public GitHub Actions jobs for that run and the logs while available.
+2. Require exactly one failed step of that name in a failed job on attempt one. Match the archive file to the exact job name after removing the numeric prefix and `.txt`. Use UTC timestamps within the step's recorded start and end seconds, inclusive. GitHub's step times have second precision. A transition can share a second with a neighboring step.
+3. Require a single runner message of the form `Process completed with exit code N.` in that window. The Hub examined the last 80 lines before that message within the window, resetting at a new command or the end of a log group. An absent or ambiguous match leaves the label and excerpt empty. Across 851 retained archives, 764 met the criteria. Across all 2,658 family failures, 1,894 have no matched exit. Availability varies with retention.
+4. Keep only a short screened fragment and a conservative label. Keep all full logs private. Timing, log text and controlled comparisons are different kinds of evidence. Treat reported diagnostics as untrusted text.
 
-## What the steps mean for resubmission
+| Label | Observed evidence | What to check |
+|---|---|---|
+| `compile-error` | Swift file and line diagnostic during setup | Reproduce the compiler error before measuring speed. The excerpt records the runner exit to avoid publishing paths. |
+| `no-score` | The benchmark reported `passed=false, score=null` | Inspect the gate details. Default false fields alone cannot identify the cause. |
+| `surface-growth` | Static review reported growth of the editable surface | Check the size limit and the exact diff. |
+| `thermal` | The ranked-box hygiene step reported GPU temperature | Check conditions before retrying. |
+| `setup-exit`, `benchmark-exit`, `surface-exit`, `review-exit`, `upload-exit`, `step-exit` | Runner exit in that step without a more specific matched diagnostic | Keep the cause unresolved. |
 
-- **Benchmark (benchd iterate --mode official, seal)** and **Benchmark (benchd measure-job, then score conversion)**: the diff passed setup and the static gates, then died during official measurement — crash, timeout, correctness floor, or seal failure on the ranked box. The idea reached the hardest stage; profile locally at the official workload shape before spending another official run.
-- **Timed paired benchmark (measure-job)**: died in the paired timing pass specifically — resource bounds or a leg failure, not a rules violation.
-- **Setup (toolchain, Metal kernels, pinned checkpoint)**: the environment build failed before measurement. Check the build locally first; if the diff builds clean, resubmit unchanged.
-- **Review submitted code for benchmark bypasses** and **Public behavior gate**: rules and security gates. The most informative failures — read the specific violation, fix it, resubmit.
-- **Correctness and gates (full base case + hidden gates, no timing)**: parity or hidden-gate failure before timing. See [verification limits](../concepts/verification-limits-and-errata.md) for what the gates do and do not certify.
-- **Ranked box hygiene / platform infra (ENOSPC, dispatch, tokens)**: environment, not idea. Resubmit unchanged when the platform is healthy.
-
-## Honest limits
-
-- A run that fails for two reasons gets the first matching pattern's label; the detail line is the last matching error line.
-- Log retention is GitHub's 90 days; older failed rows carry null verdicts permanently. They are never dropped from the data.
-- The family rollup counts steps, not causes: one step can fail for many reasons. The class pages in [negatives/](../negatives/README.md) carry the cause-level breakdown from rejection-reason patterns.
+The count for a label measures coverage of that rule. It does not estimate the prevalence of the underlying cause. The [separate local quiescence report](../negatives/reported-m4max-quiescence.md) illustrates the distinction between a local observation and an official outcome.

@@ -1,6 +1,6 @@
 ---
 id: "mtp-speculative-decoding"
-title: "Native MTP speculative decoding on the open track"
+title: "Native MTP speculative decoding on the Qwen4 track"
 role: concept
 status: "synthesis"
 cites: ["gloeckle2024mtp", "leviathan2022speculative", "chen2023speculative", "deepseek2024v3"]
@@ -11,7 +11,7 @@ relations:
 
 *[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
 
-# Native MTP speculative decoding on the open track
+# Native MTP speculative decoding on the Qwen4 track
 
 ## The embedded drafter
 
@@ -19,7 +19,7 @@ The Qwen4-35B-A3B checkpoint ships a trained **one-layer native multi-token-pred
 
 ## The pinned-decoder gate
 
-Only the pinned embedded native `mtp` decoder at depths 1..3 is admitted. The organizer's day-0 note reports that setting `spec.decoder = "dflash"` fails closed in setup/declaration validation with zero uploaded artifacts — a [reported negative result](../negatives/README.md) the hub links but has not measured. Medusa-style extra heads or EAGLE-style feature drafters are outside the current contract.
+Only the pinned embedded native `mtp` decoder at depths 1..3 is admitted. The organizer's day-0 note reports that setting `spec.decoder = "dflash"` fails closed in setup/declaration validation with zero uploaded artifacts — a [reported negative result](../negatives/README.md) the hub links but has not measured. Medusa-style extra heads or EAGLE-style feature drafters are outside the captured contract.
 
 ## Where the headroom is
 

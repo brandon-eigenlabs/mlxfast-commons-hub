@@ -15,7 +15,7 @@ relations:
 
 ## The gates
 
-The open track requires 100% exact greedy token match on the timed decode window against the serial control (3 x (1 + 128) = 387 tokens), plus a 64-step hidden teacher-forced conformance pass that retains a 10% mismatch fraction. "Exact output or no score" is the timed-window bar, not a whole-input guarantee: Era 1 tracks allowed similar-output re-quantization, promoted fast paths have later patched their own rounding bounds, and T>0 / batched / long-context regimes are untested. Read [verification limits and errata](verification-limits-and-errata.md) before treating a promoted score as production-quality parity. Some tracks add a semantic GPQA gate and a public behavior gate; every track runs a static review of the submitted diff for benchmark bypasses and a gate that the diff stays inside the protected base's editable surface.
+The Qwen4 track requires exact parity with the golden tape for the prefill token, decode seed token and all 128 timed decode tokens for each prompt. The 64-step hidden teacher-forced pass allows a maximum mismatch fraction of 10%. Organizer source review separately requires value-exact target verification. "Exact output or no score" is the timed-window bar, not a whole-input guarantee: Era 1 tracks allowed similar-output re-quantization, promoted fast paths have later patched their own rounding bounds, and T>0 / batched / long-context regimes are untested. Read [verification limits and errata](verification-limits-and-errata.md) before treating a promoted score as production-quality parity. Some tracks add a semantic GPQA gate and a public behavior gate; every track runs a static review of the submitted diff for benchmark bypasses and a gate that the diff stays inside the protected base's editable surface.
 
 ## Why exactness
 
@@ -23,4 +23,4 @@ Speculative decoding is only free if the accepted distribution is unchanged. Wit
 
 ## Reading the failure data
 
-In [the unaccepted rows](../data/unaccepted.json), failed runs whose logs were readable carry labels like `correctness-fail` and `gate-fail`. Those labels say the candidate broke a contract; they do not say the underlying idea is wrong. A `compile-error` or `setup-fail` label says even less about the approach. The class pages spell out what each outcome does and does not show.
+In [the unaccepted rows](../data/unaccepted.json), labels such as `setup-exit`, `compile-error` and `benchmark-exit` identify the failing step when the evidence is available. A `benchmark-exit` alone does not establish a token mismatch. A setup failure says nothing about whether the idea would work. The class pages spell out what each outcome does and does not show.

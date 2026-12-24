@@ -1,7 +1,7 @@
 {
   "schema": "yukon-commons-negatives/1",
   "challenge": "yukon/mlxfast",
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "licence": "CC0-1.0",
   "negatives": [
     {
@@ -290,7 +290,7 @@
     },
     {
       "id": "reported-dflash-decoder",
-      "title": "The dflash speculative decoder fails closed on the open qwen4 track (reported)",
+      "title": "The dflash speculative decoder fails closed on the Qwen4 track (reported)",
       "kind": "reported",
       "page": "negatives/reported-dflash-decoder.md",
       "status": "unaccepted-lead",
@@ -303,7 +303,7 @@
       "submissions": [
         "6656e5f6-e29e-4b35-9a0f-f82f54af86f0"
       ],
-      "url": "https://yukon.org/submissions/6656e5f6-e29e-4b35-9a0f-f82f54af86f0"
+      "url": "https://api.yukon.org/api/submissions/6656e5f6-e29e-4b35-9a0f-f82f54af86f0"
     },
     {
       "id": "reported-m4max-quiescence",

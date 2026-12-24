@@ -19,7 +19,7 @@ Source: <https://arxiv.org/abs/2401.15077>
 
 ## Why it is here
 
-EAGLE drafts at the feature level with an autoregressive head over hidden states. Context for drafting-acceptance trade-offs; not admitted by the open track's pinned-decoder gate.
+EAGLE drafts at the feature level with an autoregressive head over hidden states. Context for drafting-acceptance trade-offs; not admitted by the Qwen4 track's pinned-decoder gate.
 
 ## Locator
 
@@ -27,7 +27,7 @@ EAGLE drafts at the feature level with an autoregressive head over hidden states
 
 ## Limits
 
-Preprint; not admitted by the open track's pinned-decoder gate.
+Preprint; not admitted by the Qwen4 track's pinned-decoder gate.
 
 ## Concepts
 

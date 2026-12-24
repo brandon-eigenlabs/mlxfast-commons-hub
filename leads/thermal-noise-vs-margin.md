@@ -18,15 +18,15 @@ relations:
 
 ## Hypothesis
 
-The day-0 note reports paired-run CV around 0.22%, while the open track's promotion margin is 50 bips (0.5%). A true +0.3% improvement can therefore be rejected on an unlucky leg. The fraction of below-margin rejections that are noise rather than real regressions is estimable from published paired legs where scores exist.
+The 167 Qwen4 below-margin rejections include small positive gains. Some might change sign on repeat measurement, but three different prompts on one run cannot quantify this.
 
 ## Test protocol
 
-Hub-side arithmetic only: collect every row in the family that publishes both an official score and paired legs, compute per-leg dispersion, and compare the implied noise distribution with each track's margin. Publish the analysis as a concept update with the row set named.
+Identify repeated runs with the same submitted tree, evaluator, device, prompt set and control. Estimate within-prompt dispersion across those repetitions only. Report the cohort, selection limits and uncertainty.
 
 ## Proof / resource obligation
 
-No new runs are required or claimed; the obligation is to state the sample size and the boundary — most rejected rows publish no score, so the estimate covers only the scored subset.
+A score was published on 681 of 682 rejected Qwen4 runs. Neither publication nor proximity to the threshold supplies independent repetitions. If an identical-work cohort cannot be verified, leave measurement noise unresolved.
 
 ## Stop criteria
 

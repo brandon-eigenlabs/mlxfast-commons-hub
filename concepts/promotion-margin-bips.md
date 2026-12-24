@@ -13,14 +13,16 @@ relations:
 
 # Promotion margins and the two statuses
 
-## Two different questions
+## Two facts per run
 
-Yukon records **status** (did the platform accept the run: `accepted`, `rejected`, `failed`, `cancelled`, `validating`, `review`) and **promotion_status** (what happened to the accepted score: `promoted`, `superseded`, `failed`) separately. An accepted run can fail promotion; a promoted run can later be superseded without its status changing. The hub never folds one into the other.
+Keep Yukon's status (accepted, rejected, failed, cancelled or pending) separate from its promotion status. In Qwen4 134 of 140 accepted rows were promoted. The other six have `promotion_status` set to `superseded`.
 
-## The margin
+## How to measure a margin
 
-Promotion is automatic: a candidate must beat the current best by at least `minScoreImprovementBips` basis points (1 bip = 0.01%). Margins in the family at capture: 50 bips on the open qwen4 track and inkling2-mini, 75 on muse-glimmer-30b and nemotron35-30b-a3b, 10 on bonsai2-9b and qwen38-125b-a6b-mlx-v1, 200 on some era variants, and unset on bonsai2-27b, gemma4-26b-a4b and the original challenge. The rejection reason `score improved but fell short of the required N bips improvement` marks runs that genuinely improved but missed the bar — the `below-margin` class in [the negative results](../negatives/README.md) is a list of promising directions, not dead ends.
+For these higher-is-better tracks, one basis point is 0.01% of the reference score. With a positive reference, the gain is 10,000 × (score − reference) / reference. Qwen4, qwen38-27b-tf and inkling2-mini specified 50 bips, muse-glimmer-30b and nemotron35-30b-a3b specified 75, and bonsai2-9b and qwen38-125b-a6b-mlx-v1 specified 10. The other tracks have no value set in this snapshot.
 
-## Consequences for strategy
+Use the [worked example](../overview/06-submission-analysis.md) for a promoted run and a rejection. Only compare scores on the same track. The Hub reconstructs the reference from completed promotions strictly before the score publication. An unobserved internal decision time remains unknown. The official outcome always takes precedence.
 
-With a 50 bips margin and paired-measurement noise, a candidate must beat the incumbent by a real half-percent, not by a hair. Claimed scores are disabled on every family track (`claimedScoreEnabled: false`): only the platform's official measurement counts, and it happens when Yukon judges the run, not when the solver submits. Research discussions are also disabled family-wide; the public note attached to a submission is the only solver-authored text the platform carries.
+## What to check next
+
+Use [the full below-margin cohort](../data/qwen4-replay.json) when examining close calls. The data support arithmetic comparisons. Distinguishing variance from a real improvement calls for repeated trials at a fixed revision and fixed workload.

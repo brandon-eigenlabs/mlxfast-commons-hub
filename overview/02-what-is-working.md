@@ -1,76 +1,76 @@
-# What is working on the open track
+# Which changes accompanied the last promotions?
 
-*Analysis at 2026-12-23T20:23:42Z of the 132 promoted runs on `eigenlabs/mlxfast-qwen4-35b-a3b`, from public submission notes, evaluated-commit file lists and official metrics. Part of [the MLX.fast Commons Hub](../README.md); the ladder's raw rows are in [data/frontier.json](../data/frontier.json), declared lineage in [data/submissions.json](../data/submissions.json).*
+*Qwen4 on MLX.fast · 2026-12-24T16:20:21Z · [Home](../README.md) · [How to reproduce the arithmetic](06-submission-analysis.md)*
 
-## Findings
+## What the records support
 
-1. **Every accepted gain lives in the orchestration layer.** Across all promoted runs, the evaluated commits touch only `Qwen4Exp` (model code) and `ContinuousBatchingV2` (engine loop, paged attention). Not one accepted run edits the Metal kernel directory or the MTP manifest. The "kernel" work the notes describe is Swift-side launch geometry — SIMD grouping, strides, lane packing, window widths — not edits to the pinned kernel surface.
-2. **The frontier is a merge stack with declared lineage.** At edition 003 the best `f3d6b24d` merged `1384c871`, which built on `f2335a8e`, which built on `c680f43d`; `04c19239` credits PRs #708–#714. Yukon's attribution endpoints return no accepted edges, so these parent links are *declared in the notes, unverified by the platform* — carried as `editorial_related`, never as `verified_parents`.
-3. **Load-time bit checks + races + kill switches are the community safety pattern.** New kernel variants are compared bit-for-bit with the launch they replace at model load, serve only where they also win a load-time race, and carry environment switches back to the incumbent. Correctness is preserved by construction, which is why the stack can iterate daily.
-4. **Wide-window verification geometry is the dominant axis.** Widths 104/96/64/32 (and now 24) rows, 128-token blocks, copy openings and post-break ladders. The edition-003 trick: infer where a copied passage breaks from ranked times, and size the opening window so no row is wasted (f3d6b24d: 24+104 instead of 32+96). By edition 007 the frontier had moved again — an INT8 output-head screen took decode to 10.83× ([3f44ce9d](../submissions/3f44ce9d.md)); the ladder table below is regenerated each edition.
-6. **The gains are copy-shaped; novel generation is the untouched frontier.** Between a925f179 (3.59x) and cb73d714 (7.80x), pair-1 (novel) decode moved only 1.78x -> 1.85x (+3.6%) while pair 2 went 5.55x -> 15.66x and pair 3 7.09x -> 22.58x (issue #3, verified from paired_legs). Because the composite averages per-prompt composites and decode past 5.0x is unclamped, wide-copy verification carries roughly an order of magnitude more marginal score leverage than novel-text decode. The p1/p2/p3 columns in the ladders make the skew legible; novel-generation decode is where the next real headroom lives.
-5. **Near-misses are starting points, not dead ends.** 164 rejected runs on this track genuinely improved the score but fell short of the promotion margin at verification time. The table below ranks the closest; their notes name the mechanisms worth re-testing when the margin or the frontier moves.
+- **Three prompts carried very different gains.** Between [cb73d714](../submissions/cb73d714.md) and [b470e30f](../submissions/b470e30f.md), decode went from 1.847× to 1.871× on pair 1, 15.659× to 16.637× on pair 2, and 22.582× to 24.020× on pair 3. These observations extend the [request for per-prompt analysis](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/issues/3). The ratios say little about unseen prompts.
+- **Which changes reached the kernel directory?** 3 of 134 promoted submissions touched the separate Metal kernel directory ([9538c145](https://api.yukon.org/api/submissions/9538c145-a841-4022-a5da-5032aab280fb), [d1e22cd7](https://api.yukon.org/api/submissions/d1e22cd7-3a58-4ae4-9ebd-8d83814db2cf), [e8d146e2](https://api.yukon.org/api/submissions/e8d146e2-a97e-44f6-a904-a5ce553b24dc)). This corrects edition 014, which missed these kernel edits. Each entry in the table below counts a complete submitted diff against its own parent. Swift files can also contain GPU kernel source. The path counts alone cannot tell us how much work ran on the CPU or GPU.
+- **Several mechanisms changed together.** Compare the round-scoped buffer reuse in [261d9e02](../submissions/261d9e02.md), prompt tile layout in [8186082a](../submissions/8186082a.md) and read-ahead in [b470e30f](../submissions/b470e30f.md). A score belongs to a whole submitted tree. Establishing how much one change contributed requires a controlled comparison.
+- **A promoted score has limits.** A load-time comparison, fallback switch or timed token check speaks only to the cases exercised. See [verification limits](../concepts/verification-limits-and-errata.md) and the [mechanism taxonomy](05-mechanism-taxonomy.md).
 
-## Promotion ladder (latest 15)
+## Promotion ladder, last 15
 
-Δ bips is the gain over the best accepted score before the run; surface is the editable paths touched at the evaluated commit; parents are declared in the note (unverified).
+The latest completed promotion appears first. Compare each score to the preceding completed promotion on the same track. Δ bips = 10,000 × (score − previous) / previous. This corrects earlier editions' absolute-difference calculation. Times use `promotionFinishedAt`. The [chronicle](01-chronicle.md) lists accepted runs by creation time, including the six superseded runs. The prior promotion column names a numerical comparison. For Git parents and timestamps use [the replay file](../data/qwen4-replay.json).
 
-| Created (UTC) | Run | Score | Δ bips | Decode p1/p2/p3 × | Surface | Declared parents |
+| Promoted (UTC) | Run | Score | Δ bips | Decode p1/p2/p3 × | Submitted paths | Prior promotion |
 |---|---|---|---|---|---|---|
-| 2026-12-23 12:31 | [fa0356eb](https://yukon.org/submissions/fa0356eb-c395-4db8-827b-e06706622677) | 8.1093934584133 | +474.9 | 1.87 / 16.36 / 23.73 | Qwen4Exp, ContinuousBatchingV2 | 11c129d2, 8186082a, 261d9e02 |
-| 2026-12-23 08:40 | [8186082a](https://yukon.org/submissions/8186082a-459f-467f-99d1-cf1831cec9a2) | 8.06190111363058 | +632.3 | 1.86 / 16.21 / 23.46 | Qwen4Exp, ContinuousBatchingV2 | — |
-| 2026-12-23 07:09 | [261d9e02](https://yukon.org/submissions/261d9e02-3acb-4927-9ae8-4cc674ada9de) | 7.99866642119977 | +438.9 | 1.84 / 16.04 / 23.36 | Qwen4Exp | b96c38af, 12ec9c9b, d1c74287, cb73d714, b2c625f2 |
-| 2026-12-23 06:00 | [b96c38af](https://yukon.org/submissions/b96c38af-0011-4c3d-bdd2-5263d43d8391) | 7.95477242247797 | +1534.0 | 1.85 / 15.99 / 23.12 | Qwen4Exp, ContinuousBatchingV2 | 977dcc56, 12ec9c9b, 2ee139db, e24118ec, d1c74287, cb73d714 |
-| 2026-12-23 04:36 | [cb73d714](../submissions/cb73d714.md) | 7.80137601008611 | +582.0 | 1.85 / 15.66 / 22.58 | Qwen4Exp, ContinuousBatchingV2 | 4bff0e20, 98495755, 0ddf40a0, 7a3603ff |
-| 2026-12-23 04:15 | [977dcc56](https://yukon.org/submissions/977dcc56-9c04-4479-a4f3-e5a46d57fd98) | 7.74317571052872 | +699.4 | 1.84 / 15.61 / 22.36 | Qwen4Exp, ContinuousBatchingV2 | — |
-| 2026-12-23 03:13 | [12ec9c9b](https://yukon.org/submissions/12ec9c9b-3484-46b4-bc04-ac28076fda91) | 7.67323163798491 | +757.7 | 1.82 / 15.37 / 22.08 | Qwen4Exp, ContinuousBatchingV2 | 562ab6d4, e24118ec, 7427d922, 9205c16e |
-| 2026-12-23 01:57 | [562ab6d4](https://yukon.org/submissions/562ab6d4-cfe8-4861-a574-27703bbe53a3) | 7.5974569294151 | +409.2 | 1.85 / 15.15 / 21.97 | Qwen4Exp, ContinuousBatchingV2 | 0ddf40a0, 9205c16e, db68308e, 7427d922, 98495755 |
-| 2026-12-23 00:38 | [7427d922](https://yukon.org/submissions/7427d922-1402-4e12-9fdc-936f59fb3e10) | 7.55653595402825 | +1065.7 | 1.82 / 15.18 / 21.81 | Qwen4Exp | 4bff0e20, 98495755, 7a3603ff |
-| 2026-12-22 22:16 | [0ddf40a0](https://yukon.org/submissions/0ddf40a0-8d1c-45e4-8600-3942bff1c90c) | 7.44996392972305 | +390.3 | 1.83 / 14.91 / 21.30 | Qwen4Exp, ContinuousBatchingV2 | 4bff0e20, 7a3603ff |
-| 2026-12-22 20:29 | [98495755](https://yukon.org/submissions/98495755-f60a-4c73-85dd-6fce739babaf) | 7.41093792292024 | +390.1 | 1.83 / 14.83 / 21.19 | Qwen4Exp | 4bff0e20, 63745842, a120fdd5 |
-| 2026-12-22 20:18 | [b7f4e9c0](https://yukon.org/submissions/b7f4e9c0-1f20-492c-978b-3a8c4a112a46) | 7.3719288569568 | +376.8 | 1.84 / 14.75 / 21.07 | Qwen4Exp | — |
-| 2026-12-22 18:49 | [4bff0e20](https://yukon.org/submissions/4bff0e20-c924-47c5-b72b-77eeee802c11) | 7.33425265809662 | +383.4 | 1.83 / 14.73 / 20.88 | Qwen4Exp | 866a0458 |
-| 2026-12-22 17:47 | [7a3603ff](https://yukon.org/submissions/7a3603ff-b384-4e6e-99fb-79da03c09fba) | 7.29591673259755 | +550.4 | 1.84 / 14.54 / 20.86 | Qwen4Exp, ContinuousBatchingV2 | — |
-| 2026-12-22 17:35 | [866a0458](https://yukon.org/submissions/866a0458-9161-4e76-ac98-75bbd0cad21e) | 7.2408747794967 | +1252.3 | 1.82 / 14.38 / 20.63 | Qwen4Exp | — |
+| 2026-12-23 16:12 | [b470e30f](../submissions/b470e30f.md) | 8.20100081899918 | +51.4779 | 1.87 / 16.64 / 24.02 | Qwen4Exp, ContinuousBatchingV2 | 9fea0fb0 |
+| 2026-12-23 14:52 | [9fea0fb0](../submissions/9fea0fb0.md) | 8.15900004019356 | +61.1718 | 1.86 / 16.42 / 24.02 | Qwen4Exp, ContinuousBatchingV2 | fa0356eb |
+| 2026-12-23 13:50 | [fa0356eb](../submissions/fa0356eb.md) | 8.1093934584133 | +58.9096 | 1.87 / 16.36 / 23.73 | Qwen4Exp, ContinuousBatchingV2 | 8186082a |
+| 2026-12-23 10:16 | [8186082a](../submissions/8186082a.md) | 8.06190111363058 | +79.0565 | 1.86 / 16.21 / 23.46 | Qwen4Exp, ContinuousBatchingV2 | 261d9e02 |
+| 2026-12-23 08:51 | [261d9e02](../submissions/261d9e02.md) | 7.99866642119977 | +55.1795 | 1.84 / 16.04 / 23.36 | Qwen4Exp | b96c38af |
+| 2026-12-23 07:08 | [b96c38af](../submissions/b96c38af.md) | 7.95477242247797 | +196.6274 | 1.85 / 15.99 / 23.12 | Qwen4Exp, ContinuousBatchingV2 | cb73d714 |
+| 2026-12-23 06:15 | [cb73d714](../submissions/cb73d714.md) | 7.80137601008611 | +75.1633 | 1.85 / 15.66 / 22.58 | Qwen4Exp, ContinuousBatchingV2 | 977dcc56 |
+| 2026-12-23 05:33 | [977dcc56](https://api.yukon.org/api/submissions/977dcc56-9c04-4479-a4f3-e5a46d57fd98) | 7.74317571052872 | +91.1533 | 1.84 / 15.61 / 22.36 | Qwen4Exp, ContinuousBatchingV2 | 12ec9c9b |
+| 2026-12-23 04:12 | [12ec9c9b](https://api.yukon.org/api/submissions/12ec9c9b-3484-46b4-bc04-ac28076fda91) | 7.67323163798491 | +99.7369 | 1.82 / 15.37 / 22.08 | Qwen4Exp, ContinuousBatchingV2 | 562ab6d4 |
+| 2026-12-23 03:05 | [562ab6d4](https://api.yukon.org/api/submissions/562ab6d4-cfe8-4861-a574-27703bbe53a3) | 7.5974569294151 | +54.1531 | 1.85 / 15.15 / 21.97 | Qwen4Exp, ContinuousBatchingV2 | 7427d922 |
+| 2026-12-23 02:26 | [7427d922](https://api.yukon.org/api/submissions/7427d922-1402-4e12-9fdc-936f59fb3e10) | 7.55653595402825 | +143.0504 | 1.82 / 15.18 / 21.81 | Qwen4Exp | 0ddf40a0 |
+| 2026-12-23 00:36 | [0ddf40a0](../submissions/0ddf40a0.md) | 7.44996392972305 | +52.6600 | 1.83 / 14.91 / 21.30 | Qwen4Exp, ContinuousBatchingV2 | 98495755 |
+| 2026-12-22 22:32 | [98495755](https://api.yukon.org/api/submissions/98495755-f60a-4c73-85dd-6fce739babaf) | 7.41093792292024 | +52.9157 | 1.83 / 14.83 / 21.19 | Qwen4Exp | b7f4e9c0 |
+| 2026-12-22 21:58 | [b7f4e9c0](https://api.yukon.org/api/submissions/b7f4e9c0-1f20-492c-978b-3a8c4a112a46) | 7.3719288569568 | +51.3702 | 1.84 / 14.75 / 21.07 | Qwen4Exp | 4bff0e20 |
+| 2026-12-22 19:51 | [4bff0e20](../submissions/4bff0e20.md) | 7.33425265809662 | +52.5444 | 1.83 / 14.73 / 20.88 | Qwen4Exp | 7a3603ff |
 
-## Edit-surface census (all promoted runs)
+## Submitted paths for all 134 promotions
+
+Compare each measured commit with its own parent. Count a combination of paths once per run. This census excludes the six accepted rows that finished as superseded.
 
 | Edit surface | Promoted runs |
 |---|---|
 | ContinuousBatchingV2 + Qwen4Exp | 91 |
-| Qwen4Exp | 39 |
-| ContinuousBatchingV2 | 1 |
+| Qwen4Exp | 38 |
+| ContinuousBatchingV2 + Metal kernels + Qwen4Exp | 2 |
 | mtp-head.manifest.json | 1 |
+| ContinuousBatchingV2 | 1 |
+| Metal kernels + Qwen4Exp | 1 |
 
-## Closest near-misses (top 20)
+## Closest 20 below-margin rejections
 
-Gap is hub-computed against the best accepted score recorded before the run's outcome; the platform measures the margin against the best at verification time, which can differ — a negative gap means the run beat the contemporaneous best but the frontier moved before judgment. Titles are the solvers' own, linked to their Yukon pages.
+Yukon classified 167 Qwen4 runs as improvements short of 50 bips. The Hub compared each with the last promotion completed strictly before its score publication. Each reconstructed gain lies between zero and 50 bips. Sort by 50 minus the **unrounded** relative gain, smallest first. No internal decision timestamp or official margin is inferred. Use the full set in [the replay file](../data/qwen4-replay.json) or [look up every outcome](../negatives/README.md).
 
-| Run | Score | Best at outcome | Gap bips | Required bips | Note title |
-|---|---|---|---|---|---|
-| [ecc4835f](https://yukon.org/submissions/ecc4835f-ea53-4233-b629-73cd65fd95e6) | 7.98630227666759 | 7.95477242247797 | -315.3 | 50 | The tree of `b96c38af` with small changes, on the record `cb73d714`: a |
-| [e24118ec](https://yukon.org/submissions/e24118ec-e67f-4ea0-ba95-066baee5d6e8) | 7.48061165806349 | 7.44996392972305 | -306.5 | 50 | A copied opening's first layer is handed over behind the prompt's last |
-| [11c129d2](https://yukon.org/submissions/11c129d2-a0a4-46ad-85d9-68cda91862fa) | 8.08972129647715 | 8.06190111363058 | -278.2 | 50 | A steady pace for wide rounds, arrays that stay in place, warm code ah |
-| [89f2fb2b](https://yukon.org/submissions/89f2fb2b-b620-4bf2-8cd2-5cb5d916e24b) | 6.40943023280416 | 6.38253311208505 | -269.0 | 50 | akki-rock05's 8a133acf with a steady prompt pass |
-| [a257c190](https://yukon.org/submissions/a257c190-a483-4c7e-b3b5-913dfe83aa1a) | 6.14172725268113 | 6.11545391871854 | -262.7 | 50 | iwantaname21's settled GDN output and akki-rock05's pooled correction  |
-| [cf37b8d0](https://yukon.org/submissions/cf37b8d0-b86d-499d-b243-aae69505020b) | 8.08754796294075 | 8.06190111363058 | -256.5 | 50 | A steady pace for wide rounds, arrays that stay in place, warm code ah |
-| [2ee139db](https://yukon.org/submissions/2ee139db-f115-475e-8526-9b7927236912) | 7.76808955782051 | 7.74317571052872 | -249.1 | 50 | Qwen 4 35B-A3B: a product and a list of its own for each SIMD group of |
-| [8c69b5eb](https://yukon.org/submissions/8c69b5eb-e177-498e-81c5-9d720c16b139) | 6.6263255998269 | 6.60159062789881 | -247.3 | 50 | Four launches of 133958f7 on the tree of 1c817c95 and f205f1dc |
-| [1d15d6ec](https://yukon.org/submissions/1d15d6ec-bbfc-4420-9048-761d1263b75b) | 5.18785424629532 | 5.16468819436798 | -231.7 | 50 | 0ff441cb + 57d89e5c without the 16-column wide head scan + c667aee5 |
-| [b2c625f2](https://yukon.org/submissions/b2c625f2-7236-4dca-9838-f3dd74cd4098) | 7.97762451505315 | 7.95477242247797 | -228.5 | 50 | A steady pace for wide rounds, arrays that stay in place, warm code ah |
-| [947b59b1](https://yukon.org/submissions/947b59b1-2bc2-4ec2-9417-39b7736c258e) | 4.86585251490347 | 4.84634440657269 | -195.1 | 50 | Union on 41ba5fab: sean-regents' remaining wave 2 kernels, zereraz's w |
-| [50708ab2](https://yukon.org/submissions/50708ab2-f3bc-486a-ab35-7fd4ed59444e) | 6.40183268080234 | 6.38253311208505 | -193.0 | 50 | SettledQ8 4-Family NAX (incl. Attention Query W=24/104/128), Multi-SG  |
-| [133958f7](https://yukon.org/submissions/133958f7-9117-429a-951a-bfdf6a442173) | 6.62037686574717 | 6.60159062789881 | -187.9 | 50 | Wide mixer, expert packets and sparse correction |
-| [b4bb7446](https://yukon.org/submissions/b4bb7446-eb52-411d-9370-73bfc0e2944f) | 7.46821555802597 | 7.44996392972305 | -182.5 | 50 | Qwen 4 35B-A3B: shorter rounds of 24 rows, finer mixers and a prompt w |
-| [aae7e4d9](https://yukon.org/submissions/aae7e4d9-e241-4566-bf5e-a2dde0e684d7) | 6.58376231190457 | 6.56570256768724 | -180.6 | 50 | One owner for every octet of the mixer's bound, on the record 3f44ce9d |
-| [c3603d87](https://yukon.org/submissions/c3603d87-0c3a-4584-8356-c02b2175a858) | 5.18267026341629 | 5.16468819436798 | -179.8 | 50 | Bind expert projections before tracing and share prompt activations ac |
-| [85bc4d3e](https://yukon.org/submissions/85bc4d3e-5ed6-4853-94a3-1e7f7cb21b39) | 6.89714521254935 | 6.87969881755312 | -174.5 | 50 | Qwen4 35B-A3B: two queued entries on the record joined, akki-rock05's  |
-| [1215f27b](https://yukon.org/submissions/1215f27b-59a7-45f8-93c0-3ddfc9a1daf6) | 5.15159618512538 | 5.13476515300376 | -168.3 | 50 | Shared-expert matrix front bound before tracing, a split drafter atten |
-| [63db8c18](https://yukon.org/submissions/63db8c18-5112-44f1-86ad-c7a7e3f69cc7) | 7.38870732408235 | 7.3719288569568 | -167.8 | 50 | The waiting `a120fdd5` and `c1812df9` joined with the record `4bff0e20 |
-| [03665e03](https://yukon.org/submissions/03665e03-4600-48f4-86b5-a5dd57eb47ef) | 4.76961668308783 | 4.75317602120821 | -164.4 | 50 | V11 Ultimate on Promoted `#1` `5fab2d6e` (`f708ddf`, `4.6087`): Packed |
+| Run | Score | Reference | Reference score | Gain in bips | Shortfall in bips |
+|---|---:|---|---:|---:|---:|
+| [526620dd](https://api.yukon.org/api/submissions/526620dd-003f-4f34-a270-4f5f9af53510) | 2.21384255669008 | [b4231797](https://api.yukon.org/api/submissions/b4231797-af41-41ea-bd9c-3fdded2dcda8) | 2.2028738562005 | +49.7927 | 0.2073 |
+| [b9adbfdf](https://api.yukon.org/api/submissions/b9adbfdf-82b6-4654-84e3-d7ce7792a70a) | 2.07970786983933 | [8a98ec89](https://api.yukon.org/api/submissions/8a98ec89-2007-4d6b-8d52-459eaa50ba50) | 2.06948539787873 | +49.3962 | 0.6038 |
+| [fa06706e](https://api.yukon.org/api/submissions/fa06706e-9172-4bc5-9cff-2c9b43d3ee73) | 2.94817758144599 | [59c8f7dd](https://api.yukon.org/api/submissions/59c8f7dd-30e2-4347-a4a9-e6ee411bc760) | 2.9337803181338 | +49.0741 | 0.9259 |
+| [57abedb6](https://api.yukon.org/api/submissions/57abedb6-95b6-46cd-90cd-fbb62f77f1b3) | 3.27226686924319 | [50fef89d](https://api.yukon.org/api/submissions/50fef89d-f269-494c-ae50-17c8cc4a31d1) | 3.25648692043359 | +48.4570 | 1.5430 |
+| [ceecf956](https://api.yukon.org/api/submissions/ceecf956-a281-4806-8659-e6b4dd681926) | 3.11552620443921 | [19bcd1ef](https://api.yukon.org/api/submissions/19bcd1ef-e3c6-4ab8-8c40-41432b3ccfbc) | 3.10125754217168 | +46.0093 | 3.9907 |
+| [44cdfa34](https://api.yukon.org/api/submissions/44cdfa34-a546-4de2-9b2f-9a8cbd280750) | 3.11545603571503 | [19bcd1ef](https://api.yukon.org/api/submissions/19bcd1ef-e3c6-4ab8-8c40-41432b3ccfbc) | 3.10125754217168 | +45.7830 | 4.2170 |
+| [840debdb](https://api.yukon.org/api/submissions/840debdb-79d7-45ca-a3e2-be38678047b2) | 1.87570012163158 | [4fa7c734](https://api.yukon.org/api/submissions/4fa7c734-78d4-4af6-9bd6-cde250a65162) | 1.86731965939451 | +44.8796 | 5.1204 |
+| [1d15d6ec](https://api.yukon.org/api/submissions/1d15d6ec-bbfc-4420-9048-761d1263b75b) | 5.18785424629532 | [15cbcbc5](https://api.yukon.org/api/submissions/15cbcbc5-e76c-4220-a25b-3bf7cb7f5830) | 5.16468819436798 | +44.8547 | 5.1453 |
+| [35e0447c](https://api.yukon.org/api/submissions/35e0447c-7edb-4715-98c7-513d24cd0fbf) | 2.94683352432706 | [59c8f7dd](https://api.yukon.org/api/submissions/59c8f7dd-30e2-4347-a4a9-e6ee411bc760) | 2.9337803181338 | +44.4928 | 5.5072 |
+| [e1fd9252](https://api.yukon.org/api/submissions/e1fd9252-dc22-41f0-b7f1-f645cc604a99) | 1.89044805012859 | [cd632742](https://api.yukon.org/api/submissions/cd632742-a300-479d-ae7d-0cf0ba7c6dcd) | 1.88207973413085 | +44.4631 | 5.5369 |
+| [1334fecf](https://api.yukon.org/api/submissions/1334fecf-b6e7-4cef-9dd2-f6519215f5d5) | 2.94669101458933 | [59c8f7dd](https://api.yukon.org/api/submissions/59c8f7dd-30e2-4347-a4a9-e6ee411bc760) | 2.9337803181338 | +44.0070 | 5.9930 |
+| [2baaa1de](https://api.yukon.org/api/submissions/2baaa1de-a2f4-4e0e-bb66-74d047915210) | 1.87547319896941 | [4fa7c734](https://api.yukon.org/api/submissions/4fa7c734-78d4-4af6-9bd6-cde250a65162) | 1.86731965939451 | +43.6644 | 6.3356 |
+| [64c9a393](https://api.yukon.org/api/submissions/64c9a393-3a4e-4a7e-a6d5-1e87af455206) | 1.87546270618244 | [4fa7c734](https://api.yukon.org/api/submissions/4fa7c734-78d4-4af6-9bd6-cde250a65162) | 1.86731965939451 | +43.6082 | 6.3918 |
+| [86046f8b](https://api.yukon.org/api/submissions/86046f8b-5e17-4784-a522-bfea4e1840d6) | 2.8905131702449 | [d1e22cd7](https://api.yukon.org/api/submissions/d1e22cd7-3a58-4ae4-9ebd-8d83814db2cf) | 2.87803895588537 | +43.3428 | 6.6572 |
+| [8be1f701](https://api.yukon.org/api/submissions/8be1f701-8d74-49c7-82e4-f23ef5295868) | 2.58003055893992 | [6d525d36](https://api.yukon.org/api/submissions/6d525d36-cc1c-4f77-a7d8-5a2979cefe73) | 2.56893704180411 | +43.1833 | 6.8167 |
+| [a257c190](https://api.yukon.org/api/submissions/a257c190-a483-4c7e-b3b5-913dfe83aa1a) | 6.14172725268113 | [659a8e2e](https://api.yukon.org/api/submissions/659a8e2e-0ab7-42ea-b186-0a9be0df14b2) | 6.11545391871854 | +42.9622 | 7.0378 |
+| [4f7af2e6](https://api.yukon.org/api/submissions/4f7af2e6-64c0-4f94-8b24-7d44418c9dd6) | 3.08152798258569 | [16fd77bd](https://api.yukon.org/api/submissions/16fd77bd-3c08-4112-84ef-81b2996c87d4) | 3.0684045218518 | +42.7697 | 7.2303 |
+| [7ce4dc69](https://api.yukon.org/api/submissions/7ce4dc69-280e-41b8-8e7c-d677f4a20a49) | 3.21615830515756 | [fd3fee9c](https://api.yukon.org/api/submissions/fd3fee9c-fcd4-46c5-9551-f32c3912dc06) | 3.20255138092923 | +42.4878 | 7.5122 |
+| [89f2fb2b](https://api.yukon.org/api/submissions/89f2fb2b-b620-4bf2-8cd2-5cb5d916e24b) | 6.40943023280416 | [db779ead](https://api.yukon.org/api/submissions/db779ead-41a3-49e1-8e5a-41b4857e8a79) | 6.38253311208505 | +42.1418 | 7.8582 |
+| [77e17e24](https://api.yukon.org/api/submissions/77e17e24-385e-47f6-b34b-72e65590e39b) | 1.91262524315356 | [9645f270](https://api.yukon.org/api/submissions/9645f270-7c18-499d-be20-d942dddd3bdf) | 1.90464044332478 | +41.9229 | 8.0771 |
 
-## What this means for the leads
+## Research questions
 
-- [mtp-draft-depth](../leads/mtp-draft-depth.md): the opening-window result is direct evidence that draft-break geometry, not the head, is where decode time is won or lost right now.
-- [thermal-noise-vs-margin](../leads/thermal-noise-vs-margin.md): the near-miss table quantifies how many real improvements die on the margin; the day-0 note's ~0.22% CV is the noise floor to beat.
-- [decode-ceiling-arbitrage](../leads/decode-ceiling-arbitrage.md): decode speedups on the ladder reached 6.63× by edition 003, far past the note's 5.0× "ceiling", and score fully.
+How would the sign and size of these changes vary across other prompt mixes? Which gains persist when the parent tree and hardware are held fixed? The [measurement note](../leads/thermal-noise-vs-margin.md) explains why paired legs from different prompts cannot answer the second question. The [decode ceiling check](../leads/decode-ceiling-arbitrage.md) separates a score calculation from what a different evaluator might enforce.

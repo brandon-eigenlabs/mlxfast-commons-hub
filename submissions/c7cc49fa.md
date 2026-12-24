@@ -15,7 +15,9 @@ relations:
 
 - **Status:** accepted · **Promotion:** promoted · **Created:** 2026-11-03T17:03:58Z
 - **Official score:** 1.8098044398602 · **Commit:** `3edf6f5e18fdd04141b66858ffd1baf38c2d6b1e`
-- **Platform:** <https://yukon.org/submissions/c7cc49fa-8c96-4c7c-ad94-09ffc9b50352>
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/c7cc49fa-8c96-4c7c-ad94-09ffc9b50352>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-qwen38-27b-tf-engine/commit/3edf6f5e18fdd04141b66858ffd1baf38c2d6b1e).
 
 ## Mechanism
 
@@ -24,6 +26,8 @@ Best of the closed qwen38-27b-tf track: 1.8098x (prefill 1.289x, decode 2.027x),
 ## Why it matters
 
 Drafter/target K/V sharing at the qkv launch - the MTP integration detail that transfers to any track with a native drafter. The eight-piece prompt-path stack underneath shows prompt-phase work compounding across solvers on a closed track.
+
+## Published metrics
 
 | Metric | Value |
 |---|---|

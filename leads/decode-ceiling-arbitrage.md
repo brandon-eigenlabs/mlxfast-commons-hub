@@ -17,7 +17,7 @@ relations:
 
 ## Hypothesis
 
-The organizer's day-0 note states a 5.0× decode ceiling, yet the edition-001 best (04c19239) published decode_speedup 6.37× and the hub reproduced its official score with the unclamped formula to machine precision. Either the ceiling bounds something other than the scored decode speedup (e.g. a promotion gate or an older-era gain), or it is not enforced on this track. If decode beyond 5× scores fully, deep decode acceleration is even more valuable than the note suggests.
+For every accepted Qwen4 run, uncapped pair-level arithmetic reproduces the official score, including cases beyond the day-zero note's stated 5× decode ceiling. The interpretation for other contracts remains open.
 
 ## Test protocol
 

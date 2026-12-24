@@ -19,7 +19,7 @@ Source: <https://arxiv.org/abs/2401.10774>
 
 ## Why it is here
 
-Medusa adds multiple decoding heads and tree attention for candidate verification. An alternative drafting architecture; the open mlxfast track admits only the pinned native MTP decoder, so Medusa-style heads are outside the current contract.
+Medusa adds multiple decoding heads and tree attention for candidate verification. An alternative drafting architecture; the Qwen4 track admits only the pinned native MTP decoder, so Medusa-style heads are outside the captured contract.
 
 ## Locator
 
@@ -27,7 +27,7 @@ Medusa adds multiple decoding heads and tree attention for candidate verificatio
 
 ## Limits
 
-Preprint; not admitted by the open track's pinned-decoder gate.
+Preprint; not admitted by the Qwen4 track's pinned-decoder gate.
 
 ## Concepts
 

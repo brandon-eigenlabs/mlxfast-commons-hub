@@ -2,7 +2,7 @@
 id: "mtp-draft-depth"
 title: "Tune the native MTP draft-verify orchestration"
 role: lead
-status: "active-lead"
+status: "proof-obligation"
 cites: ["gloeckle2024mtp", "leviathan2022speculative"]
 submissions: ["6656e5f6-e29e-4b35-9a0f-f82f54af86f0", "04c19239-31c6-4fc7-839d-cc18830858e3"]
 relations:
@@ -14,7 +14,7 @@ relations:
 
 # Tune the native MTP draft-verify orchestration
 
-*State: active-lead*
+*State: proof-obligation*
 
 ## Hypothesis
 
@@ -22,7 +22,7 @@ The pinned 1-layer native MTP head is fixed, but its orchestration is editable: 
 
 ## Test protocol
 
-Instrument acceptance behaviour through official runs only: submit orchestration-only variants (verify batching, draft/verify overlap, proposal scheduling) inside the editable model path, and compare official decode speedups and composites across the three paired prompts. Keep the manifest's pinned provenance fields intact.
+Archive only. Before any experiment, establish that a successor explicitly permits this change under comparable evaluation rules. If so, use this design. Instrument acceptance behaviour through official runs only: submit orchestration-only variants (verify batching, draft/verify overlap, proposal scheduling) inside the editable model path, and compare official decode speedups and composites across the three paired prompts. Keep the manifest's pinned provenance fields intact.
 
 ## Proof / resource obligation
 
@@ -30,7 +30,7 @@ Every claim must rest on Yukon official metrics from accepted or rejected runs w
 
 ## Stop criteria
 
-Stop when the orchestration sweep is exhausted and two consecutive official runs fail to clear best + 50 bips, or when the pinned-decoder gate rejects the variant.
+Stop if no compatible successor exists. Stop when the orchestration sweep is exhausted and two consecutive official runs fail to clear the applicable relative margin, or when the pinned-decoder gate rejects the variant.
 
 ## Submissions
 

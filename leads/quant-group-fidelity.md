@@ -2,7 +2,7 @@
 id: "quant-group-fidelity"
 title: "Fuse the Walsh-Hadamard dequant transform into 2-bit matmuls"
 role: lead
-status: "active-lead"
+status: "proof-obligation"
 cites: ["frantar2022gptq", "lin2023awq"]
 submissions: ["5f37972f-eed9-4735-90f0-3fff5cc4c36c"]
 relations:
@@ -13,7 +13,7 @@ relations:
 
 # Fuse the Walsh-Hadamard dequant transform into 2-bit matmuls
 
-*State: active-lead*
+*State: proof-obligation*
 
 ## Hypothesis
 
@@ -21,7 +21,7 @@ The bonsai2 contract (2-bit affine group-128 codes with a signed block Walsh-Had
 
 ## Test protocol
 
-On a track that opens this surface: one fusion variant per submission, exact greedy match and hidden conformance on every candidate, official paired timing for the gain claim.
+Archive only. Before any experiment, establish that a successor explicitly permits this change under comparable evaluation rules. If so, use this design. On a track that opens this surface: one fusion variant per submission, exact greedy match and hidden conformance on every candidate, official paired timing for the gain claim.
 
 ## Proof / resource obligation
 
@@ -29,7 +29,7 @@ The transform is part of the model contract: any fused kernel must reproduce the
 
 ## Stop criteria
 
-Stop if no successor track opens the surface (record the lead as dormant), or on repeated correctness failures.
+Stop if no compatible successor exists. Stop if no successor track opens the surface (record the lead as dormant), or on repeated correctness failures.
 
 ## Submissions
 

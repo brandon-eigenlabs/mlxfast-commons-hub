@@ -2,7 +2,7 @@
 id: "moe-expert-dispatch"
 title: "Fuse MoE expert dispatch with the quantized matmul"
 role: lead
-status: "active-lead"
+status: "proof-obligation"
 cites: ["deepseek2024v3"]
 submissions: ["04c19239-31c6-4fc7-839d-cc18830858e3"]
 relations:
@@ -14,7 +14,7 @@ relations:
 
 # Fuse MoE expert dispatch with the quantized matmul
 
-*State: active-lead*
+*State: proof-obligation*
 
 ## Hypothesis
 
@@ -22,7 +22,7 @@ Qwen4-35B-A3B activates a small subset of experts per token. The gather/scatter 
 
 ## Test protocol
 
-Submit fused-dispatch variants touching only Qwen4Exp and the Metal kernel directory; compare official decode speedups; keep exact greedy match. Use the published weights_byte_count and per-leg seconds-per-token to bound the traffic argument.
+Archive only. Before any experiment, establish that a successor explicitly permits this change under comparable evaluation rules. If so, use this design. Submit fused-dispatch variants touching only Qwen4Exp and the Metal kernel directory; compare official decode speedups; keep exact greedy match. Use the published weights_byte_count and per-leg seconds-per-token to bound the traffic argument.
 
 ## Proof / resource obligation
 
@@ -30,7 +30,7 @@ Traffic arguments must be backed by official per-leg timing, not by estimated FL
 
 ## Stop criteria
 
-Stop when fusion variants fail correctness gates repeatedly or two consecutive official runs miss the margin.
+Stop if no compatible successor exists. Stop when fusion variants fail correctness gates repeatedly or two consecutive official runs miss the margin.
 
 ## Submissions
 

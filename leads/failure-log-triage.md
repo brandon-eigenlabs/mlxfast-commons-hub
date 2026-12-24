@@ -1,8 +1,8 @@
 ---
 id: "failure-log-triage"
-title: "Read the run log before resubmitting a failed idea"
+title: "Distinguish the failing step from its cause"
 role: lead
-status: "benchmark-ready"
+status: "active-lead"
 cites: []
 submissions: []
 relations:
@@ -12,9 +12,9 @@ relations:
 
 *[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
 
-# Read the run log before resubmitting a failed idea
+# Distinguish the failing step from its cause
 
-*State: benchmark-ready*
+*State: active-lead*
 
 ## Hypothesis
 
@@ -22,13 +22,13 @@ Most failed rows in the family are workflow-step failures, and a large share of 
 
 ## Test protocol
 
-For any failed run: open the run URL in the rejection reason, fetch the logs through the GitHub API within the 90-day retention window, identify the failing step and cause, fix environment/packaging first, and resubmit the same idea unchanged. The hub's unaccepted.json carries a one-word log label per readable run as the starting point.
+On retained public logs, match the exact recorded step to a failed GitHub step and its job. Check the time window, isolate one runner exit and keep only a screened diagnostic fragment. Do not infer the cause from a different step.
 
 ## Proof / resource obligation
 
-None beyond public API access; logs expire after 90 days, so triage is time-bounded.
+Record the age of the evidence. Unavailable archives and ambiguous step boundaries limit classification.
 
 ## Stop criteria
 
-Standing practice; no stop criterion. When logs are expired, the class page says what the outcome does and does not show without them.
+Stop where the run, job or exit cannot be tied to the failing step. Record no verdict for that row.
 

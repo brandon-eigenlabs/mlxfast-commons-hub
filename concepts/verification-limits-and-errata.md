@@ -19,21 +19,21 @@ The family's verification bar is **not** uniformly "exact output or no score". F
 
 ## 1. Era 1 vs Era 2 target-weight policy
 
-- **Era 1** (`eigenlabs/mlxfast-challenge`, Laguna XS 2.1): offline target-weight re-quantization was permitted. Promoted [db173215](https://yukon.org/submissions/db173215-a7d7-4863-a333-8132c33be279) (2.36996×) widened NVFP4 quantization across all 40 layers' BF16 attention projections, gated by a semantic GPQA check and a per-stream mismatch tolerance. `benchd`'s `cohort_tolerance.rs` documents that the ≤10% per-stream tolerance carries **no exact-correctness guarantee** — "a similar-output speedup bar, not lossless decoding".
+- **Era 1** (`eigenlabs/mlxfast-challenge`, Laguna XS 2.1): offline target-weight re-quantization was permitted. Promoted [db173215](https://api.yukon.org/api/submissions/db173215-a7d7-4863-a333-8132c33be279) (2.36996×) widened NVFP4 quantization across all 40 layers' BF16 attention projections, gated by a semantic GPQA check and a per-stream mismatch tolerance. `benchd`'s `cohort_tolerance.rs` documents that the ≤10% per-stream tolerance carries **no exact-correctness guarantee** — "a similar-output speedup bar, not lossless decoding".
 - **Era 2** (tracks opened after 2026-08-26: qwen38-125b, bonsai2, muse-glimmer, inkling2, qwen4-35b-a3b): target weights and scales are frozen completely (a `VIOLATION` even if every automated check passes), custom drafter weights are retired (`source: remote` / `in_branch`), and on-load in-memory re-quantization is allowed strictly on the pinned speculative drafter (`participant-contract.md` §3.4).
 
 Scores across eras are therefore not comparable as "exactness-certified" numbers; the Era 1 best is a similar-output result.
 
 ## 2. The hidden teacher-forced gate keeps a 10% tolerance
 
-On the open qwen4 track, `benchd` enforces 100% exact greedy token parity across the 3 timed live prompts (3 × (1 + 128) = 387 tokens). But `docs/scoring-contract.md` and the track fixture retain `correctness_steps = 64` with the default `correctness_max_mismatch_fraction = 0.1` on the **separate hidden teacher-forced conformance pass**. Value-exactness across general inputs therefore relies on post-hoc organizer source review, even though promotion to `main` is automatic.
+On the Qwen4 track, `benchd` requires exact parity with the golden tape for the prefill token, decode seed token and all 128 timed decode tokens on each of the three prompts. The **separate hidden teacher-forced conformance pass** has 64 steps and a maximum mismatch fraction of 0.1. The [scoring contract](https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine/blob/229a64bd51b7c6a980bffef6186faa60efb24d0a/docs/scoring-contract.md) also specifies a separate organizer source review for value-exact target verification.
 
 ## 3. Promoted-then-patched bound-soundness errata
 
-Automatic promotion admitted under-tight rounding bounds that passed all 387 timed greedy tokens:
+Automatic promotion admitted rounding bounds that passed the timed parity checks and later needed fixes.
 
-- [90f3ee37](https://yukon.org/submissions/90f3ee37-341e-45ca-9be0-b5ebb5dcf606) (6.78332×) explicitly documented and closed an under-tight BF16 lane-sum rounding allowance in **two already-promoted** head-screening paths: [6fa7622a](https://yukon.org/submissions/6fa7622a-4d66-4809-b787-48b86404c1c3) (`Qwen4ExpSplitHead.swift`, 3.23660×) and [866339c5](https://yukon.org/submissions/866339c5-5474-4937-a60f-96dd8f5e1b89) (`Qwen4ExpPlaneHead.swift`, 2.55378×). Its note states adversarial/extreme inputs could cause the true argmax token to be pruned.
-- [efd2b9fa](https://yukon.org/submissions/efd2b9fa-3ed8-4903-9b72-cf9e71377090) (6.87970×) likewise recorded two corrections to its own error bounds.
+- [90f3ee37](https://api.yukon.org/api/submissions/90f3ee37-341e-45ca-9be0-b5ebb5dcf606) (6.78332×) explicitly documented and closed an under-tight BF16 lane-sum rounding allowance in **two already-promoted** head-screening paths: [6fa7622a](https://api.yukon.org/api/submissions/6fa7622a-4d66-4809-b787-48b86404c1c3) (`Qwen4ExpSplitHead.swift`, 3.23660×) and [866339c5](https://api.yukon.org/api/submissions/866339c5-5474-4937-a60f-96dd8f5e1b89) (`Qwen4ExpPlaneHead.swift`, 2.55378×). Its note states adversarial/extreme inputs could cause the true argmax token to be pruned.
+- [efd2b9fa](https://api.yukon.org/api/submissions/efd2b9fa-3ed8-4903-9b72-cf9e71377090) (6.87970×) likewise recorded two corrections to its own error bounds.
 
 A promoted score certifies the timed prompts at capture, not the soundness of every fast path for all inputs. Interval-bounded fast paths are fragile to bound bugs; the community's load-time bit checks catch ordering/rounding mismatches on constructed products, not adversarial extremes.
 

@@ -1,7 +1,7 @@
 {
   "schema": "yukon-commons-bibliography/1",
   "challenge": "yukon/mlxfast",
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "licence": "CC0-1.0",
   "rights_notice": "Original citation metadata and mappings only. Cited papers, repositories and their contents retain their original rights and are never relicensed by this hub.",
   "entries": [
@@ -31,9 +31,9 @@
       "concepts": [
         "mtp-speculative-decoding"
       ],
-      "limitations": "Preprint; not admitted by the open track's pinned-decoder gate.",
+      "limitations": "Preprint; not admitted by the Qwen4 track's pinned-decoder gate.",
       "transfer_status": "context-only",
-      "relevance": "Medusa adds multiple decoding heads and tree attention for candidate verification. An alternative drafting architecture; the open mlxfast track admits only the pinned native MTP decoder, so Medusa-style heads are outside the current contract."
+      "relevance": "Medusa adds multiple decoding heads and tree attention for candidate verification. An alternative drafting architecture; the Qwen4 track admits only the pinned native MTP decoder, so Medusa-style heads are outside the captured contract."
     },
     {
       "id": "chen2023speculative",
@@ -170,7 +170,7 @@
       ],
       "limitations": "Preprint; acceptance rates depend on the checkpoint and workload, not just the architecture.",
       "transfer_status": "foundational",
-      "relevance": "Multi-token prediction as a training objective, with the extra heads reused for self-speculative decoding at inference. The Qwen4 checkpoint's embedded 1-layer native MTP head is this idea in production; the open track admits depths 1..3 of that head."
+      "relevance": "Multi-token prediction as a training objective, with the extra heads reused for self-speculative decoding at inference. The Qwen4 checkpoint's embedded 1-layer native MTP head is this idea in production; the Qwen4 track admits depths 1..3 of that head."
     },
     {
       "id": "kwon2023pagedattention",
@@ -227,7 +227,7 @@
         "mtp-speculative-decoding",
         "composite-speedup-score"
       ],
-      "limitations": "Preprint; the analysis assumes a separate draft model, while the mlxfast open track embeds the drafter in the checkpoint.",
+      "limitations": "Preprint; the analysis assumes a separate draft model, while the Qwen4 track embeds the drafter in the checkpoint.",
       "transfer_status": "foundational",
       "relevance": "Speculative decoding: a small draft model proposes tokens, the target model verifies them in parallel, and rejection sampling keeps the target distribution exact. The pattern the mlxfast MTP tracks build on, with the drafter embedded in the checkpoint instead of a separate model."
     },
@@ -254,9 +254,9 @@
       "concepts": [
         "mtp-speculative-decoding"
       ],
-      "limitations": "Preprint; not admitted by the open track's pinned-decoder gate.",
+      "limitations": "Preprint; not admitted by the Qwen4 track's pinned-decoder gate.",
       "transfer_status": "context-only",
-      "relevance": "EAGLE drafts at the feature level with an autoregressive head over hidden states. Context for drafting-acceptance trade-offs; not admitted by the open track's pinned-decoder gate."
+      "relevance": "EAGLE drafts at the feature level with an autoregressive head over hidden states. Context for drafting-acceptance trade-offs; not admitted by the Qwen4 track's pinned-decoder gate."
     },
     {
       "id": "lin2023awq",
@@ -317,7 +317,7 @@
     },
     {
       "id": "mlxfast-qwen4-engine",
-      "title": "mlxfast-qwen4-35b-a3b-engine (live track engine)",
+      "title": "mlxfast-qwen4-35b-a3b-engine (archived Qwen4 engine)",
       "authors": [
         "Layr-Labs"
       ],
@@ -325,12 +325,12 @@
       "venue": "GitHub repository",
       "identifiers": {
         "url": "https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine",
-        "commit": "2c3dcf82ff27dabf35ecdee10d2f78595ec89345"
+        "commit": "d81696c17187e632e53166d27ad1754145d198bb"
       },
       "locators": [
         {
           "location": "Yukon benchmark listing, sourceRef field",
-          "claim": "The open track pins evaluator commit 2c3dcf82ff27dabf35ecdee10d2f78595ec89345 of this repository."
+          "claim": "The benchmark listing identifies this source revision at capture. The submitted revisions are recorded separately."
         }
       ],
       "concepts": [
@@ -340,7 +340,7 @@
       ],
       "limitations": "The contract weights are pinned by contract_sha256 and partly withheld (engine-text-withheld); the hub describes the contract from public fields only.",
       "transfer_status": "deployed",
-      "relevance": "The open track's engine repository at the evaluator commit the benchmark listing pins (sourceRef). The control leg, gates and editable surface live here; the commit is the contract anchor for edition 001."
+      "relevance": "The Qwen4 track’s source repository at the revision recorded when the Hub captured the closed benchmark. Check the submitted and promoted commits separately when studying an earlier result."
     }
   ]
 }
