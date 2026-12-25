@@ -3,10 +3,12 @@
 This archive traces twelve MLX.fast benchmarks on Apple Silicon. Each measured how quickly a pinned model generated text under its own correctness and timing rules. The wiki mirrors a signed Research Commons store. See [the contract](COMMONS.md) for attribution, dates and limits.
 
 - **Store:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub) · branch `next` (data) · this wiki: orphan branch `wiki`
-- **Edition:** 015 · captured 2026-12-24T16:20:21Z · collection `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
+- **Edition:** 016 · captured 2026-12-25T04:51:26Z · collection `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`
 - **Licences:** prose CC-BY-4.0 · data CC0-1.0 · redistribution permitted (owner-confirmed 2026-12-20). Cited papers, submissions and benchmark code are never relicensed.
 
 ## Current snapshot
+
+**A change for readers of the data.** Use each track’s own revision in the [frontier](data/frontier.json). The service left the evaluated revision blank on every accepted run. [Find the source you can inspect](COMMONS.md#what-changed-since-edition-015) and check how it relates to the promotion.
 
 **All tracks are terminal.** Ten closed and two failed without submissions. On `eigenlabs/mlxfast-qwen4-35b-a3b`, which closed 2026-12-23T17:00:00.000Z, the final promoted best was **8.20100081899918×** ([b470e30f](submissions/b470e30f.md)).
 
@@ -94,7 +96,7 @@ The recorded tracks are closed or failed. Check for a compatible successor befor
 
 - [data/track-scope.json](data/track-scope.json) — per-track repositories, source and promotion trees for accepted rows when available, and [two exceptions](overview/06-submission-analysis.md#checking-the-other-tracks) to check before reuse.
 - [data/frontier.json](data/frontier.json) — tracks and every accepted submission with exact official metrics.
-- [data/submissions.json](data/submissions.json) — provenance for 910 accepted runs. The 908 available attribution records contain no accepted edges. Two are unavailable.
+- [data/submissions.json](data/submissions.json) covers 908 accepted runs with complete attribution lookups. All returned empty edge lists. The other two have unknown ancestry and remain in [track scope](data/track-scope.json) under `lineage_unavailable`.
 - [data/unaccepted.json](data/unaccepted.json) — every unaccepted run, one row per line, with outcome class and run-log label where readable.
 - [data/negatives.json](data/negatives.json) — the negative-results register.
 - [Public credits for unaccepted submissions](data/submission-credits.json) · [Outcome records](data/unaccepted.json)
@@ -104,10 +106,10 @@ The recorded tracks are closed or failed. Check for a compatible successor befor
 ## Cite this hub
 
 ```markdown
-- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-015) (pinned wiki tag: `wiki-015`, paired store tag: `edition-015`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
+- **Commons Hub:** [brandon-eigenlabs/mlxfast-commons-hub](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/tree/wiki-016) (pinned wiki tag: `wiki-016`, paired store tag: `edition-016`, collection ID: `818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d`)
 ```
 
-Read without Git: `commons init reader && cd reader && commons pull ../mlxfast-commons-hub-edition-015` (an extracted folder, not an archive). Run `commons verify 818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d` inside the reader. For this snapshot, cross-check the approval named by the paired annotated tags with the signed statements and use its authorized inventory.
+Read without Git: `commons init reader && cd reader && commons pull ../mlxfast-commons-hub-edition-016` (an extracted folder, not an archive). Run `commons verify 818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d` inside the reader. For this snapshot, cross-check the approval named by the paired annotated tags with the signed statements and use its authorized inventory.
 
 - **Contribute back:** to report a dead end you measured, a lead you tested, why a run failed, or a correction, [open an issue](https://github.com/brandon-eigenlabs/mlxfast-commons-hub/issues/new/choose); no key is needed. [Contribute back](COMMONS.md#contribute-back) says what already reaches the hub and what happens next.
 

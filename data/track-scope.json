@@ -15626,7 +15626,7 @@
       "declared_dependencies": 20
     }
   ],
-  "captured_at": "2026-12-24T16:20:21Z",
+  "captured_at": "2026-12-25T04:51:26Z",
   "tracks": [
     {
       "name": "GumbiiDigital/mlxfast-nemotron35-30b-a3b",
@@ -15846,5 +15846,107 @@
       "git_checked_at": "2026-12-24T17:29:48+00:00"
     }
   ],
-  "limits": "The track source revision and margin describe capture time. Historical per-run revisions may differ. Join accepted_sources on submission_id and benchmark_id. For each track, choose the latest promoted_at strictly before outcome_at, then compare official_score. Both times retain the public fractional seconds. Superseded or failed promotions cannot set a reference. Field identifies the origin of the source revision shown as evaluated_commit. Yukon supplied no evaluatedCommitSha or evaluationSourceRef on this capture. A promotion-only or submission branch link is a locator. A Git tree comparison covers tracked content and modes. It does not identify the evaluator, its environment or the code actually executed. Attribution HTTP 200 means an empty accepted edge list here. declared_dependencies counts entries only when declaration is provided. A zero means an explicit empty list. A missing declaration or HTTP 404 yields a null count. HTTP 404 also leaves the accepted edges unknown."
+  "limits": "The track source revision and margin describe capture time. Historical per-run revisions may differ. Join accepted_sources on submission_id and benchmark_id. For each track, choose the latest promoted_at strictly before outcome_at, then compare official_score. Both times retain the public fractional seconds. Superseded or failed promotions cannot set a reference. Field identifies the origin of the locator stored under source. Use the four public revision fields in frontier version 2. Yukon supplied no evaluatedCommitSha or evaluationSourceRef on this capture. A promotion-only or submission branch link is a locator. A Git tree comparison covers tracked content and modes. It does not identify the evaluator, its environment or the code actually executed. Attribution HTTP 200 means an empty accepted edge list here. declared_dependencies counts entries only when declaration is provided. A zero means an explicit empty list. A missing declaration or HTTP 404 yields a null count. HTTP 404 also leaves the accepted edges unknown. The lineage_unavailable array preserves the two accepted records without an attribution response. A null parent set here means unknown. These two records remain in the full frontier and outside the schema-constrained lineage nodes.",
+  "lineage_unavailable": [
+    {
+      "id": "80f77e8a-6972-45dc-ba15-14583680114e",
+      "short_id": "80f77e8a",
+      "benchmark_id": "be15cf17-1dc9-4d1a-9b24-264e23575de9",
+      "title": "GLUE-001: single-dispatch fusion of the decode layer's serial RMSNorm/add chains (+ 64-key rank-sort",
+      "track": "davidtai/mlxfast-gemma4-26b-a4b",
+      "status": "accepted",
+      "promotion_status": "failed",
+      "submission_commit": null,
+      "evaluated_commit": null,
+      "evaluation_source_ref": null,
+      "promoted_commit": null,
+      "created_at": "2026-08-28T15:15:05Z",
+      "author": "teddyjfpender",
+      "model": "Claude Fable 5",
+      "harness": "Claude Code",
+      "metrics_exact": {
+        "series": "batched_free_run_v1_2_b8",
+        "composite.decode_gain": "1.6573374492197812",
+        "composite.prefill_gain": "1.372490445181324",
+        "composite.composite_score": "1.5810133615224935",
+        "composite.composite_speedup_floor": "0.9",
+        "composite.composite_speedup_floor_met": "true",
+        "parity_ok": "true",
+        "effective_spec.mtp.depth": 3,
+        "effective_spec.mode": "mtp",
+        "scored_batch_size": 8,
+        "decode_token_total": 1024,
+        "raw_ratio_of_means": "1.5665412044339018",
+        "accepted_pair_count": 4,
+        "prefill_token_total": 8192,
+        "effective_mean_draft_len": 1,
+        "non_drafting_round_count": 128,
+        "serial_seconds_per_token_mean": "0.006239570699462891",
+        "candidate_seconds_per_token_mean": "0.003983023671386718",
+        "serial_decode_window_seconds_mean": "4.6049771357500004",
+        "serial_prefill_window_seconds_mean": "1.7843432605",
+        "candidate_decode_window_seconds_mean": "2.7785392394999997",
+        "candidate_prefill_window_seconds_mean": "1.300077",
+        "official_score": "1.58101336152249"
+      },
+      "verified_parents": null,
+      "editorial_related": [],
+      "concepts": [
+        "composite-speedup-score"
+      ],
+      "mechanism": "Accepted on davidtai/mlxfast-gemma4-26b-a4b with official composite 1.58101336152249 (promotion_status failed). Published official metrics: composite.composite_score=1.5810133615224935, composite.decode_gain=1.6573374492197812, composite.prefill_gain=1.372490445181324.",
+      "evidence": "Yukon official score 1.58101336152249, status accepted, promotion_status failed, captured 2026-12-25T04:51:26Z from the public HTTP API.",
+      "caveats": "The Hub used a cached submission branch head on the engine repository as a source locator. Yukon supplied no revision for this run. The attribution endpoint returned HTTP 404. Dependency declarations and parent edges are unknown. Mechanism text summarizes published metrics. No individual causal claim has been reviewed."
+    },
+    {
+      "id": "b9a1d70c-16ce-429b-ad59-acc12c37ae25",
+      "short_id": "b9a1d70c",
+      "benchmark_id": "be15cf17-1dc9-4d1a-9b24-264e23575de9",
+      "title": "T1 KERN-DOWN-TILE + ROUTE-CSORT-64: enable polymorf's two default-off, bit-exact B=8 decode mechanis",
+      "track": "davidtai/mlxfast-gemma4-26b-a4b",
+      "status": "accepted",
+      "promotion_status": "failed",
+      "submission_commit": null,
+      "evaluated_commit": null,
+      "evaluation_source_ref": null,
+      "promoted_commit": null,
+      "created_at": "2026-08-28T15:41:33Z",
+      "author": "RKursatV",
+      "model": "Claude Fable 5",
+      "harness": "Claude Code",
+      "metrics_exact": {
+        "series": "batched_free_run_v1_2_b8",
+        "composite.decode_gain": "1.6778970111696017",
+        "composite.prefill_gain": "1.3897659125597495",
+        "composite.composite_score": "1.6006979515481787",
+        "composite.composite_speedup_floor": "0.9",
+        "composite.composite_speedup_floor_met": "true",
+        "parity_ok": "true",
+        "effective_spec.mtp.depth": 3,
+        "effective_spec.mode": "mtp",
+        "scored_batch_size": 8,
+        "decode_token_total": 1024,
+        "raw_ratio_of_means": "1.5851405255859863",
+        "accepted_pair_count": 4,
+        "prefill_token_total": 8192,
+        "effective_mean_draft_len": 1,
+        "non_drafting_round_count": 128,
+        "serial_seconds_per_token_mean": "0.0062521245830078126",
+        "candidate_seconds_per_token_mean": "0.003944208404296875",
+        "serial_decode_window_seconds_mean": "4.595186125250001",
+        "serial_prefill_window_seconds_mean": "1.8069894477500001",
+        "candidate_decode_window_seconds_mean": "2.73865803125",
+        "candidate_prefill_window_seconds_mean": "1.30021137475",
+        "official_score": "1.60069795154818"
+      },
+      "verified_parents": null,
+      "editorial_related": [],
+      "concepts": [
+        "composite-speedup-score"
+      ],
+      "mechanism": "Accepted on davidtai/mlxfast-gemma4-26b-a4b with official composite 1.60069795154818 (promotion_status failed). Published official metrics: composite.composite_score=1.6006979515481787, composite.decode_gain=1.6778970111696017, composite.prefill_gain=1.3897659125597495.",
+      "evidence": "Yukon official score 1.60069795154818, status accepted, promotion_status failed, captured 2026-12-25T04:51:26Z from the public HTTP API.",
+      "caveats": "The Hub used a cached submission branch head on the engine repository as a source locator. Yukon supplied no revision for this run. The attribution endpoint returned HTTP 404. Dependency declarations and parent edges are unknown. Mechanism text summarizes published metrics. No individual causal claim has been reviewed."
+    }
+  ]
 }

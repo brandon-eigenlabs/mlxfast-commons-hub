@@ -1,6 +1,6 @@
 # Which changes accompanied the last promotions?
 
-*Qwen4 on MLX.fast · 2026-12-24T16:20:21Z · [Home](../README.md) · [How to reproduce the arithmetic](06-submission-analysis.md)*
+*Qwen4 on MLX.fast · 2026-12-25T04:51:26Z · [Home](../README.md) · [How to reproduce the arithmetic](06-submission-analysis.md)*
 
 ## What the records support
 

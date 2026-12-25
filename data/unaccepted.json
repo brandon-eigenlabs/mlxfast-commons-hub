@@ -1,10 +1,10 @@
 {
   "schema": "yukon-commons-unaccepted/1",
   "challenge": "yukon/mlxfast",
-  "captured_at": "2026-12-24T16:20:21Z",
+  "captured_at": "2026-12-25T04:51:26Z",
   "licence": "CC0-1.0",
   "rights_notice": "Factual platform metadata and the hub's own labels, licensed CC0-1.0 by the hub owner. Solver code, notes and discussions retain their authors' terms and are linked, not copied. best_at_outcome is reconstructed from the last completed promotion strictly before score publication on the same track, or before updatedAt for a row without a published score. No reference means null. It is not an official benchmark field.",
-  "source": "Yukon public HTTP API (api.yukon.org): /benchmarks and /benchmarks/<id>/submissions, captured by work/tools/capture.py; the yukon CLI cannot resolve these challenge-less benchmarks",
+  "source": "Yukon public HTTP API (api.yukon.org): /benchmarks and /benchmarks/<id>/submissions, captured by work/tools/capture.py. Look up each track by benchmark UUID on that API.",
   "run_logs_source": "GitHub Actions job archives retained privately and re-read for this capture. Join Yukon run URL and named step to a unique failed GitHub step on the first attempt. Require the exact job log and one exit marker during that step. A fixed label and scanned excerpt describe the observed step only. A missing match leaves the label null.",
   "submission_url_template": "https://api.yukon.org/api/submissions/{submission_id}",
   "classes": [

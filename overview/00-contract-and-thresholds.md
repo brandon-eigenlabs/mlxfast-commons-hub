@@ -1,6 +1,6 @@
 # The MLX.fast contract and its thresholds
 
-*Snapshot captured 2026-12-24T16:20:21Z. Part of [the MLX.fast Commons Hub](../README.md); the integration contract is [COMMONS.md](../COMMONS.md).*
+*Snapshot captured 2026-12-25T04:51:26Z. Part of [the MLX.fast Commons Hub](../README.md); the integration contract is [COMMONS.md](../COMMONS.md).*
 
 ## What this family is
 

@@ -1,6 +1,6 @@
 # Cross-track transfer: what the closed tracks teach Qwen4
 
-*Analysis at 2026-12-24T16:20:21Z of the nine other closed tracks’ best accepted runs, from public notes, evaluated-commit file lists and official metrics. Part of [the MLX.fast Commons Hub](../README.md). Scores are NOT comparable across tracks — different models, baselines and workload shapes; what transfers is mechanisms, not numbers.*
+*Analysis at 2026-12-25T04:51:26Z of the nine other closed tracks’ best accepted runs, from public submission notes and official metrics. Part of [the MLX.fast Commons Hub](../README.md). Scores are NOT comparable across tracks — different models, baselines and workload shapes; what transfers is mechanisms, not numbers.*
 
 ## The winners
 

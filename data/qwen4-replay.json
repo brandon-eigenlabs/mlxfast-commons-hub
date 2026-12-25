@@ -10,7 +10,7 @@
   "track": "eigenlabs/mlxfast-qwen4-35b-a3b",
   "source_url": "https://github.com/Layr-Labs/mlxfast-qwen4-35b-a3b-engine",
   "source_ref": "d81696c17187e632e53166d27ad1754145d198bb",
-  "captured_at": "2026-12-24T16:20:21Z",
+  "captured_at": "2026-12-25T04:51:26Z",
   "margin_reference": "most recent completed promotion strictly before scorePublishedAt on the same benchmark",
   "delta_reference": "previous completed promotion, ordered by promotionFinishedAt",
   "bips": "10000 * (score - reference) / reference, higher is better",
