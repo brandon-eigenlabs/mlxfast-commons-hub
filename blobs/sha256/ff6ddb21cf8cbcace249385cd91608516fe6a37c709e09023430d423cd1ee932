@@ -1,0 +1,1103 @@
+{
+  "captured_at": "2026-12-25T04:51:26Z",
+  "challenge": "yukon/mlxfast",
+  "collection": "818f3b928d13e46df6fe9b0b7df309b225ffc3dfae89931d7245e16e3e45414d",
+  "files": [
+    {
+      "content": "sha256:92e353f03cfb62103ac3f5c12e902c50a67dd1f103868a0ff171f1b5282eafbe",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "COMMONS.md",
+      "role": "contract",
+      "size": 21842,
+      "supersedes": "sha256:cdb223f7b2e11d6b0dde0bbea941d69affcff9c1bcca46888c23b5d774e26c95",
+      "title": "COMMONS.md: MLX.fast (`yukon/mlxfast`)",
+      "type": "report"
+    },
+    {
+      "content": "sha256:9e6d7a01e0e2be9e50d4ca5b035c65ca98f170ce6d52dcfa2bff7cd144950f13",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "README.md",
+      "role": "guide",
+      "size": 10033,
+      "supersedes": "sha256:d66f8dc6991e8dcc084c94845882c49279811e3287ce3b1ba6c88d715d85c8f5",
+      "title": "MLX.fast Commons Hub",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:320373faaaf77899919a505bffefd05aa6ab60a3d3a991e81b6a5d59748ac3d8",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/composite-speedup-score.md",
+      "role": "concept",
+      "size": 1217,
+      "title": "The composite speedup score",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:6f7848e0bd2ce150398b587b3747fffa45073276bed49a34469fb7fecdffe5d0",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/correctness-gates.md",
+      "role": "concept",
+      "size": 2177,
+      "title": "Correctness gates: exact output or no score",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:24d42cfcfc5123173e870bc06e2c7bf580f6f35b3cbfdcd9a698cb4678b9ffc5",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/editable-surface-contract.md",
+      "role": "concept",
+      "size": 1831,
+      "title": "The editable surface contract",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:4ad36eb10f51616cfe53e41d40bcdd754e39446044e688d6e7ac5d4019c207e5",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/metal-kernel-optimization.md",
+      "role": "concept",
+      "size": 1746,
+      "title": "Metal kernels: the compute surface",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:0355451fea32ba650e8b7cf40ab2d018bd6534205e33a2af66e822bdcc780783",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/mtp-speculative-decoding.md",
+      "role": "concept",
+      "size": 1855,
+      "title": "Native MTP speculative decoding on the Qwen4 track",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:dc5f2cde478ee76c55c159cf82fb670dd53054c788c057a8426a1d79180f73f7",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/paged-kv-continuous-batching.md",
+      "role": "concept",
+      "size": 1757,
+      "title": "Paged KV and ContinuousBatchingV2",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:76b05bf3a8bed28654c4108719a19f35f69f1971cec10ef5a23ff6ede3b15872",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/paired-measurement-thermal-gates.md",
+      "role": "concept",
+      "size": 1654,
+      "title": "Paired measurement, thermal and quiescence gates",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:1a85d14acc3a05c1228d801cbc560a3d2064fbfa02848e8d6caea7ba74678c80",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/promotion-margin-bips.md",
+      "role": "concept",
+      "size": 1662,
+      "title": "Promotion margins and the two statuses",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:fffe95e9fa69b9647f01fcbc47f52c51179848190d445984e7eea7733e988efe",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "concepts/verification-limits-and-errata.md",
+      "role": "concept",
+      "size": 4791,
+      "title": "Verification limits and errata",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:ca95393171112e4941f59f1f0b89c4e65b58b24b355f194ad2cc3e552a34c0d8",
+      "licence": "CC0-1.0",
+      "media_type": "application/x-bibtex",
+      "path": "data/bibliography.bib",
+      "role": "bibliography",
+      "size": 3470,
+      "title": "bibliography.bib",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:0763d3a463d6e227760b80929483f182906f02125044b96d64edf61f81b1059a",
+      "licence": "CC0-1.0",
+      "media_type": "application/vnd.citationstyles.csl+json",
+      "path": "data/bibliography.csl.json",
+      "role": "bibliography",
+      "size": 6846,
+      "title": "bibliography.csl.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:3df42996062486f62e53e011618116a9dd4b26507f29803307aa1c253e654ec0",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/bibliography.json",
+      "role": "bibliography",
+      "size": 13700,
+      "supersedes": "sha256:dccc166b5aeaeb060cd0fc61b7c145297f68bed1d6c15a0295cbfdd74a386e19",
+      "title": "bibliography.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:e2fb042430c4859eb851a150ded2a993abfe1273f4ef8359a7cfa69fad747e25",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/frontier.json",
+      "role": "frontier-data",
+      "size": 3154795,
+      "supersedes": "sha256:21939de7f91de58bef7c71dffd92692f175c6e32bd74d61ba3047623d7ff12cd",
+      "title": "frontier.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:c401ab8c7c67067522367e50665cc2e946c1fa4184a5fc5cc4988e157c39751e",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/leads.json",
+      "role": "leads-data",
+      "size": 11882,
+      "supersedes": "sha256:58c9c2b7fa0b1f2b17f18053a1300969e948f8b63c44b74b91a80f1d29914894",
+      "title": "leads.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:d4eeabebda8fb7e7fad0d32ce831c08dd98c9b16ae2b4cf5f10ee2e86599fe56",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/negatives.json",
+      "role": "leads-data",
+      "size": 12672,
+      "supersedes": "sha256:281226dfc080577f57f7f8ef2fa8d1f8dd6750e6a1ab89c5fb38bc5977910438",
+      "title": "negatives.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:284e40448812142c7ef215563329f2304dcdbafea4df964c6e50a56d6ddf0765",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/qwen4-replay.json",
+      "role": "frontier-data",
+      "size": 664950,
+      "supersedes": "sha256:82216f723eee43169f3a8e3b421e22d60e99319d8a629c57b48be7c992967050",
+      "title": "qwen4-replay.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:991ce4119d52e340c616927906e318e2b129776dddce074420186175886f65f7",
+      "licence": "CC0-1.0",
+      "media_type": "application/ld+json",
+      "path": "data/semantic-graph.jsonld",
+      "role": "semantic-graph",
+      "size": 95492,
+      "supersedes": "sha256:fb0c24602aa49b62b3cb47318126ed7bb18242474cb7800714a7e5bc516b3c6b",
+      "title": "yukon/mlxfast Semantic Graph (edition-016)",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:909dae87809718bef411953969f820a5d076b16ba765fb706c8b8b8778a4772d",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/submission-credits.json",
+      "role": "lineage-data",
+      "size": 2065496,
+      "supersedes": "sha256:c19693aacab768bd2c39dcd646304dbfcbc84b1fce560e4c59914e7f40bd1775",
+      "title": "submission-credits.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:9144f21bcad96591663b037740e74231ca2047394c9de2709061d06d549be495",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/submissions.json",
+      "role": "lineage-data",
+      "size": 3894866,
+      "supersedes": "sha256:2ee26aff9a7d2a7adef42bf99279167d2ef50175e3d4812192ecc96a628bbee7",
+      "title": "submissions.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:ee00cc3973466d52ef7e1efa786b8c17afca22b8254724540694c541c5bccfd9",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/track-scope.json",
+      "role": "frontier-data",
+      "size": 669309,
+      "supersedes": "sha256:c97c2b88aeed71664f4ff1f6b852d7ae4164503c13258f6ac392678b6f5dcc1d",
+      "title": "track-scope.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:171d05e2fa4668eb466df4ea821965ba4ca7268035fcb15eee6f70eb77a9cd94",
+      "licence": "CC0-1.0",
+      "media_type": "application/json",
+      "path": "data/unaccepted.json",
+      "role": "lineage-data",
+      "size": 13218509,
+      "supersedes": "sha256:63c109cdc7717529da3b754bbede3b81a86f6414ca9f7e0c66ef20b8d2b42080",
+      "title": "unaccepted.json",
+      "type": "dataset"
+    },
+    {
+      "content": "sha256:2b7fe27bb25ea6c32648f2d9c09507aa143e93e7a59b57444353dd6f80502ce3",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "leads/decode-ceiling-arbitrage.md",
+      "role": "lead",
+      "size": 1554,
+      "title": "What does the stated 5.0x decode ceiling actually bound?",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:3dd24fec962462e8946b2cb57776e5a61c4cdc1831acfb9e9c02ecfbf8c2d163",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "leads/failure-log-triage.md",
+      "role": "lead",
+      "size": 1367,
+      "title": "Distinguish the failing step from its cause",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:492b9139c76015f99b99e042a035f61f5b630799a49fbc3fa615d74816b3f1f1",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "leads/metal-gemv-threadgroup.md",
+      "role": "lead",
+      "size": 2098,
+      "title": "Decode GEMV threadgroup tuning for M5 Max",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:a451f174a6458725ceabf42bfa824e5714cc5f563a72bcfe07ffae386514d73c",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "leads/moe-expert-dispatch.md",
+      "role": "lead",
+      "size": 1746,
+      "title": "Fuse MoE expert dispatch with the quantized matmul",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:f427d4d1ace13e87e0406474628cb35d20a0d6586bd1d4ddf67c44c226cbcbe1",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "leads/mtp-draft-depth.md",
+      "role": "lead",
+      "size": 2261,
+      "title": "Tune the native MTP draft-verify orchestration",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:5e7ac2ffe0a9be7fdd1749426d132a1fc649013b0b2f1ac1adf9cc09e81e089b",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "leads/paged-kv-block-scheduling.md",
+      "role": "lead",
+      "size": 1623,
+      "title": "CBv2 page size and prefill/decode interleaving",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:f4cf044c5a26bc651da00547290f43d8b54d850ae3d7e42868ab6f4b02494504",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "leads/quant-group-fidelity.md",
+      "role": "lead",
+      "size": 1819,
+      "title": "Fuse the Walsh-Hadamard dequant transform into 2-bit matmuls",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:b23ba77b87d2de120eb5860ce4552c7c6cc4f632f9b1b9bbb777e1d5ee087d3f",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "leads/thermal-noise-vs-margin.md",
+      "role": "lead",
+      "size": 1531,
+      "title": "How much of below-margin rejection is measurement noise?",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:1e128ab341571385baf1ef386239df8c17a41a9c2a50b6c5038c303ff98e5828",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/README.md",
+      "role": "guide",
+      "size": 10043,
+      "supersedes": "sha256:4d03d92aaefa9d4d1ac5ff29fc32272a49f3eefaf63ac9d476cb119d7c3d1040",
+      "title": "Negative results and unaccepted submissions",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:16e3a70795d2f819a4f52886ec9f8bd1bb04d838621a16a4ff6ad93ba621df48",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-archive-empty.md",
+      "role": "negative-result",
+      "size": 1961,
+      "title": "Submission archive contained no files",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:21ca485c6d1fa6f3b8d3fa7309874ad477d44f10616e55b9e50725235394a93d",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-below-margin.md",
+      "role": "negative-result",
+      "size": 229782,
+      "title": "Improved, but below the promotion margin",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:8743450dadbfaeaca293996e73a7e9c3ed83650c479e81c615922beede8085c0",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-branch-push-failure.md",
+      "role": "negative-result",
+      "size": 8733,
+      "title": "Candidate branch could not be pushed or created",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:4cabc281be025018e2674b5765368aaa5489ef013c3c399338fd1755e2f04c7e",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-cancelled-by-submitter.md",
+      "role": "negative-result",
+      "size": 248835,
+      "title": "Cancelled by the submitter",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:bf6e70d9b24a143ea4bb7fa9dafd03f1e89d20f8372c11058b053148bd47e5bb",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-commit-read-failure.md",
+      "role": "negative-result",
+      "size": 2014,
+      "title": "GitHub commit could not be read",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:33bd54f07eec281e5398f0221d365bab3bd4b0336764fbe547090835d2b150c7",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-dispatch-failure.md",
+      "role": "negative-result",
+      "size": 3610,
+      "title": "Workflow never dispatched or never appeared",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:1486d41429a8ecf8413188a42845c92d6cf4ae539108f31048de24e02d518bec",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-github-read-failure.md",
+      "role": "negative-result",
+      "size": 2842,
+      "title": "GitHub read or artifact download failed",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:37aafb4494abb229ffe877a0695eb6de1791461ef0e4339dda9815d2f3cbd256",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-manifest-invalid.md",
+      "role": "negative-result",
+      "size": 2072,
+      "title": "Benchmark manifest invalid or missing",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:b08e447c597a051dd2299f70f673614513e2eb50877548725c9bdc17fa88cdf9",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-no-code-changes.md",
+      "role": "negative-result",
+      "size": 15278,
+      "title": "No code changes in the submission",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:bfb777965875620e55872742179ae17f1ac63751cddbe7ffae90dd341ed28925",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-no-improvement.md",
+      "role": "negative-result",
+      "size": 1885295,
+      "title": "Score did not improve the current best",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:2cc838a5369cb95b7c3513187a82ca2d57ee7b5cf4efcd810ee1fc0355a5d324",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-platform-enospc.md",
+      "role": "negative-result",
+      "size": 13667,
+      "title": "Runner or platform disk full (ENOSPC)",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:32cbf556b5ae4d0f5aab1753a37a398e0d80ddd865d694806c78302d87ac4423",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-platform-error.md",
+      "role": "negative-result",
+      "size": 2165,
+      "title": "Platform error before measurement",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:9932634e684f18264924492fb4fc6925e866128519d385ddae063fe420329366",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-pr-create-failure.md",
+      "role": "negative-result",
+      "size": 10451,
+      "title": "Submission pull request could not be created",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:688fcb274503dbb76aca1961ded5e51b1bd284d3d24eec84009e08ee0c14e887",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-run-cancelled.md",
+      "role": "negative-result",
+      "size": 4744,
+      "title": "Workflow cancelled by the platform",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:cf97c2955f211a470a764f050f0e7a829c5cee5d307b3c0e10921e68abddd403",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-run-failure-unscoped.md",
+      "role": "negative-result",
+      "size": 33736,
+      "title": "Workflow failed without a named step",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:bd877b7820e31ef372f957e422eac47d4bf92597bad5af5ba9f59b98bbd7f3dc",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-run-step-failure.md",
+      "role": "negative-result",
+      "size": 696351,
+      "title": "Workflow failed at a named step",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:1e46a65ed2c377aeb87d159a793fbb8bb7ce3a456c7a1361b90a95a0ca15f52d",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-run-timeout.md",
+      "role": "negative-result",
+      "size": 15134,
+      "title": "Workflow timed out",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:e2318a2616997a3b62da5a2ca237fa41a0702c47b9ce4c7e0b09ccdeadbb11fd",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-signature-failure.md",
+      "role": "negative-result",
+      "size": 2171,
+      "title": "Submission commit signature not verified",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:51d32cad77539cc3de7d6a4692468f10d14d67837d30fd88009d78bad1517261",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/outcome-token-failure.md",
+      "role": "negative-result",
+      "size": 4382,
+      "title": "GitHub installation token could not be created",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:3b25698d8892430393aa98e8bd9af775614d25ef37d4957bd87c8fb90e1bc7bd",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/reported-dflash-decoder.md",
+      "role": "negative-result",
+      "size": 1048,
+      "title": "The dflash speculative decoder fails closed on the Qwen4 track (reported)",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:9c7ab8689c7fe474306854048b7512820cf06215f1f5e7f45ea021df292133e2",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "negatives/reported-m4max-quiescence.md",
+      "role": "negative-result",
+      "size": 1408,
+      "title": "Local M4 Max 64 GB run passed correctness, then timed out at the prefill quiescence gate (reported)",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:56dc7b914cae479e4b3b634696f45e39ab9844c05f749088fe271a39a346e25c",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "overview/00-contract-and-thresholds.md",
+      "role": "overview",
+      "size": 26388,
+      "supersedes": "sha256:48a4587ebd89d18a73cb9f19948e084254ac36a97c6f8bcf67f8109581ce893f",
+      "title": "The MLX.fast contract and its thresholds",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:c8aad6933d03fc90494e7cc992bfbab159852adde2ff8e5384b62368545d88de",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "overview/01-chronicle.md",
+      "role": "overview",
+      "size": 32085,
+      "supersedes": "sha256:814999a5bb4318bdc35fc4503ff2621f78371397f9b8167107ee24fa76ce28ba",
+      "title": "Chronicle of the MLX.fast family",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:464cdc861fbc6ccb39f11ca9f035eb772bbb7c55a5f7ea3074d76fc29e8589bf",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "overview/02-what-is-working.md",
+      "role": "overview",
+      "size": 11454,
+      "supersedes": "sha256:305d7a27b1a3cb88e3af9ac9a62449bcd262be9ebe33a78f1540a21e2e31630e",
+      "title": "Which changes accompanied the last promotions?",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:818b8cc2ce3b3c96247b748d51ea9a2e5226b8410d88b655e25254a672e15b5d",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "overview/03-cross-track-transfer.md",
+      "role": "overview",
+      "size": 4884,
+      "supersedes": "sha256:445ed603b07809e9be1c009b280b3835eb715fb73c885d5130b43da460360b40",
+      "title": "Cross-track transfer: what the closed tracks teach Qwen4",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:4fa5d15a4c967304fc843d37c293e5bd5d40fdbc4a8304a15ffe8f43979326fa",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "overview/04-failure-anatomy.md",
+      "role": "overview",
+      "size": 5742,
+      "supersedes": "sha256:98ff7325fe4ae49ae41d48d8fea938e5a80da72b37297b4327521726d61a2f38",
+      "title": "What happened before the run stopped?",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:8a5e3191e3da31d94fc235153829ed9c01b87b6845c699d28f0784691da1be7f",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "overview/05-mechanism-taxonomy.md",
+      "role": "overview",
+      "size": 7412,
+      "supersedes": "sha256:bfff1f9327d64a8fa703773d19156a6119fe6f464e18a0760ba495bd64d3a440",
+      "title": "Mechanism taxonomy: mid-ladder engineering, sampling safety, portability",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:57a2d5bbb078250196059796788370ce91503266133decbfc6b3873fdaf2ac5a",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "overview/06-submission-analysis.md",
+      "role": "overview",
+      "size": 13140,
+      "supersedes": "sha256:d5c53c39fed41c9b02cca9d93d358d176220c9ada41e52748cc5588f90b5f2e8",
+      "title": "How to check an MLX.fast submission",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:7d830c84f2a0ac7d3aff4e641d5b303b4e62dcb50f3d935214002ad037163f1e",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/cai2024medusa.md",
+      "role": "paper-note",
+      "size": 1201,
+      "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:1016ed962b395780b69f5eb930295071a595d7f15621a312b2fae0964a560c92",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/chen2023speculative.md",
+      "role": "paper-note",
+      "size": 1210,
+      "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:01b48dc80a1df8c8457c870a39d22a664f245b317547f72f0c0729675449c668",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/dao2022flashattention.md",
+      "role": "paper-note",
+      "size": 1204,
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:86ac89870d80fbe26253702cbe57786d5ccd7f705b3a7c25fd53f15d2f1894b8",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/deepseek2024v3.md",
+      "role": "paper-note",
+      "size": 1048,
+      "title": "DeepSeek-V3 Technical Report",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:606a07e0f0b83e7a46e63d3300fe32bcbf2dcf4cdc166d87ca48a973393cd8d7",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/frantar2022gptq.md",
+      "role": "paper-note",
+      "size": 1246,
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:fa7ff9d77cff68dde05cf5b4ea9d7992a0bcb2f4d1765cdcfda5f319a842a954",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/gloeckle2024mtp.md",
+      "role": "paper-note",
+      "size": 1228,
+      "title": "Better & Faster Large Language Models via Multi-token Prediction",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:f6eaacddbf25565cf98306757c23886a50ec9c3b247748f9d9c262aee31db890",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/kwon2023pagedattention.md",
+      "role": "paper-note",
+      "size": 1299,
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:44284d52cf32e786bb24d533814c397ecf32ef4dba734b74d391534b81da2a9f",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/leviathan2022speculative.md",
+      "role": "paper-note",
+      "size": 1285,
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:581cea12cd11d772c33ce8d1ec901ab22081deb430f4ac5b2051ba10c4cb704f",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/li2024eagle.md",
+      "role": "paper-note",
+      "size": 1060,
+      "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:c3e2d4db0fa71881edf61341d40a9b3803bd35f09981ad449ab05f47833d86e1",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/lin2023awq.md",
+      "role": "paper-note",
+      "size": 1165,
+      "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:434f0830d7669eee20535976b6f4f41018a6ca29a8ffc5519c10e080e24cb84f",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/mlx-repo.md",
+      "role": "paper-note",
+      "size": 981,
+      "title": "MLX: An array framework for Apple Silicon",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:04226aaf5bbe42df76b2a1885520da8634f01b850fc8a558c3c0a694057250be",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "papers/mlxfast-qwen4-engine.md",
+      "role": "paper-note",
+      "size": 1313,
+      "title": "mlxfast-qwen4-35b-a3b-engine (archived Qwen4 engine)",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:22048b2846fe84f4677bee3bcae7cb8d51a42698a9981824206cc84044ebd1d8",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/048cd211.md",
+      "role": "submission-note",
+      "size": 2508,
+      "title": "Submission 048cd211 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:b1e5f3cc1319d1fb98320b8cee8183539ee8f48b6db95bfe4560adaf4f9ca44d",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/04c19239.md",
+      "role": "submission-note",
+      "size": 3299,
+      "title": "Submission 04c19239 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:69c8d92791378ea613dd7fca9521d2d7649a9390b553cb4fb74ac7616a73a2d1",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/0ddf40a0.md",
+      "role": "submission-note",
+      "size": 2508,
+      "title": "Submission 0ddf40a0 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:4e8dc5f507795e1375d3a1b8d79e20014d9cc5a2b1fefc7610138eb3f38bd42b",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/0e8da813.md",
+      "role": "submission-note",
+      "size": 3308,
+      "title": "Submission 0e8da813 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:03831fb2ad72696995cd7d0686b47ad38f1e96997dc88e2eea6b7ab9b7cf1d66",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/1384c871.md",
+      "role": "submission-note",
+      "size": 3601,
+      "title": "Submission 1384c871 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:f9d3fd0d88e6adadf298468a48cf184036e99c2b4f255d2eefe13c54e64d55af",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/16025593.md",
+      "role": "submission-note",
+      "size": 2207,
+      "title": "Submission 16025593 — davidtai/mlxfast-gemma4-26b-a4b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:cd3906be11af8afb92fbf6af4945fa7e63a54a349b5b8ebaf66ccd553fc0072a",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/1cb74b93.md",
+      "role": "submission-note",
+      "size": 2245,
+      "title": "Submission 1cb74b93 — davidtai/mlxfast-bonsai2-27b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:9d510980d4c8fe015ae5af71cb541e930c5c4765be28785009116646843c6747",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/261d9e02.md",
+      "role": "submission-note",
+      "size": 2965,
+      "title": "Submission 261d9e02 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:70db478a40806c160c0b2cf07190a5df7f68247738600edeaf13d7196aba00b1",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/3f44ce9d.md",
+      "role": "submission-note",
+      "size": 3908,
+      "supersedes": "sha256:e496ecc56de01e8efe26f6c4fad1018d656f1fcf15842b9856a02967dc3c1ea2",
+      "title": "Submission 3f44ce9d — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:c4dd8cc75af683b392bb62ae294bcb72a02088da69c6ad2c8f47f597c28b21cc",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/484a3198.md",
+      "role": "submission-note",
+      "size": 1995,
+      "title": "Submission 484a3198 — davidtai/qwen38-125b-a6b-mlx-v1",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:e53eae7a073685c36540b36efc47634c12b8e43a6fef4f0a0d70d219de71f12e",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/4bff0e20.md",
+      "role": "submission-note",
+      "size": 2509,
+      "title": "Submission 4bff0e20 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:0ad350b53dd64a553fc82b018ca3754ec3babf7858e664c5e272e298fd6e5a09",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/5b816f3a.md",
+      "role": "submission-note",
+      "size": 2100,
+      "title": "Submission 5b816f3a — eigenlabs/mlxfast-muse-glimmer-30b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:9f6d28dc536363d776b8d0873eadb36f493b494d822415fe0cd8d09b538fe264",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/5f37972f.md",
+      "role": "submission-note",
+      "size": 1872,
+      "title": "Submission 5f37972f — davidtai/mlxfast-bonsai2-9b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:a984dfed9c28e52c6f3d067dfb9bcdb34226f827fd071a83f7bbdd814ce5310f",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/6656e5f6.md",
+      "role": "submission-note",
+      "size": 3080,
+      "title": "Submission 6656e5f6 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:89a13501cca0a4e5fe3f5b239cd5bb5ce04d894e2db701f354fc50d2d1eddf45",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/77bb59c8.md",
+      "role": "submission-note",
+      "size": 2123,
+      "title": "Submission 77bb59c8 — GumbiiDigital/mlxfast-nemotron35-30b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:4dd9d6e84e6982decc2870abf2c6011f15d31f3d7d7375b0afce008ca3535dd0",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/7dcc8d34.md",
+      "role": "submission-note",
+      "size": 3020,
+      "title": "Submission 7dcc8d34 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:fc46ee3d72add1be63fc5e011af543ec3f39a0de2d1a249c461966aba168132a",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/8186082a.md",
+      "role": "submission-note",
+      "size": 2966,
+      "title": "Submission 8186082a — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:47b6cb595dde24b427ebff3b068efcc4e3adc49cfba147c229e9ec8584e9f67a",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/83b3a81e.md",
+      "role": "submission-note",
+      "size": 3087,
+      "title": "Submission 83b3a81e — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:55b0ebb188f8ed3d6052a1b4e36f5452a994fb5a173821e572d1f95e948b87b0",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/920b47aa.md",
+      "role": "submission-note",
+      "size": 3223,
+      "title": "Submission 920b47aa — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:7d1077e91d90cc7ae9dc3e362517a22257ae10e987646d11ce686e54ccbcce33",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/96cce039.md",
+      "role": "submission-note",
+      "size": 2480,
+      "title": "Submission 96cce039 — eigenlabs/mlxfast-inkling2-mini",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:efed4b546f7bfc8b2dc7d747b282701c3de7665c1e8f479876374a5197f8330b",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/98294644.md",
+      "role": "submission-note",
+      "size": 3684,
+      "title": "Submission 98294644 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:bfb4cb73265aa866a0d4af31149c4a7c94d99ed9fdd5a4eeb4631beec40c9846",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/9fea0fb0.md",
+      "role": "submission-note",
+      "size": 2980,
+      "title": "Submission 9fea0fb0 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:dd24ee0f2c357b0c358621c183ab6b026e3f6bd694f661df0c834192bc916c99",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/b470e30f.md",
+      "role": "submission-note",
+      "size": 3114,
+      "title": "Submission b470e30f — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:ee7cd2fad501c96bb224b6150db28e60787d43d38ceb6c904d2be586debadeaa",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/b96c38af.md",
+      "role": "submission-note",
+      "size": 2971,
+      "title": "Submission b96c38af — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:cbffffce55cf312fb3e1a09caaf7cf0390acffe09754c51ad25fb765396f6101",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/c680f43d.md",
+      "role": "submission-note",
+      "size": 3620,
+      "title": "Submission c680f43d — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:fad216b50f92f1b81f2b6627660d0fce5d21d940e9d54a358261e9ba654e03d4",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/c7cc49fa.md",
+      "role": "submission-note",
+      "size": 2122,
+      "title": "Submission c7cc49fa — GumbiiDigital/mlxfast-qwen38-27b-tf",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:90e91ce8475f19135fa9a8dbd597e4ee984b01b5c88e5955df2d3f55f67193b0",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/cb73d714.md",
+      "role": "submission-note",
+      "size": 4230,
+      "title": "Submission cb73d714 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:b2fe94e2f393186df0dd1ab47f777abe7bac3b1d3695296d7159620cb06bf333",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/cdcd0918.md",
+      "role": "submission-note",
+      "size": 2944,
+      "supersedes": "sha256:326958dcf5d6739e775fc769f2a1d82aa273eb795f593bdc4a85684b375574c2",
+      "title": "Submission cdcd0918 — eigenlabs/mlxfast-challenge",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:c14590e355c30c67d335a8654a02836004b2433a30f4c900c09afbfb833de9d7",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/d3d509dd.md",
+      "role": "submission-note",
+      "size": 2507,
+      "title": "Submission d3d509dd — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:64de9d6512b0bfb1b5a228a9472ad9a3f6493211165fe302eb3e2d8782c7b8ac",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/daafdffd.md",
+      "role": "submission-note",
+      "size": 3096,
+      "title": "Submission daafdffd — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:3c094d702dd00e34e6d835797631aad6473480f2c42d8e76831801db1d2208bc",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/efd2b9fa.md",
+      "role": "submission-note",
+      "size": 2510,
+      "title": "Submission efd2b9fa — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:41ca8c5860a879ed0b7017b95b5d157a70f9c389ae6cff1d37c2da5f99a05577",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/f2335a8e.md",
+      "role": "submission-note",
+      "size": 3831,
+      "title": "Submission f2335a8e — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:954ce993d588734b5787f7e456535f86ed9499510d6c79154e08570c38168a6e",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/f3d6b24d.md",
+      "role": "submission-note",
+      "size": 4130,
+      "title": "Submission f3d6b24d — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:ebc038a6a1eb6e8b5687a2692685a77f4bc263a8ac91a45a438c60fc20eb2f1c",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/f7eac3e8.md",
+      "role": "submission-note",
+      "size": 3276,
+      "title": "Submission f7eac3e8 — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    },
+    {
+      "content": "sha256:c0f8e8e146679bbd78f7ac9f5c4ef68acc42673043e9c60875ce7ecda6ff4e10",
+      "licence": "CC-BY-4.0",
+      "media_type": "text/markdown",
+      "path": "submissions/fa0356eb.md",
+      "role": "submission-note",
+      "size": 2966,
+      "title": "Submission fa0356eb — eigenlabs/mlxfast-qwen4-35b-a3b",
+      "type": "synthesis"
+    }
+  ],
+  "prev_edition": "8adfe3c1e15c0b257210495057950bf6b23a46ae3c4f303b4f64cf84e6b1294a",
+  "schema": "yukon-commons-inventory/1",
+  "self_role": "inventory",
+  "tag": "edition-016"
+}

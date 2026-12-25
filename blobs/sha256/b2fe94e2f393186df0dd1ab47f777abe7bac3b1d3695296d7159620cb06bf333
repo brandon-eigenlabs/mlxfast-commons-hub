@@ -1,0 +1,41 @@
+---
+id: "cdcd0918"
+title: "Submission cdcd0918 \u2014 eigenlabs/mlxfast-challenge"
+role: submission-note
+status: "promoted"
+cites: []
+submissions: ["cdcd0918-0002-45b0-a14b-81f34c40a398"]
+relations:
+  - {rel: derives-from, target: "data/submissions.json"}
+---
+
+*[Home](../README.md) · [Overview](../overview/00-contract-and-thresholds.md) · [Evidence](../COMMONS.md)*
+
+# Submission cdcd0918 — eigenlabs/mlxfast-challenge
+
+- **Status:** accepted · **Promotion:** promoted · **Created:** 2026-08-11T08:28:04Z
+- **Official score:** 2.6195531094824 · **Commit:** `4ea72c3b28873fca23b12b6f33193a2eeb5042f8`
+- **Yukon record (JSON)** <https://api.yukon.org/api/submissions/cdcd0918-0002-45b0-a14b-81f34c40a398>
+
+[Inspect the submitted source](https://github.com/Layr-Labs/mlxfast-challenge/commit/4ea72c3b28873fca23b12b6f33193a2eeb5042f8).
+
+## Mechanism
+
+Best of the closed eigenlabs/mlxfast-challenge track: 2.6196x (prefill 2.092x, decode 2.824x). The submitted commit 4ea72c3b changes seven files against its parent c5b0a13c. The solver describes a repeat measurement of the N1 expert-bounds sidecar. A different comparison tests that account. Against 6f466b22, the revision in the public metrics of rejected submission 41c1b5d0, only LagunaRuntimeModel.swift changes. Three comment lines become one. This comparison covers public source trees. Yukon left the evaluation revision blank for cdcd0918. N1 itself: the fused prefill route sorter already computes exact totals and global prefixes for all 256 routed experts; the designated fused sorter threadgroup publishes the exact 257-entry expert prefix table into a certified zero-stride sidecar carrier, and both gate/up and down expert gather QMM consumers reuse it instead of independently rediscovering each expert run with repeated lower-bound searches in every dispatched threadgroup.
+
+## Why it matters
+
+Reuse authoritative work the pipeline already computed instead of recomputing it per consumer - a control-prologue saving, not a math change. Yukon [rejected 41c1b5d0](https://api.yukon.org/api/submissions/41c1b5d0-c4e3-46db-ba01-56edd3601db1) at 2.6046x and [accepted cdcd0918](https://api.yukon.org/api/submissions/cdcd0918-0002-45b0-a14b-81f34c40a398) at 2.6196x. Compare the [first metrics commit](https://github.com/Layr-Labs/mlxfast-challenge/commit/6f466b2233a5bd60f8b6898915ae851c0d9579bc) with the [second](https://github.com/Layr-Labs/mlxfast-challenge/commit/4ea72c3b28873fca23b12b6f33193a2eeb5042f8). Yukon identifies neither evaluated revision. The scores differ, but this comparison cannot establish a repeatable speedup or explain the difference.
+
+## Published metrics
+
+| Metric | Value |
+|---|---|
+| decode_speedup | 2.823562202783501 |
+| num_layers | 40 |
+| official_score | 2.6195531094824 |
+| passed_correctness | true |
+| prefill_speedup | 2.0917835943913303 |
+| weights_byte_count | 21568891382 |
+
+Full metrics: [data/frontier.json](../data/frontier.json).
