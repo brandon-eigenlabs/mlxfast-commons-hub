@@ -67,7 +67,7 @@ for (const s of data.submissions) {
     title: n.title || 'Submission ' + short(s.submission_id),
     sid: s.submission_id, track: s.track, promotion: s.promotion_status,
     official: (s.metrics_float64 || {}).official_score, date: s.created_at,
-    evaluated: s.evaluated_at, commit: s.evaluated_commit, solver: s.solver,
+    evaluated: s.evaluated_at, missingEvaluation: s.evaluated_commit === null, commit: sourceRecords.get(s.submission_id)?.source || s.evaluated_commit, solver: s.solver,
     coauthors: sourceRecords.get(s.submission_id)?.coauthors || [],
     model: s.model || n.model, harness: s.harness || n.harness,
     prefill: m.prefill_speedup, decode: m.decode_speedup, spec: m.effective_spec_mode,
@@ -91,8 +91,8 @@ const count = n => n + (n === 1 ? ' record' : ' records');
 const liveRows = data.submissions.filter(s => s.track === data.live);
 const livePromoted = liveRows.filter(s => s.promotion_status === 'promoted')
   .slice().sort((a, b) => promotedAt(a).localeCompare(promotedAt(b)));
-const bestLive = liveRows.length ? liveRows.reduce((a, b) =>
-  ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, liveRows[0]) : null;
+const bestLive = livePromoted.length ? livePromoted.reduce((a, b) =>
+  ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, livePromoted[0]) : null;
 const bestAll = data.submissions.length ? data.submissions.reduce((a, b) =>
   ((b.metrics_float64 || {}).official_score || 0) > ((a.metrics_float64 || {}).official_score || 0) ? b : a, data.submissions[0]) : null;
 
@@ -233,7 +233,7 @@ function home() {
   const nav = [['p', data.papers.length + ' papers'], ['c', Object.keys(data.topics).length + ' concepts'], ['q', data.leads.length + ' research leads'], ['s', fmt(data.submissions.length) + ' accepted'], ['n', data.negatives.length + ' negative results'], ['u', fmt(data.rows.length) + ' unaccepted runs']];
   const bestNode = bestLive ? (nodes.get(bestLive.submission_id) || {}) : {};
   const plate = bestLive ?
-    '<section class="plate" aria-label="Qwen4 frontier"><div class="curveHeader"><div><div class="keynum">Best official composite · ' + esc(trackTail(data.live)) + '</div><div class="num">' + score((bestLive.metrics_float64 || {}).official_score) + ' <small>×</small></div></div>' +
+    '<section class="plate" aria-label="Qwen4 frontier"><div class="curveHeader"><div><div class="keynum">Best promoted composite · ' + esc(trackTail(data.live)) + '</div><div class="num">' + score((bestLive.metrics_float64 || {}).official_score) + ' <small>×</small></div></div>' +
     '<div class="tabs" role="group" aria-label="Number of chart points"><button id="latest">Latest 12</button><button id="all">All ' + livePromoted.length + '</button></div></div>' +
     '<div class="chart" id="drawing"></div><div id="peek"></div></section>' :
     '<p class="sidenote">No accepted submissions on the focus track at capture.</p>';
@@ -374,6 +374,7 @@ function submission(r) {
     '<p><b>Submitted by</b> ' + esc(r.solver || '—') + (archives ? ' · <b>Coauthors</b> ' + esc(r.coauthors.join(', ') || '—') : '') + '</p>' +
     '<p class="muted">' + esc(r.track) + (r.model ? ' · model: ' + esc(r.model) : '') + (r.harness ? ' · harness: ' + esc(r.harness) : '') + (r.spec ? ' · spec mode: ' + esc(r.spec) : '') + '</p>' +
     pills(r.concepts) +
+    (r.missingEvaluation ? '<p class="sidenote">Yukon did not report the evaluated commit. The source link identifies a public revision for inspection.</p>' : '') +
     sourceDetail(r) + auditPairs(r.sid) +
     para('Mechanism', n.mechanism) + para('Evidence', n.evidence) + para('Caveats', n.caveats) +
     (parents.length ? section('Verified parents (Yukon attribution)', parents) : '<p class="sidenote">' + esc(ancestry) + '</p>') +

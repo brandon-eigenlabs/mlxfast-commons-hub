@@ -70,8 +70,9 @@ negatives = get("data/negatives.json")
 unaccepted = get("data/unaccepted.json")
 graph = get("data/semantic-graph.jsonld")["@graph"]
 
-assert frontier["schema"] == "yukon-commons-frontier/1"
-assert lineage["schema"] == "yukon-commons-submissions/1"
+version = "2" if ed >= 16 else "1"
+assert frontier["schema"] == "yukon-commons-frontier/" + version
+assert lineage["schema"] == "yukon-commons-submissions/" + version
 assert leads["schema"] == "yukon-commons-leads/1"
 assert research["schema"] == "yukon-commons-bibliography/1"
 assert negatives["schema"] == "yukon-commons-negatives/1"
@@ -132,12 +133,33 @@ if ed >= 15:
     assert {s["id"] for s in replay["accepted"]}=={s["submission_id"] for s in frontier["accepted_submissions"] if s["track"]==config["live_focus_track"]}
     assert {s["id"] for s in replay["below_margin"]}=={s["submission_id"] for s in unaccepted["rows"] if s["track"]==config["live_focus_track"] and s["outcome_class"]=="below-margin"}
     assert len({s["short_id"] for s in unaccepted["rows"]})==len(unaccepted["rows"])
-    assert all(re.fullmatch("[0-9a-f]{40}",s["evaluated_commit"]) for s in frontier["accepted_submissions"])
+    if ed >= 16:
+        pins = {r["id"]: r["sourceRef"] for r in scope["tracks"]}
+        assert len(pins)==12 and all(t["source_ref"]==pins[t["benchmark_id"]] for t in frontier["tracks"])
+        assert "evaluator_commit" not in frontier
+        absent = {r["submission_id"] for r in scope["accepted_sources"] if r["attribution_http_status"]==404}
+        assert len(absent)==len(scope["lineage_unavailable"])==2
+        assert {r["id"] for r in scope["lineage_unavailable"] if r["verified_parents"] is None}==absent
+        assert len(lineage["nodes"])==908 and all(n["verified_parents"]==[] and n["id"] not in absent for n in lineage["nodes"])
+        displayed = {r["id"]:r for r in lineage["nodes"]+scope["lineage_unavailable"]}
+        assert len(displayed)==910 and all(n["concepts"] and set(n["concepts"]) <= topics.keys() for n in displayed.values())
+        assert set(displayed)=={r["submission_id"] for r in frontier["accepted_submissions"]}
+    else:
+        assert all(re.fullmatch("[0-9a-f]{40}",s["evaluated_commit"]) for s in frontier["accepted_submissions"])
     sources={r["submission_id"]:r for r in scope["accepted_sources"]}
     assert len(sources)==len(scope["accepted_sources"])==len(frontier["accepted_submissions"])
     for row in frontier["accepted_submissions"]:
         src=sources[row["submission_id"]]
-        assert src["benchmark_id"]==row["benchmark_id"] and src["source"]==row["evaluated_commit"]
+        assert src["benchmark_id"]==row["benchmark_id"]
+        if ed >= 16:
+            other=displayed[row["submission_id"]]
+            for key in ("track","benchmark_id","submission_commit","evaluated_commit","evaluation_source_ref","promoted_commit","promotion_status","metrics_exact"):
+                assert other[key]==row[key]
+            assert row["evaluated_commit"] is None and row["evaluation_source_ref"] is None
+            assert row["promoted_commit"]==src["promoted"]
+            assert row["submission_commit"]==(src["source"] if src["field"]=="submissionCommitSha" else None)
+        else:
+            assert src["source"]==row["evaluated_commit"]
         assert (row["promotion_status"]=="promoted")==bool(src["promoted"])==bool(src["promoted_at"])
         assert src["promotion_status"]==row["promotion_status"]
         assert src["official_score"]==row["metrics_exact"]["official_score"]
@@ -157,7 +179,7 @@ d = dict(
     live=config["live_focus_track"],
     tracks=frontier["tracks"],
     submissions=frontier["accepted_submissions"],
-    nodes=lineage["nodes"],
+    nodes=lineage["nodes"]+(scope["lineage_unavailable"] if ed >= 16 else []),
     leads=leads["leads"],
     papers=research["entries"],
     negatives=negatives["negatives"],
